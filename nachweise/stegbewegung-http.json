@@ -1,0 +1,6 @@
+{
+    "passed": true,
+    "checks": 14,
+    "cleanupComplete": true,
+    "php": "8.2.12"
+}

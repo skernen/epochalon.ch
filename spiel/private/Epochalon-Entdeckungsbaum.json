@@ -1,0 +1,1350 @@
+{
+  "version": "0.2",
+  "locale": "de-CH",
+  "maxChoices": 8,
+  "maxActivePerCivilization": 1,
+  "branches": {
+    "L": "Ernährung",
+    "H": "Handwerk",
+    "B": "Infrastruktur",
+    "V": "Schifffahrt",
+    "W": "Wissenschaft",
+    "G": "Gesellschaft",
+    "M": "Militärwesen",
+    "K": "Gesundheit"
+  },
+  "eras": [
+    "Frühzeit",
+    "Altertum",
+    "Antike",
+    "Mittelalter",
+    "Neuzeit",
+    "Industriezeitalter",
+    "Informationszeitalter",
+    "Plausible Zukunft"
+  ],
+  "nodes": [
+    {
+      "id": "F",
+      "name": "Beherrschung des Feuers",
+      "branch": null,
+      "era": null,
+      "needs": []
+    },
+    {
+      "id": "T",
+      "name": "Erste Werkzeuge",
+      "branch": null,
+      "era": null,
+      "needs": []
+    },
+    {
+      "id": "L1",
+      "name": "Garen von Nahrung",
+      "branch": "L",
+      "era": "Frühzeit",
+      "needs": [
+        "F"
+      ]
+    },
+    {
+      "id": "L2",
+      "name": "Ackerbau",
+      "branch": "L",
+      "era": "Frühzeit",
+      "needs": [
+        "L1"
+      ]
+    },
+    {
+      "id": "L3",
+      "name": "Bewässerung",
+      "branch": "L",
+      "era": "Altertum",
+      "needs": [
+        "L2",
+        "B2"
+      ]
+    },
+    {
+      "id": "L4",
+      "name": "Pflugwirtschaft",
+      "branch": "L",
+      "era": "Altertum",
+      "needs": [
+        "L3",
+        "H3"
+      ]
+    },
+    {
+      "id": "L5",
+      "name": "Fruchtwechsel",
+      "branch": "L",
+      "era": "Antike",
+      "needs": [
+        "L4"
+      ]
+    },
+    {
+      "id": "L6",
+      "name": "Fruchtbarmachung",
+      "branch": "L",
+      "era": "Antike",
+      "needs": [
+        "L5"
+      ]
+    },
+    {
+      "id": "L7",
+      "name": "Dreifelderwirtschaft",
+      "branch": "L",
+      "era": "Mittelalter",
+      "needs": [
+        "L6"
+      ]
+    },
+    {
+      "id": "L8",
+      "name": "Saatgutauswahl",
+      "branch": "L",
+      "era": "Mittelalter",
+      "needs": [
+        "L7"
+      ]
+    },
+    {
+      "id": "L9",
+      "name": "Pflanzenzüchtung",
+      "branch": "L",
+      "era": "Neuzeit",
+      "needs": [
+        "L8",
+        "W8"
+      ]
+    },
+    {
+      "id": "L10",
+      "name": "Agrarchemie",
+      "branch": "L",
+      "era": "Neuzeit",
+      "needs": [
+        "L9",
+        "W9"
+      ]
+    },
+    {
+      "id": "L11",
+      "name": "Mineraldünger",
+      "branch": "L",
+      "era": "Industriezeitalter",
+      "needs": [
+        "L10",
+        "H10"
+      ]
+    },
+    {
+      "id": "L12",
+      "name": "Motorisierter Anbau",
+      "branch": "L",
+      "era": "Industriezeitalter",
+      "needs": [
+        "L11",
+        "B11"
+      ]
+    },
+    {
+      "id": "L13",
+      "name": "Präzisionsbewässerung",
+      "branch": "L",
+      "era": "Informationszeitalter",
+      "needs": [
+        "L12",
+        "B12"
+      ]
+    },
+    {
+      "id": "L14",
+      "name": "Sensorgestützter Anbau",
+      "branch": "L",
+      "era": "Informationszeitalter",
+      "needs": [
+        "L13",
+        "W13"
+      ]
+    },
+    {
+      "id": "L15",
+      "name": "Autonome Feldarbeit",
+      "branch": "L",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "L14",
+        "H14"
+      ]
+    },
+    {
+      "id": "L16",
+      "name": "Geschlossene Agrarkreisläufe",
+      "branch": "L",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "L15",
+        "K15"
+      ]
+    },
+    {
+      "id": "H1",
+      "name": "Steinbearbeitung",
+      "branch": "H",
+      "era": "Frühzeit",
+      "needs": [
+        "T"
+      ]
+    },
+    {
+      "id": "H2",
+      "name": "Töpferei",
+      "branch": "H",
+      "era": "Frühzeit",
+      "needs": [
+        "H1",
+        "F"
+      ]
+    },
+    {
+      "id": "H3",
+      "name": "Kupferverarbeitung",
+      "branch": "H",
+      "era": "Altertum",
+      "needs": [
+        "H2"
+      ]
+    },
+    {
+      "id": "H4",
+      "name": "Bronzeverarbeitung",
+      "branch": "H",
+      "era": "Altertum",
+      "needs": [
+        "H3"
+      ]
+    },
+    {
+      "id": "H5",
+      "name": "Eisenverarbeitung",
+      "branch": "H",
+      "era": "Antike",
+      "needs": [
+        "H4"
+      ]
+    },
+    {
+      "id": "H6",
+      "name": "Schmiedekunst",
+      "branch": "H",
+      "era": "Antike",
+      "needs": [
+        "H5"
+      ]
+    },
+    {
+      "id": "H7",
+      "name": "Feinmechanik",
+      "branch": "H",
+      "era": "Mittelalter",
+      "needs": [
+        "H6",
+        "W4"
+      ]
+    },
+    {
+      "id": "H8",
+      "name": "Präzisionswerkzeuge",
+      "branch": "H",
+      "era": "Mittelalter",
+      "needs": [
+        "H7"
+      ]
+    },
+    {
+      "id": "H9",
+      "name": "Werkzeugmaschinen",
+      "branch": "H",
+      "era": "Neuzeit",
+      "needs": [
+        "H8"
+      ]
+    },
+    {
+      "id": "H10",
+      "name": "Dampfmaschine",
+      "branch": "H",
+      "era": "Neuzeit",
+      "needs": [
+        "H9",
+        "W9"
+      ]
+    },
+    {
+      "id": "H11",
+      "name": "Massenproduktion",
+      "branch": "H",
+      "era": "Industriezeitalter",
+      "needs": [
+        "H10"
+      ]
+    },
+    {
+      "id": "H12",
+      "name": "Elektrotechnik",
+      "branch": "H",
+      "era": "Industriezeitalter",
+      "needs": [
+        "H11",
+        "W10"
+      ]
+    },
+    {
+      "id": "H13",
+      "name": "Elektronik",
+      "branch": "H",
+      "era": "Informationszeitalter",
+      "needs": [
+        "H12"
+      ]
+    },
+    {
+      "id": "H14",
+      "name": "Industrieroboter",
+      "branch": "H",
+      "era": "Informationszeitalter",
+      "needs": [
+        "H13",
+        "W13"
+      ]
+    },
+    {
+      "id": "H15",
+      "name": "Adaptive Fertigung",
+      "branch": "H",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "H14",
+        "W14"
+      ]
+    },
+    {
+      "id": "H16",
+      "name": "Selbstreparierende Maschinen",
+      "branch": "H",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "H15",
+        "W15"
+      ]
+    },
+    {
+      "id": "B1",
+      "name": "Hüttenbau",
+      "branch": "B",
+      "era": "Frühzeit",
+      "needs": [
+        "T"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "Erdbau",
+      "branch": "B",
+      "era": "Frühzeit",
+      "needs": [
+        "B1"
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "Strassenbau",
+      "branch": "B",
+      "era": "Altertum",
+      "needs": [
+        "B2",
+        "H1"
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "Steinbau",
+      "branch": "B",
+      "era": "Altertum",
+      "needs": [
+        "B3"
+      ]
+    },
+    {
+      "id": "B5",
+      "name": "Brückenbau",
+      "branch": "B",
+      "era": "Antike",
+      "needs": [
+        "B4",
+        "W4"
+      ]
+    },
+    {
+      "id": "B6",
+      "name": "Wasserleitungen",
+      "branch": "B",
+      "era": "Antike",
+      "needs": [
+        "B5",
+        "H2"
+      ]
+    },
+    {
+      "id": "B7",
+      "name": "Mühlkanäle",
+      "branch": "B",
+      "era": "Mittelalter",
+      "needs": [
+        "B6",
+        "L3"
+      ]
+    },
+    {
+      "id": "B8",
+      "name": "Schleusen",
+      "branch": "B",
+      "era": "Mittelalter",
+      "needs": [
+        "B7"
+      ]
+    },
+    {
+      "id": "B9",
+      "name": "Kanalnetze",
+      "branch": "B",
+      "era": "Neuzeit",
+      "needs": [
+        "B8"
+      ]
+    },
+    {
+      "id": "B10",
+      "name": "Eisenbahn",
+      "branch": "B",
+      "era": "Neuzeit",
+      "needs": [
+        "B9",
+        "H10"
+      ]
+    },
+    {
+      "id": "B11",
+      "name": "Motorisierter Verkehr",
+      "branch": "B",
+      "era": "Industriezeitalter",
+      "needs": [
+        "B10",
+        "H11"
+      ]
+    },
+    {
+      "id": "B12",
+      "name": "Stromnetze",
+      "branch": "B",
+      "era": "Industriezeitalter",
+      "needs": [
+        "B11",
+        "H12"
+      ]
+    },
+    {
+      "id": "B13",
+      "name": "Elektrische Bahnen",
+      "branch": "B",
+      "era": "Informationszeitalter",
+      "needs": [
+        "B12"
+      ]
+    },
+    {
+      "id": "B14",
+      "name": "Digitale Verkehrslenkung",
+      "branch": "B",
+      "era": "Informationszeitalter",
+      "needs": [
+        "B13",
+        "W13"
+      ]
+    },
+    {
+      "id": "B15",
+      "name": "Intelligente Stromnetze",
+      "branch": "B",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "B14",
+        "W14"
+      ]
+    },
+    {
+      "id": "B16",
+      "name": "Autarke Stadtquartiere",
+      "branch": "B",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "B15",
+        "L15"
+      ]
+    },
+    {
+      "id": "V1",
+      "name": "Flossbau",
+      "branch": "V",
+      "era": "Frühzeit",
+      "needs": [
+        "T"
+      ]
+    },
+    {
+      "id": "V2",
+      "name": "Einbaum",
+      "branch": "V",
+      "era": "Frühzeit",
+      "needs": [
+        "V1"
+      ]
+    },
+    {
+      "id": "V3",
+      "name": "Ruderboote",
+      "branch": "V",
+      "era": "Altertum",
+      "needs": [
+        "V2"
+      ]
+    },
+    {
+      "id": "V4",
+      "name": "Segelschifffahrt",
+      "branch": "V",
+      "era": "Altertum",
+      "needs": [
+        "V3"
+      ]
+    },
+    {
+      "id": "V5",
+      "name": "Fährverbindungen",
+      "branch": "V",
+      "era": "Antike",
+      "needs": [
+        "V4",
+        "B3"
+      ]
+    },
+    {
+      "id": "V6",
+      "name": "Küstennavigation",
+      "branch": "V",
+      "era": "Antike",
+      "needs": [
+        "V5",
+        "W3"
+      ]
+    },
+    {
+      "id": "V7",
+      "name": "Seekarten",
+      "branch": "V",
+      "era": "Mittelalter",
+      "needs": [
+        "V6"
+      ]
+    },
+    {
+      "id": "V8",
+      "name": "Hochseeschifffahrt",
+      "branch": "V",
+      "era": "Mittelalter",
+      "needs": [
+        "V7"
+      ]
+    },
+    {
+      "id": "V9",
+      "name": "Präzisionsnavigation",
+      "branch": "V",
+      "era": "Neuzeit",
+      "needs": [
+        "V8",
+        "H8"
+      ]
+    },
+    {
+      "id": "V10",
+      "name": "Dampfschifffahrt",
+      "branch": "V",
+      "era": "Neuzeit",
+      "needs": [
+        "V9",
+        "H10"
+      ]
+    },
+    {
+      "id": "V11",
+      "name": "Motorschiffe",
+      "branch": "V",
+      "era": "Industriezeitalter",
+      "needs": [
+        "V10",
+        "B11"
+      ]
+    },
+    {
+      "id": "V12",
+      "name": "Funknavigation",
+      "branch": "V",
+      "era": "Industriezeitalter",
+      "needs": [
+        "V11",
+        "H12"
+      ]
+    },
+    {
+      "id": "V13",
+      "name": "Containerverkehr",
+      "branch": "V",
+      "era": "Informationszeitalter",
+      "needs": [
+        "V12",
+        "B12"
+      ]
+    },
+    {
+      "id": "V14",
+      "name": "Satellitennavigation",
+      "branch": "V",
+      "era": "Informationszeitalter",
+      "needs": [
+        "V13",
+        "W13"
+      ]
+    },
+    {
+      "id": "V15",
+      "name": "Autonome Schiffe",
+      "branch": "V",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "V14",
+        "W14"
+      ]
+    },
+    {
+      "id": "V16",
+      "name": "Emissionsfreie Schifffahrt",
+      "branch": "V",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "V15",
+        "B15"
+      ]
+    },
+    {
+      "id": "W1",
+      "name": "Naturbeobachtung",
+      "branch": "W",
+      "era": "Frühzeit",
+      "needs": [
+        "F"
+      ]
+    },
+    {
+      "id": "W2",
+      "name": "Zählen",
+      "branch": "W",
+      "era": "Frühzeit",
+      "needs": [
+        "W1"
+      ]
+    },
+    {
+      "id": "W3",
+      "name": "Kalender",
+      "branch": "W",
+      "era": "Altertum",
+      "needs": [
+        "W2"
+      ]
+    },
+    {
+      "id": "W4",
+      "name": "Geometrie",
+      "branch": "W",
+      "era": "Altertum",
+      "needs": [
+        "W3"
+      ]
+    },
+    {
+      "id": "W5",
+      "name": "Astronomie",
+      "branch": "W",
+      "era": "Antike",
+      "needs": [
+        "W4"
+      ]
+    },
+    {
+      "id": "W6",
+      "name": "Algebra",
+      "branch": "W",
+      "era": "Antike",
+      "needs": [
+        "W5",
+        "G4"
+      ]
+    },
+    {
+      "id": "W7",
+      "name": "Universitäten",
+      "branch": "W",
+      "era": "Mittelalter",
+      "needs": [
+        "W6",
+        "G6"
+      ]
+    },
+    {
+      "id": "W8",
+      "name": "Buchdruck",
+      "branch": "W",
+      "era": "Mittelalter",
+      "needs": [
+        "W7",
+        "H6"
+      ]
+    },
+    {
+      "id": "W9",
+      "name": "Experimentelle Physik",
+      "branch": "W",
+      "era": "Neuzeit",
+      "needs": [
+        "W8"
+      ]
+    },
+    {
+      "id": "W10",
+      "name": "Elektromagnetismus",
+      "branch": "W",
+      "era": "Neuzeit",
+      "needs": [
+        "W9"
+      ]
+    },
+    {
+      "id": "W11",
+      "name": "Rechentechnik",
+      "branch": "W",
+      "era": "Industriezeitalter",
+      "needs": [
+        "W10",
+        "H9"
+      ]
+    },
+    {
+      "id": "W12",
+      "name": "Programmierbare Rechner",
+      "branch": "W",
+      "era": "Industriezeitalter",
+      "needs": [
+        "W11",
+        "H12"
+      ]
+    },
+    {
+      "id": "W13",
+      "name": "Informatik",
+      "branch": "W",
+      "era": "Informationszeitalter",
+      "needs": [
+        "W12",
+        "H13"
+      ]
+    },
+    {
+      "id": "W14",
+      "name": "Maschinelles Lernen",
+      "branch": "W",
+      "era": "Informationszeitalter",
+      "needs": [
+        "W13"
+      ]
+    },
+    {
+      "id": "W15",
+      "name": "Erklärbare KI",
+      "branch": "W",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "W14"
+      ]
+    },
+    {
+      "id": "W16",
+      "name": "Autonome Forschung",
+      "branch": "W",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "W15",
+        "H15"
+      ]
+    },
+    {
+      "id": "G1",
+      "name": "Arbeitsteilung",
+      "branch": "G",
+      "era": "Frühzeit",
+      "needs": [
+        "F"
+      ]
+    },
+    {
+      "id": "G2",
+      "name": "Tauschhandel",
+      "branch": "G",
+      "era": "Frühzeit",
+      "needs": [
+        "G1"
+      ]
+    },
+    {
+      "id": "G3",
+      "name": "Vorratsverwaltung",
+      "branch": "G",
+      "era": "Altertum",
+      "needs": [
+        "G2",
+        "W2"
+      ]
+    },
+    {
+      "id": "G4",
+      "name": "Schrift",
+      "branch": "G",
+      "era": "Altertum",
+      "needs": [
+        "G3"
+      ]
+    },
+    {
+      "id": "G5",
+      "name": "Gesetzgebung",
+      "branch": "G",
+      "era": "Antike",
+      "needs": [
+        "G4"
+      ]
+    },
+    {
+      "id": "G6",
+      "name": "Staatsverwaltung",
+      "branch": "G",
+      "era": "Antike",
+      "needs": [
+        "G5"
+      ]
+    },
+    {
+      "id": "G7",
+      "name": "Diplomatie",
+      "branch": "G",
+      "era": "Mittelalter",
+      "needs": [
+        "G6"
+      ]
+    },
+    {
+      "id": "G8",
+      "name": "Bankwesen",
+      "branch": "G",
+      "era": "Mittelalter",
+      "needs": [
+        "G7",
+        "W6"
+      ]
+    },
+    {
+      "id": "G9",
+      "name": "Handelsgesellschaften",
+      "branch": "G",
+      "era": "Neuzeit",
+      "needs": [
+        "G8",
+        "V8"
+      ]
+    },
+    {
+      "id": "G10",
+      "name": "Versicherungswesen",
+      "branch": "G",
+      "era": "Neuzeit",
+      "needs": [
+        "G9"
+      ]
+    },
+    {
+      "id": "G11",
+      "name": "Sozialversicherung",
+      "branch": "G",
+      "era": "Industriezeitalter",
+      "needs": [
+        "G10",
+        "H11"
+      ]
+    },
+    {
+      "id": "G12",
+      "name": "Internationale Organisationen",
+      "branch": "G",
+      "era": "Industriezeitalter",
+      "needs": [
+        "G11"
+      ]
+    },
+    {
+      "id": "G13",
+      "name": "Globale Handelsnetze",
+      "branch": "G",
+      "era": "Informationszeitalter",
+      "needs": [
+        "G12",
+        "V13"
+      ]
+    },
+    {
+      "id": "G14",
+      "name": "Digitale Verwaltung",
+      "branch": "G",
+      "era": "Informationszeitalter",
+      "needs": [
+        "G13",
+        "W13"
+      ]
+    },
+    {
+      "id": "G15",
+      "name": "Digitale Mitbestimmung",
+      "branch": "G",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "G14"
+      ]
+    },
+    {
+      "id": "G16",
+      "name": "Politiksimulationen",
+      "branch": "G",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "G15",
+        "W15"
+      ]
+    },
+    {
+      "id": "M1",
+      "name": "Gemeinsame Wache",
+      "branch": "M",
+      "era": "Frühzeit",
+      "needs": [
+        "T"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "Organisierte Verteidigung",
+      "branch": "M",
+      "era": "Frühzeit",
+      "needs": [
+        "M1",
+        "G1"
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "Kriegerverbände",
+      "branch": "M",
+      "era": "Altertum",
+      "needs": [
+        "M2"
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "Befehlshierarchie",
+      "branch": "M",
+      "era": "Altertum",
+      "needs": [
+        "M3",
+        "G4"
+      ]
+    },
+    {
+      "id": "M5",
+      "name": "Berufsheer",
+      "branch": "M",
+      "era": "Antike",
+      "needs": [
+        "M4",
+        "G5"
+      ]
+    },
+    {
+      "id": "M6",
+      "name": "Versorgungstrupps",
+      "branch": "M",
+      "era": "Antike",
+      "needs": [
+        "M5",
+        "B3"
+      ]
+    },
+    {
+      "id": "M7",
+      "name": "Flottenorganisation",
+      "branch": "M",
+      "era": "Mittelalter",
+      "needs": [
+        "M6",
+        "V4"
+      ]
+    },
+    {
+      "id": "M8",
+      "name": "Militärakademien",
+      "branch": "M",
+      "era": "Mittelalter",
+      "needs": [
+        "M7",
+        "W7"
+      ]
+    },
+    {
+      "id": "M9",
+      "name": "Stehendes Heer",
+      "branch": "M",
+      "era": "Neuzeit",
+      "needs": [
+        "M8"
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "Generalstab",
+      "branch": "M",
+      "era": "Neuzeit",
+      "needs": [
+        "M9"
+      ]
+    },
+    {
+      "id": "M11",
+      "name": "Bahnlogistik",
+      "branch": "M",
+      "era": "Industriezeitalter",
+      "needs": [
+        "M10",
+        "B10"
+      ]
+    },
+    {
+      "id": "M12",
+      "name": "Motorisierte Verbände",
+      "branch": "M",
+      "era": "Industriezeitalter",
+      "needs": [
+        "M11",
+        "B11"
+      ]
+    },
+    {
+      "id": "M13",
+      "name": "Luftstreitkräfte",
+      "branch": "M",
+      "era": "Informationszeitalter",
+      "needs": [
+        "M12",
+        "H12"
+      ]
+    },
+    {
+      "id": "M14",
+      "name": "Satellitenaufklärung",
+      "branch": "M",
+      "era": "Informationszeitalter",
+      "needs": [
+        "M13",
+        "V14"
+      ]
+    },
+    {
+      "id": "M15",
+      "name": "Autonome Aufklärung",
+      "branch": "M",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "M14",
+        "W14"
+      ]
+    },
+    {
+      "id": "M16",
+      "name": "Vernetzte Schutzverbände",
+      "branch": "M",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "M15",
+        "K14"
+      ]
+    },
+    {
+      "id": "K1",
+      "name": "Pflanzenheilkunde",
+      "branch": "K",
+      "era": "Frühzeit",
+      "needs": [
+        "F"
+      ]
+    },
+    {
+      "id": "K2",
+      "name": "Wundversorgung",
+      "branch": "K",
+      "era": "Frühzeit",
+      "needs": [
+        "K1",
+        "T"
+      ]
+    },
+    {
+      "id": "K3",
+      "name": "Geburtshilfe",
+      "branch": "K",
+      "era": "Altertum",
+      "needs": [
+        "K2"
+      ]
+    },
+    {
+      "id": "K4",
+      "name": "Heilkunde",
+      "branch": "K",
+      "era": "Altertum",
+      "needs": [
+        "K3",
+        "G4"
+      ]
+    },
+    {
+      "id": "K5",
+      "name": "Anatomie",
+      "branch": "K",
+      "era": "Antike",
+      "needs": [
+        "K4"
+      ]
+    },
+    {
+      "id": "K6",
+      "name": "Ärzteschulen",
+      "branch": "K",
+      "era": "Antike",
+      "needs": [
+        "K5"
+      ]
+    },
+    {
+      "id": "K7",
+      "name": "Hospitäler",
+      "branch": "K",
+      "era": "Mittelalter",
+      "needs": [
+        "K6",
+        "B4"
+      ]
+    },
+    {
+      "id": "K8",
+      "name": "Öffentliche Hygiene",
+      "branch": "K",
+      "era": "Mittelalter",
+      "needs": [
+        "K7",
+        "B6"
+      ]
+    },
+    {
+      "id": "K9",
+      "name": "Impfungen",
+      "branch": "K",
+      "era": "Neuzeit",
+      "needs": [
+        "K8"
+      ]
+    },
+    {
+      "id": "K10",
+      "name": "Mikrobiologie",
+      "branch": "K",
+      "era": "Neuzeit",
+      "needs": [
+        "K9",
+        "H8"
+      ]
+    },
+    {
+      "id": "K11",
+      "name": "Keimfreie Chirurgie",
+      "branch": "K",
+      "era": "Industriezeitalter",
+      "needs": [
+        "K10"
+      ]
+    },
+    {
+      "id": "K12",
+      "name": "Antibiotika",
+      "branch": "K",
+      "era": "Industriezeitalter",
+      "needs": [
+        "K11"
+      ]
+    },
+    {
+      "id": "K13",
+      "name": "Intensivmedizin",
+      "branch": "K",
+      "era": "Informationszeitalter",
+      "needs": [
+        "K12",
+        "H13"
+      ]
+    },
+    {
+      "id": "K14",
+      "name": "Genommedizin",
+      "branch": "K",
+      "era": "Informationszeitalter",
+      "needs": [
+        "K13",
+        "W13"
+      ]
+    },
+    {
+      "id": "K15",
+      "name": "Regenerative Medizin",
+      "branch": "K",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "K14"
+      ]
+    },
+    {
+      "id": "K16",
+      "name": "Gezüchtete Ersatzorgane",
+      "branch": "K",
+      "era": "Plausible Zukunft",
+      "needs": [
+        "K15",
+        "H15"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "completed": [],
+      "available": [
+        "F",
+        "T"
+      ]
+    },
+    {
+      "completed": [
+        "F"
+      ],
+      "available": [
+        "T",
+        "L1",
+        "W1",
+        "G1",
+        "K1"
+      ]
+    },
+    {
+      "completed": [
+        "T"
+      ],
+      "available": [
+        "F",
+        "H1",
+        "B1",
+        "V1",
+        "M1"
+      ]
+    },
+    {
+      "completed": [
+        "F",
+        "T"
+      ],
+      "available": [
+        "L1",
+        "H1",
+        "B1",
+        "V1",
+        "W1",
+        "G1",
+        "M1",
+        "K1"
+      ]
+    },
+    {
+      "completed": [
+        "F",
+        "T",
+        "L1",
+        "L2"
+      ],
+      "available": [
+        "H1",
+        "B1",
+        "V1",
+        "W1",
+        "G1",
+        "M1",
+        "K1"
+      ]
+    },
+    {
+      "completed": [
+        "F",
+        "T",
+        "L1",
+        "L2",
+        "B1",
+        "B2"
+      ],
+      "available": [
+        "L3",
+        "H1",
+        "V1",
+        "W1",
+        "G1",
+        "M1",
+        "K1"
+      ]
+    }
+  ]
+}

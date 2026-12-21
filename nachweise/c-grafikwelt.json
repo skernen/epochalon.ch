@@ -1,0 +1,12 @@
+{
+    "world": [
+        200,
+        120
+    ],
+    "php": "8.2.12",
+    "memoryLimit": "128M",
+    "peakBytesIncludingJson": 67108864,
+    "jsonBytes": 5720331,
+    "generationMs": 114.62,
+    "noDatabaseRequired": true
+}

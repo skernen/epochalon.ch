@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "704b543302c06773735f3496392d64579e44c33f257e2f5d129dfe7c97df6340",
+    "matchesHttpTest": null,
+    "version": "0.14.0-stadtproduktion",
+    "zip": "Epochalon-0.14.0-stadtproduktion-20261216-124645.zip",
+    "zipSha256": "bc7b90907e2be059efeca9cc51e184359f5c3d6de7f3a751663d180f9fd8a2a4",
+    "entries": 1251,
+    "gameFiles": 1227,
+    "assets": 1133,
+    "decodedImages": 1159,
+    "atlasSheets": 4,
+    "staticReferencesChecked": 126,
+    "zipBytes": 44530465,
+    "uploadBytesWithoutRootManifest": 46867554,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

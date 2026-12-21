@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": 224,
+  "cleanupComplete": true,
+  "fromUploadPackage": false,
+  "version": "0.14.1-stadtnamen",
+  "gameManifestSha256": "25be70f8e37138a0f3ce93acc1a6db23651f894f76b1d82d9f71295aefc55ced",
+  "environment": {
+    "php": "8.2.12",
+    "node": "24.18.0",
+    "os": "Windows/XAMPP"
+  },
+  "scope": "Isolierte HTTP-Testinstallation aus einer Kopie der Spieldateien; kein Test des fertigen ZIPs und keine Zielhosting-Abnahme."
+}

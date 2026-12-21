@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "cc8071688d3d0e6926a27f48aba2ccf194ae5e95a9a61593b34d96902d077ff6",
+    "matchesHttpTest": null,
+    "version": "0.11.1-tastatur",
+    "zip": "Epochalon-0.11.1-tastatur-20261216-073931.zip",
+    "zipSha256": "17fabfd3dda9458470d429372270f62a83b85bed0b9bc05ad18665944720a645",
+    "entries": 1250,
+    "gameFiles": 1226,
+    "assets": 1133,
+    "decodedImages": 1159,
+    "atlasSheets": 4,
+    "staticReferencesChecked": 125,
+    "zipBytes": 44505266,
+    "uploadBytesWithoutRootManifest": 46783577,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

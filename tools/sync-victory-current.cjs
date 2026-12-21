@@ -1,0 +1,2 @@
+'use strict';
+const fs=require('node:fs'),file='spiel/assets/interface.js';let code=fs.readFileSync(file,'utf8');const source=fs.readFileSync('tools/victory-ui-source.js','utf8'),start=code.indexOf('// Kept as an editable source;'),end=code.indexOf('function setSnapshotZoom(',start);if(start<0||end<0)throw Error('Sieg-Dialog-Einfügepunkt fehlt');fs.writeFileSync(file,code.slice(0,start)+source+'\n'+code.slice(end));

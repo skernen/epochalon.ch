@@ -1,0 +1,60 @@
+{
+    "samplesPerVersion": 3,
+    "world": "160 × 100, Seed 2027, drei Zivilisationen",
+    "environment": {
+        "php": "8.2.12",
+        "os": "Windows"
+    },
+    "scenarios": {
+        "early": {
+            "identicalResults": true,
+            "medianMs": {
+                "before": {
+                    "playerView": 227.524,
+                    "playerCommand": 34.404,
+                    "computerTurn": 414.212,
+                    "round": 814.816,
+                    "stateEncode": 24.729,
+                    "viewEncode": 4.481
+                },
+                "after": {
+                    "playerView": 97.242,
+                    "playerCommand": 27.342,
+                    "computerTurn": 75.569,
+                    "round": 196.351,
+                    "stateEncode": 22.032,
+                    "viewEncode": 4.64
+                }
+            },
+            "peakBytes": {
+                "before": 98566144,
+                "after": 52428800
+            }
+        },
+        "late": {
+            "identicalResults": true,
+            "medianMs": {
+                "before": {
+                    "playerView": 609.679,
+                    "playerCommand": 27.179,
+                    "computerTurn": 3985.086,
+                    "round": 7577.491,
+                    "stateEncode": 146.379,
+                    "viewEncode": 59.677
+                },
+                "after": {
+                    "playerView": 310.751,
+                    "playerCommand": 26.318,
+                    "computerTurn": 734.221,
+                    "round": 1835.552,
+                    "stateEncode": 158.373,
+                    "viewEncode": 62.668
+                }
+            },
+            "peakBytes": {
+                "before": 209715200,
+                "after": 113246208
+            }
+        }
+    }
+}

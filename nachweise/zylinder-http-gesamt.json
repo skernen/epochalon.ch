@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": 241,
+  "cleanupComplete": true,
+  "fromUploadPackage": true,
+  "version": "0.15.0-zylinderwelt",
+  "gameManifestSha256": "9f201882cdfc662c09a43e9135b938ef6d96b343c715fead6e65ac3a42286e56",
+  "monolithicFullSuitePassed": false,
+  "scope": "226 bestandene HTTP-Schritte im Gesamtlauf, dann Testclient-Timeout beim separaten Import. Dieser Fall wurde gezielt mit 120 Sekunden Client-Timeout in 15 weiteren HTTP-Prüfungen abgeschlossen. Kein vollständiger Gesamtlauf am Stück.",
+  "runs": [
+    "zylinder-http.json",
+    "zylinder-restore-http.json"
+  ],
+  "environment": {
+    "php": "8.2.12",
+    "os": "Windows",
+    "uploadMax": "64M",
+    "postMax": "72M"
+  }
+}

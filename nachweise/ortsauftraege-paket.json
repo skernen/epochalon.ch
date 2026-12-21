@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "13858f2962c1f0096820523e14a091135c14c81ff91e97e4e479b47e7f53dbed",
+    "matchesHttpTest": null,
+    "version": "0.17.2-ortsauftraege",
+    "zip": "Epochalon-0.17.2-ortsauftraege-20261216-164621.zip",
+    "zipSha256": "90d16d696bd0160cc2c10d8f3bd83d8906c37f71453c4c61ad5322d24a55ebee",
+    "entries": 1339,
+    "gameFiles": 1314,
+    "assets": 1209,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 138,
+    "zipBytes": 45851865,
+    "uploadBytesWithoutRootManifest": 48527812,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "5d85c3ad02e50a89f414f69ba631b238cbbbe01e17b96a83141e6c7262b12ac3",
+    "matchesHttpTest": null,
+    "version": "0.37.0-direkte-wege",
+    "zip": "Epochalon-0.37.0-direkte-wege-20261217-155223.zip",
+    "zipSha256": "3be7d4fe0e744feeeb06fa442dd55876b214904a8b0eaef2585a8f46e52f5996",
+    "entries": 1350,
+    "gameFiles": 1325,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 156,
+    "zipBytes": 45963122,
+    "uploadBytesWithoutRootManifest": 48867295,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "4ecd79402e4c8925f9a25805189600eb4f8c10b75a1233ab70a1d6ebb50b30a0",
+    "matchesHttpTest": null,
+    "version": "0.30.0-stadtansicht",
+    "zip": "Epochalon-0.30.0-stadtansicht-20261217-110201.zip",
+    "zipSha256": "1bc5c39f868573f2418c10ab692ab93b00ff3b1813bb572c932f5f68fb3d8b81",
+    "entries": 1349,
+    "gameFiles": 1324,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 155,
+    "zipBytes": 45938426,
+    "uploadBytesWithoutRootManifest": 48789693,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

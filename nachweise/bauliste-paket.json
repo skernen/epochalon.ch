@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "c1a851e1d808be0c0dd97b796ece0213436670e8cf5f1c31d5ae10b65257fc43",
+    "matchesHttpTest": null,
+    "version": "0.23.1-bauliste",
+    "zip": "Epochalon-0.23.1-bauliste-20261217-064636.zip",
+    "zipSha256": "861353229f1ec471aaf09eae33f9dd41e0fd91a03d11e54ed312885efc4d2f58",
+    "entries": 1348,
+    "gameFiles": 1323,
+    "assets": 1209,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 154,
+    "zipBytes": 45893854,
+    "uploadBytesWithoutRootManifest": 48646906,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "9b53597453e64c6a2b0ad8dcf74d07ea4ddaeadd1c4fe1819eec2248c9b7e380",
+    "matchesHttpTest": true,
+    "version": "0.20.0-vorausplanung",
+    "zip": "Epochalon-0.20.0-vorausplanung-20261216-202824.zip",
+    "zipSha256": "9d5004dc6c0793f930e2bde326e9ceec714bc842dd60b3184a34f0eb70e233c8",
+    "entries": 1341,
+    "gameFiles": 1316,
+    "assets": 1209,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 140,
+    "zipBytes": 45868656,
+    "uploadBytesWithoutRootManifest": 48579443,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "f8450df91c15932cadfdd1e453391bcb8869792016156f86ab607708d1247642",
+    "matchesHttpTest": null,
+    "version": "0.25.1-stegbewegung",
+    "zip": "Epochalon-0.25.1-stegbewegung-20261217-081057.zip",
+    "zipSha256": "4e7e188ca641a750445e604a9e2cd8d60bb305369d8ddacceaa3f26d4fddcdf9",
+    "entries": 1349,
+    "gameFiles": 1324,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 155,
+    "zipBytes": 45903792,
+    "uploadBytesWithoutRootManifest": 48677589,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "c7b1fc58cf3c7d12db68db7a68b6b80791dd36524c7f4251e122ad4bd854d232",
+    "matchesHttpTest": null,
+    "version": "0.17.1-einheitenaktionen",
+    "zip": "Epochalon-0.17.1-einheitenaktionen-20261216-163329.zip",
+    "zipSha256": "e6d710bd137f3d2829eec4c2e4d2c7cc4d1339f579bf58a522950ca63e85abbd",
+    "entries": 1339,
+    "gameFiles": 1314,
+    "assets": 1209,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 138,
+    "zipBytes": 45849609,
+    "uploadBytesWithoutRootManifest": 48520662,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

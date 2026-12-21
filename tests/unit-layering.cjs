@@ -1,0 +1,21 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),game=fs.readFileSync('spiel/assets/game.js','utf8'),ui=fs.readFileSync('spiel/assets/interface.js','utf8');
+let checks=0;const ok=(v,label)=>{assert.ok(v,label);checks++;};
+class Point{constructor(owner){this.owner=owner;}set(x,y){this.owner.x=x;this.owner.y=y;}}
+class Graphic{constructor(){this.position=new Point(this);}ellipse(){return this;}poly(){return this;}fill(value){this.fillValue=value;return this;}stroke(value){this.strokeValue=value;return this;}}
+class Sprite{constructor(texture){this.texture=texture;this.position=new Point(this);}}
+class Label{constructor(options){this.options=options;this.position=new Point(this);}}
+const ticks=[],world={children:[],addChild(node){node.parent=this;this.children.push(node);}},units=[{id:17,owner:0,type:'M1-M1',x:4,y:4,definition:{asset:'first'}},{id:18,owner:0,type:'worker',x:4,y:4,definition:{asset:'second'}},{id:19,owner:0,type:'settler',x:4,y:4,definition:{asset:'third'}}];
+const ctx={world,state:{units,w:32,h:20,wrapX:false,cities:[]},selected:{unit:18},drawnBounds:{left:0,right:32,top:0,bottom:20},drawnDetail:true,PIXI:{Graphics:Graphic,Sprite,Text:Label,Assets:{load(){throw Error('Unerwartete Asset-Anfrage');}}},textures:{first:{id:'first'},second:{id:'second'},third:{id:'third'}},reducedMotion:true,lastPositions:new Map(),performance:{now:()=>0},app:{ticker:{add:fn=>ticks.push(fn),remove:fn=>{const i=ticks.indexOf(fn);if(i>=0)ticks.splice(i,1);}}}};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync('spiel/assets/camera.js','utf8'),ctx);
+vm.runInContext(game.slice(game.indexOf('function sprite('),game.indexOf('function connections(')),ctx);ctx.baseSprite=ctx.sprite;
+vm.runInContext(ui.slice(ui.indexOf('sprite=function('),ui.indexOf('\nsend=async function')),ctx);
+const start=game.indexOf(' for(const u of [...EpochalonCamera.copies(state.units'),end=game.indexOf('\n const c=state.civs[0]',start);assert(start>=0&&end>start);vm.runInContext('function drawUnits(){'+game.slice(start,end)+'}',ctx);
+const sprites=()=>world.children.filter(n=>n instanceof Sprite),order=()=>sprites().map(s=>s.texture.id).join(','),draw=()=>{world.children.length=0;ctx.drawUnits();};
+const snapshot=JSON.stringify(units),original=ctx.state.units;draw();ok(order()==='first,third,second','Aktive mittlere Einheit zuletzt mit eigenem Motiv');ok(ctx.state.units===original&&JSON.stringify(units)===snapshot,'Zeichnen ändert weder Spielstand noch Einheitenreihenfolge');ok(world.children.at(-3).strokeValue.color===0xffffff,'Auswahlellipse gehört zur obersten aktiven Einheit');
+ctx.selected={unit:17};draw();ok(order()==='second,third,first','Wechsel zur ersten Einheit stellt deren Motiv nach oben');ctx.selected={unit:19};draw();ok(order()==='first,second,third','Wechsel zur letzten Einheit bleibt korrekt');ctx.selected=null;draw();ok(order()==='first,second,third','Ohne aktive Einheit bleibt ursprüngliche Reihenfolge stabil');ctx.selected={city:4};draw();ok(order()==='first,second,third','Ortsauswahl täuscht keine aktive Einheit vor');
+ctx.selected={unit:18};ctx.drawnDetail=false;draw();const markers=world.children.filter(n=>n instanceof Graphic&&typeof n.fillValue==='object');ok(!sprites().length&&markers.at(-1).strokeValue.color===0xffffff,'Auch in Übersicht kommt aktive Markierung nach oben');
+ctx.drawnDetail=true;ctx.reducedMotion=false;units[0].x=3;draw();ok(ticks.length===1,'Nur wirklich bewegte Einheit wird animiert');ok(ctx.lastPositions.get(17).x===384&&ctx.lastPositions.get(18).x===512,'Animationspositionen bleiben der richtigen Einheit zugeordnet');ctx.performance.now=()=>200;for(const tick of [...ticks])tick();ok(!ticks.length&&sprites().find(s=>s.texture.id==='first').x===384,'Animation endet an eigener bestätigter Position');
+ctx.reducedMotion=true;ctx.state.w=4;ctx.state.h=8;ctx.state.wrapX=true;ctx.drawnBounds={left:-2,right:6,top:0,bottom:8};for(const u of units){u.x=3;u.y=2;}draw();ok(sprites().slice(-2).every(s=>s.texture.id==='second')&&sprites().length===6,'Alle sichtbaren Zylinderkopien der aktiven Einheit zuletzt');
+ctx.drawnBounds={left:0,right:1,top:0,bottom:1};draw();ok(!world.children.length,'Einheiten ausserhalb sichtbarer Blöcke bleiben ungezeichnet');
+console.log(checks+' Einheiten-Zeichenreihenfolgeprüfungen bestanden.');

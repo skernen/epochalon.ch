@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Epochalon ist ein Aufbauspiel durch die Zeitalter. Geplanter Entwicklungsstart: Q1 2027.">
   <title>Epochalon</title>
+  <link rel="icon" href="favicon.ico?v=logo1" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=logo1"><link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=logo1"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=logo1"><link rel="manifest" href="site.webmanifest?v=logo1"><meta name="theme-color" content="#162d32">
   <style>
     :root {
       color-scheme: dark;
@@ -27,9 +28,13 @@
       font: 600 clamp(2.75rem, 10vw, 6.5rem)/1.05 Georgia, serif;
       letter-spacing: .035em;
     }
+    .wordmark { display: block; width: 100%; height: auto; margin: 0 auto; }
     p { margin: 1.25rem auto 0; line-height: 1.6; }
     .intro { max-width: 27rem; font-size: 1.15rem; }
     .status { color: #e3bf82; }
+    nav { margin-top: 1.5rem; }
+    nav a { color: #e3bf82; text-underline-offset: .2em; }
+    nav a:focus-visible { outline: 3px solid #f4ebd8; outline-offset: 5px; }
     .status::before {
       content: "";
       display: block;
@@ -42,9 +47,10 @@
 </head>
 <body>
   <main>
-    <h1>Epochalon</h1>
+    <h1><img class="wordmark" src="assets/brand/epochalon-logo-gold.png" alt="Epochalon"></h1>
     <p class="intro">Ein Aufbauspiel, in dem du aus einer ersten Siedlung über die Zeitalter eine Gesellschaft aufbaust.</p>
     <p class="status">Geplanter Entwicklungsstart im 1. Quartal 2027</p>
+    <nav aria-label="Weitere Informationen"><a href="spiel/versionen.php">Versionsverlauf</a></nav>
   </main>
 </body>
 </html>

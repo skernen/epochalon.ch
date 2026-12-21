@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "abaa8a43887d9ea275e738a6bd94e4420141ec6a3fa4f592634e831e3b01535b",
+    "matchesHttpTest": null,
+    "version": "0.24.0-einheiten",
+    "zip": "Epochalon-0.24.0-einheiten-20261217-070436.zip",
+    "zipSha256": "bdb4c1e425a1925754dc883f747035664f79d5c44addfc352d2846a798df3f3d",
+    "entries": 1348,
+    "gameFiles": 1323,
+    "assets": 1209,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 154,
+    "zipBytes": 45898169,
+    "uploadBytesWithoutRootManifest": 48660630,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

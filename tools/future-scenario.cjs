@@ -1,0 +1,9 @@
+const fs=require('fs');let s=fs.readFileSync('tests/information-scenario.php','utf8');
+s=s.replace('$epoch=null;','$epoch=null;$finished=null;');
+s=s.replace("['W14-B1','H14-B1','G14-B1','K13-B1','W13-B2'","['W16-B1','H16-B1','H15-B1','L16-B1','B15-B1','B16-B1','W15-B1','G15-B1','G16-B1','K15-B1','K16-B1','M16-B2','L15-B2','W14-B1','H14-B1','G14-B1','K13-B1','W13-B2'");
+s=s.replace("foreach(['W14-B1','H14-B1','G14-B1','K13-B1'] as $powered)","foreach(['W16-B1','H16-B1','H15-B1','K16-B1','L16-B1','W14-B1','H14-B1','G14-B1','K13-B1'] as $powered)");
+s=s.replace("    $s=command($s,0,'turn',[]);",`    if(researchComplete($s['civs'][0])&&in_array('W16-B1',$s['cities'][0]['buildings'],true)&&in_array('H16-B1',$s['cities'][0]['buildings'],true))$s=command($s,0,'powerPriority',['city'=>1,'ids'=>['W16-B1','H16-B1']]);
+    $s=command($s,0,'beginTurn',[]);while($s['phase']==='ai')$s=command($s,0,'continueTurn',[]);
+    if(researchComplete($s['civs'][0])&&$finished===null)$finished=$s['turn'];`);
+s=s.replace("['era']>=6","['era']>=7").replace("$s['turn']>=$epoch+3","$finished!==null&&$s['turn']>=$finished+5").replaceAll("in_array('W14-B1',$s['cities'][0]['buildings'],true)","in_array('W16-B1',$s['cities'][0]['buildings'],true)").replaceAll("in_array('H14-B1',$s['cities'][0]['buildings'],true)","in_array('H16-B1',$s['cities'][0]['buildings'],true)").replaceAll("in_array('W14-B1',$s['cities'][0]['power']['powered'],true)","in_array('W16-B1',$s['cities'][0]['power']['powered'],true)").replaceAll("in_array('H14-B1',$s['cities'][0]['power']['powered'],true)","in_array('H16-B1',$s['cities'][0]['power']['powered'],true)").replace('KI-Rechenzentrum und Roboterfabrik gebaut und versorgt',"Autonomes Labor und Selbstwartende Fabrik gebaut und versorgt, Forschungsende Runde '.$finished.', danach weitergespielt").replace('sechster Epochenwechsel','siebter Epochenwechsel').replaceAll('Information','Zukunft');
+fs.writeFileSync('tests/future-scenario.php',s);

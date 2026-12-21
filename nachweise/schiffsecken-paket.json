@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "183a8685d79da31f28a77cf87028f5ebbfd2902605d274b58f35986904dbd590",
+    "matchesHttpTest": null,
+    "version": "0.30.1-schiffsecken",
+    "zip": "Epochalon-0.30.1-schiffsecken-20261217-110704.zip",
+    "zipSha256": "8fa5572216f14e023c1dbf4c1c69aa9a0d10c4329a7642157bc3cf271ac10e01",
+    "entries": 1349,
+    "gameFiles": 1324,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 155,
+    "zipBytes": 45940358,
+    "uploadBytesWithoutRootManifest": 48795448,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

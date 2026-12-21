@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "0de9497ebfe86346cf500193627c3405010386e11beeb40d8a8cdccaf78e5f3c",
+    "matchesHttpTest": null,
+    "version": "0.44.0-passagier-anzeige",
+    "zip": "Epochalon-0.44.0-passagier-anzeige-20261218-070442.zip",
+    "zipSha256": "21f8c249b31e08a1912923f3927d6e3f15a48bb97d3fe4db179fa03c75480842",
+    "entries": 1351,
+    "gameFiles": 1326,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 157,
+    "zipBytes": 45978789,
+    "uploadBytesWithoutRootManifest": 48917591,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

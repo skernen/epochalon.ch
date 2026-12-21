@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "c7d57566a51aac4b5b64637fe8340f6bd87eb9f0191d253726118073d7491530",
+    "matchesHttpTest": null,
+    "version": "0.19.0-dialoge",
+    "zip": "Epochalon-0.19.0-dialoge-20261216-193353.zip",
+    "zipSha256": "84e96905050c62749dc3e331de32546422f815b4407192ec430981348a2c0d0f",
+    "entries": 1340,
+    "gameFiles": 1315,
+    "assets": 1209,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 139,
+    "zipBytes": 45861282,
+    "uploadBytesWithoutRootManifest": 48557556,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

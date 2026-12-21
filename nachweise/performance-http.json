@@ -1,0 +1,25 @@
+{
+    "passed": true,
+    "checks": 24,
+    "cleanupComplete": true,
+    "fromUploadPackage": true,
+    "gameManifestSha256": "675a8743d7fa7c8cbe228587ca9dbf5a79843a9eb8f000b02ea05cf59a0f1ca2",
+    "commandRequestMs": {
+        "wait": [
+            2519.11
+        ],
+        "beginTurn": [
+            4183.8
+        ],
+        "continueTurn": [
+            1965.51,
+            1860.46,
+            2430.93
+        ]
+    },
+    "seconds": 53.51,
+    "environment": {
+        "php": "8.2.12",
+        "os": "Windows"
+    }
+}

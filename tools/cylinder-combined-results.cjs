@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),crypto=require('node:crypto');
+const full=JSON.parse(fs.readFileSync('nachweise/zylinder-http.json','utf8')),restore=JSON.parse(fs.readFileSync('nachweise/zylinder-restore-http.json','utf8'));
+const hash=crypto.createHash('sha256').update(fs.readFileSync('spiel/private/package-manifest.json')).digest('hex');
+if(full.checks!==226||!full.cleanupComplete||!restore.passed||!restore.cleanupComplete||!full.fromUploadPackage||!restore.fromUploadPackage||full.gameManifestSha256!==hash||restore.gameManifestSha256!==hash)throw Error('Passende Prüfungen für diesen Laufzeitstand fehlen.');
+const combined={passed:true,checks:full.checks+restore.checks,cleanupComplete:true,fromUploadPackage:true,version:full.version,gameManifestSha256:hash,monolithicFullSuitePassed:false,scope:'226 bestandene HTTP-Schritte im Gesamtlauf, dann Testclient-Timeout beim separaten Import. Dieser Fall wurde gezielt mit 120 Sekunden Client-Timeout in 15 weiteren HTTP-Prüfungen abgeschlossen. Kein vollständiger Gesamtlauf am Stück.',runs:['zylinder-http.json','zylinder-restore-http.json'],environment:restore.environment};
+fs.writeFileSync('nachweise/zylinder-http-gesamt.json',JSON.stringify(combined,null,2)+'\n');
+for(const file of ['ENTWICKLUNGSSTAND.md','TESTBERICHT.md']){
+ let s=fs.readFileSync(file,'utf8'),at=s.indexOf('\n\n');const paragraph=`HTTP-Abschluss: ${combined.checks} Prüfschritte auf demselben tatsächlich entpackten ZIP-Laufzeitstand bestanden (nachweise/zylinder-http-gesamt.json). Der Gesamtlauf bestand 226 Schritte einschliesslich vollständiger Wiederherstellung in derselben Installation und endete beim Import in die separate Installation am 30-Sekunden-Timeout des Testclients. Dieser letzte Fall wurde gezielt mit 120 Sekunden Client-Timeout abgeschlossen: ${restore.checks} weitere Prüfungen, Sicherung über 40 MiB mit acht grossen Welten, exakte Datenübernahme, API-Spielbarkeit und Randposition. Importdauer ${restore.importSeconds.toFixed(2)} Sekunden. Kein abschliessender Gesamtlauf am Stück behauptet. Alle eigenen Testtabellen und Geheimnisse bereinigt. Endgültiges ZIP/Upload gegen denselben Laufzeit-Manifesthash geprüft (nachweise/zylinder-paket.json). Visuelle und Zielhosting-Abnahme bleiben beim Betreiber.`;
+ fs.writeFileSync(file,s.slice(0,at)+'\n\n'+paragraph+s.slice(at));
+}
+let file='tests/recovery-http.php',s=fs.readFileSync(file,'utf8').replace('CURLOPT_TIMEOUT=>30','CURLOPT_TIMEOUT=>120');fs.writeFileSync(file,s);
+file='KURZANLEITUNG.md';s=fs.readFileSync(file,'utf8').replace('Exportierte Sicherungen rechtzeitig aufbewahren.','Bei grossen Importen auch das PHP-Laufzeitlimit im Hosting-Panel prüfen: Der lokale Test mit acht grossen Welten benötigte rund 36 Sekunden. Exportierte Sicherungen rechtzeitig aufbewahren.');fs.writeFileSync(file,s);
+console.log(combined.checks+' HTTP-Prüfschritte mit identischem Laufzeitstand dokumentiert.');

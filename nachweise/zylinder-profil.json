@@ -1,0 +1,37 @@
+{
+    "passed": true,
+    "checks": 39,
+    "seeds": [
+        {
+            "seed": 2027,
+            "generationMs": 846.49,
+            "twelveRoundsMs": 11449.1,
+            "turn": 13,
+            "cities": 3,
+            "stateBytes": 3717444,
+            "viewBytes": 627260
+        },
+        {
+            "seed": 99,
+            "generationMs": 724.75,
+            "twelveRoundsMs": 12404.54,
+            "turn": 13,
+            "cities": 3,
+            "stateBytes": 3715390,
+            "viewBytes": 627212
+        },
+        {
+            "seed": 601,
+            "generationMs": 844.52,
+            "twelveRoundsMs": 14763.77,
+            "turn": 13,
+            "cities": 3,
+            "stateBytes": 3718617,
+            "viewBytes": 627280
+        }
+    ],
+    "peakBytes": 109051904,
+    "php": "8.2.12",
+    "os": "Windows",
+    "scope": "Lokaler CLI-Test, keine Browser-Bildzeiten und kein Zielhosting-Test."
+}

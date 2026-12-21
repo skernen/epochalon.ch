@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "2bce07dedef4272eda3850fa92bc46dbb1c0ea461f9e6164b7898e342880df81",
+    "matchesHttpTest": null,
+    "version": "0.36.0-landdiagonalen",
+    "zip": "Epochalon-0.36.0-landdiagonalen-20261217-153626.zip",
+    "zipSha256": "ddef91412b129eb4496ab11b0b6e901677abe53ce5cf4b94ffba105dcf88f68b",
+    "entries": 1350,
+    "gameFiles": 1325,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 156,
+    "zipBytes": 45961468,
+    "uploadBytesWithoutRootManifest": 48862280,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

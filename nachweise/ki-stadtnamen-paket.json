@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "55785ed470c8de615351d45392dc44962a5586d4eae2f677929a9585de928f2e",
+    "matchesHttpTest": null,
+    "version": "0.41.0-ki-stadtnamen",
+    "zip": "Epochalon-0.41.0-ki-stadtnamen-20261217-164543.zip",
+    "zipSha256": "c092dc57ea181895072e7f080144c5f06e71db31b2417c9b15517db2eb7d3d46",
+    "entries": 1351,
+    "gameFiles": 1326,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 157,
+    "zipBytes": 45973241,
+    "uploadBytesWithoutRootManifest": 48899499,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

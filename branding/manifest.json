@@ -1,0 +1,133 @@
+{
+    "version": 1,
+    "files": [
+        {
+            "file": "icons/apple-touch-icon.png",
+            "width": 180,
+            "height": 180,
+            "sha256": "746d83d090a6f2d25d4a084c819a76a14a0ce7fef60b87001f62a5d80c0ac3c9"
+        },
+        {
+            "file": "icons/favicon-16.png",
+            "width": 16,
+            "height": 16,
+            "sha256": "a8d22ad5a5606b5b772b0550ed92e9b4283b85363e3bf548f51bfb113656f5d3"
+        },
+        {
+            "file": "icons/favicon-192.png",
+            "width": 192,
+            "height": 192,
+            "sha256": "ee2f56d4676a7b37e4f8a0d1ba2f42e12af4e89937d3e70e7099d5848ba708e4"
+        },
+        {
+            "file": "icons/favicon-32.png",
+            "width": 32,
+            "height": 32,
+            "sha256": "08f6a9cbd2c2edd9a11065e0f29787488f58531fde9cb7f8b587ef41d2c1374b"
+        },
+        {
+            "file": "icons/favicon-48.png",
+            "width": 48,
+            "height": 48,
+            "sha256": "897c18fd778004195ffc77580b2c99c13128e0b11c0c1b122c299b0ac9b98a72"
+        },
+        {
+            "file": "icons/favicon-512.png",
+            "width": 512,
+            "height": 512,
+            "sha256": "2a4883e34d3f99af1811b4c3480a219848e99cfb9bab5d22c7ed2d4d42d088e8"
+        },
+        {
+            "file": "icons/favicon-96.png",
+            "width": 96,
+            "height": 96,
+            "sha256": "17afbae7f969761d520e8f84d8271b0ab48122134fbd15ca3695e1f6305e631b"
+        },
+        {
+            "file": "icons/maskable-512.png",
+            "width": 512,
+            "height": 512,
+            "sha256": "40a2a04efd709f684c2e7b65e0eeb4e65a00647e6c800e0a256bad7cb5f93b7f"
+        },
+        {
+            "file": "spiel/icons/apple-touch-icon.png",
+            "width": 180,
+            "height": 180,
+            "sha256": "746d83d090a6f2d25d4a084c819a76a14a0ce7fef60b87001f62a5d80c0ac3c9"
+        },
+        {
+            "file": "spiel/icons/favicon-16.png",
+            "width": 16,
+            "height": 16,
+            "sha256": "a8d22ad5a5606b5b772b0550ed92e9b4283b85363e3bf548f51bfb113656f5d3"
+        },
+        {
+            "file": "spiel/icons/favicon-192.png",
+            "width": 192,
+            "height": 192,
+            "sha256": "ee2f56d4676a7b37e4f8a0d1ba2f42e12af4e89937d3e70e7099d5848ba708e4"
+        },
+        {
+            "file": "spiel/icons/favicon-32.png",
+            "width": 32,
+            "height": 32,
+            "sha256": "08f6a9cbd2c2edd9a11065e0f29787488f58531fde9cb7f8b587ef41d2c1374b"
+        },
+        {
+            "file": "spiel/icons/favicon-48.png",
+            "width": 48,
+            "height": 48,
+            "sha256": "897c18fd778004195ffc77580b2c99c13128e0b11c0c1b122c299b0ac9b98a72"
+        },
+        {
+            "file": "spiel/icons/favicon-512.png",
+            "width": 512,
+            "height": 512,
+            "sha256": "2a4883e34d3f99af1811b4c3480a219848e99cfb9bab5d22c7ed2d4d42d088e8"
+        },
+        {
+            "file": "spiel/icons/favicon-96.png",
+            "width": 96,
+            "height": 96,
+            "sha256": "17afbae7f969761d520e8f84d8271b0ab48122134fbd15ca3695e1f6305e631b"
+        },
+        {
+            "file": "spiel/icons/maskable-512.png",
+            "width": 512,
+            "height": 512,
+            "sha256": "40a2a04efd709f684c2e7b65e0eeb4e65a00647e6c800e0a256bad7cb5f93b7f"
+        },
+        {
+            "file": "epochalon-logo-dunkel.png",
+            "width": 2078,
+            "height": 640,
+            "sha256": "17f91f66ba4ad26824a1781a0d1efe6841456162911888fb529b4c3c354c90e0",
+            "source": "OpenAI Imagegen und lokaler PHP-GD/Freetype-Export",
+            "license": "Eigene KI-Bildmarke, lokal gerenderter Schriftzug; keine Schriftdatei verteilt"
+        },
+        {
+            "file": "epochalon-logo-gold.png",
+            "width": 2078,
+            "height": 640,
+            "sha256": "e8a82352c49c9d4e570701e0ba10eb9e53517274e62da890898e06eb9bb5c5bf",
+            "source": "OpenAI Imagegen und lokaler PHP-GD/Freetype-Export",
+            "license": "Eigene KI-Bildmarke, lokal gerenderter Schriftzug; keine Schriftdatei verteilt"
+        },
+        {
+            "file": "epochalon-logo-source.png",
+            "width": 1254,
+            "height": 1254,
+            "sha256": "a270cca722f03362fde389eb55429f3fd1dd1e26684d3ce20b7c68a568a4f61d",
+            "source": "OpenAI Imagegen und lokaler PHP-GD/Freetype-Export",
+            "license": "Eigene KI-Bildmarke, lokal gerenderter Schriftzug; keine Schriftdatei verteilt"
+        },
+        {
+            "file": "epochalon-mark.png",
+            "width": 1024,
+            "height": 1024,
+            "sha256": "e7d6c562212d77bb0e8a37cb52a81d8a7fd5a021af9e2002c7ed0be7e183f64e",
+            "source": "OpenAI Imagegen und lokaler PHP-GD/Freetype-Export",
+            "license": "Eigene KI-Bildmarke, lokal gerenderter Schriftzug; keine Schriftdatei verteilt"
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "e2ac8bea2e603212ed03804ec75c9fbafc2bd162aab890c12dab6f45ffe19c15",
+    "matchesHttpTest": null,
+    "version": "0.28.0-berater",
+    "zip": "Epochalon-0.28.0-berater-20261217-103552.zip",
+    "zipSha256": "da4d0b5ac49195f20e92c9cc6b442cb19c527a0e69d234951c26353f36b1e2ab",
+    "entries": 1349,
+    "gameFiles": 1324,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 155,
+    "zipBytes": 45924272,
+    "uploadBytesWithoutRootManifest": 48744461,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

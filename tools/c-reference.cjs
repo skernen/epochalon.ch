@@ -1,0 +1,3 @@
+const fs=require('fs');const p='spiel/assets/game.js';let s=fs.readFileSync(p,'utf8');const start=s.indexOf('function connections(t,kind){'),end=s.indexOf('\nfunction render()',start);if(start<0||end<start)throw Error('Connections helper missing');s=s.slice(0,start)+"function connections(t,kind){return EpochalonNetworks.surfaceMask(t,kind,state.tiles,state.w,state.h);}\n"+s.slice(end);fs.writeFileSync(p,s);
+const ref='spiel/assets/reference.js';fs.copyFileSync(ref,'tools/reference-before-c.js');
+let html=fs.readFileSync('spiel/referenz.html','utf8');html=html.replace('<script src="assets/reference.js', '<script src="assets/network-topology.js?v=c1"></script><script src="assets/reference.js');fs.writeFileSync('spiel/referenz.html',html);

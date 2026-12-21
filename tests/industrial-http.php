@@ -1,0 +1,20 @@
+<?php
+require_once __DIR__.'/small-world.php';
+require_once __DIR__.'/keep-http-opponents.php';
+if(!preg_match('/^it[a-f0-9]{8}_$/D',$c['prefix']))throw new RuntimeException('Isolierte Testinstallation erforderlich.');
+[$status,$body]=request('api.php',json_encode(['action'=>'new','difficulty'=>'easy']),$csrf);$industryGame=(int)json_decode($body,true)['id'];
+$industry=smallGame(2027,'easy');foreach($industry['tiles'] as &$tile){$tile['ground']='grass';$tile['river']=false;$tile['relief']=null;$tile['vegetation']=null;$tile['resource']=null;$tile['owner']=0;}unset($tile);$industry['units'][0]['x']=8;$industry['units'][0]['y']=8;$industry=command($industry,0,'found',['unit'=>1]);$industry['units']=[];
+foreach($industry['civs'] as &$civ){$civ['done']=implementedResearch();$civ['active']=null;$civ['kind']='human';}unset($civ);$industry['cities'][0]['buildings']=['G12-B1','H12-B1','W10-B1'];
+foreach([[2,12,1],[3,16,2],[4,20,0]] as [$id,$x,$owner]){$city=$industry['cities'][0];$city['id']=$id;$city['x']=$x;$city['owner']=$owner;$city['name']='HTTP-Industrieort '.$id;$city['buildings']=$id===4?['B12-B2','W11-B1','W12-B1']:['G12-B1'];$industry['cities'][]=$city;$industry['tiles'][8*32+$x]['owner']=$owner;}
+$industry['tiles'][9*32+8]['resource']='coal';$industry['tiles'][9*32+8]['mine']=true;$industry['tiles'][9*32+8]['road']=true;$industry['tiles'][9*32+8]['improvements']=['H11-I2-coal'];
+// Eigene Leitung auf einer Parallelreihe, ohne fremdes Gebiet als Leiter.
+for($x=8;$x<=20;$x++)$industry['tiles'][7*32+$x]['improvements']=['B12-I1'];$industry['tiles'][8*32+20]['improvements']=['B12-I1'];
+foreach($industry['civs'] as &$civ)foreach($industry['cities'] as $city)$civ['cityMemory'][$city['id']]=$city;unset($civ);reveal($industry);$industry['version']=0;
+keepHttpOpponents($industry);$q=$pdo->prepare('UPDATE `'.$c['prefix'].'games` SET state=?,version=0 WHERE id=?');$q->execute([json_encode($industry),$industryGame]);
+[$status,$body]=request('api.php?game='.$industryGame);$iv=json_decode($body,true);$ownCities=array_column($iv['cities'],null,'id');ok($status===200&&in_array('W12-B1',$ownCities[4]['power']['powered'],true)&&!isset($ownCities[2]['power']),'HTTP: Eigenes Stromnetz sichtbar, fremde Energiedaten verborgen');
+$offer=['game'=>$industryGame,'commandId'=>bin2hex(random_bytes(16)),'version'=>0,'action'=>'offerConference','params'=>['cities'=>[1,2,3]]];[$status,$first]=request('api.php',json_encode($offer),$csrf);$iv=json_decode($first,true);ok($status===200&&$iv['conferences'][0]['accepted']===[0],'HTTP: Konferenzvorschlag speichert ausschliesslich eigene Zustimmung');[$status,$again]=request('api.php',json_encode($offer),$csrf);ok($status===200&&$again===$first,'HTTP: Doppelte Konferenzanfrage liefert identische Quittung');
+[$status]=request('api.php',json_encode(['game'=>$industryGame,'commandId'=>bin2hex(random_bytes(16)),'version'=>$iv['version'],'action'=>'answerConference','slot'=>1,'params'=>['conference'=>1,'accept'=>true,'slot'=>1]]),$csrf);ok($status===400,'HTTP: Eingeschleuster Platz kann fremde Konferenzzustimmung nicht ersetzen');
+// Zwei Computerplätze beantworten denselben gespeicherten Vorschlag über die normale Runde.
+$q=$pdo->prepare('SELECT state FROM `'.$c['prefix'].'games` WHERE id=?');$q->execute([$industryGame]);$industry=json_decode($q->fetchColumn(),true);$industry['civs'][1]['kind']='ai';$industry['civs'][2]['kind']='ai';$industry['rng']=1;$q=$pdo->prepare('UPDATE `'.$c['prefix'].'games` SET state=? WHERE id=?');$q->execute([json_encode($industry),$industryGame]);
+$round=['game'=>$industryGame,'commandId'=>bin2hex(random_bytes(16)),'version'=>$iv['version'],'action'=>'turn','params'=>[]];[$status,$first]=request('api.php',json_encode($round),$csrf);$iv=json_decode($first,true);ok($status===200&&$iv['conferences'][0]['status']!=='pending','HTTP: KI beantwortet multilateralen Vorschlag über Rundenbefehl');[$status,$again]=request('api.php',json_encode($round),$csrf);ok($status===200&&$again===$first,'HTTP: Wiederholte Runde bucht Strom und Konferenzantworten einmal');
+unset($industry,$iv,$offer,$round,$industryGame);

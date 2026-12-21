@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "cb5f87e3d8e84ae79099c2734d45f5e0d7237c9e9e821cce379e9e6356d8d25f",
+    "matchesHttpTest": null,
+    "version": "0.22.0-passworthilfe",
+    "zip": "Epochalon-0.22.0-passworthilfe-20261217-061753.zip",
+    "zipSha256": "2809d7431468783af00db8a5acb7a400e7cc485a01678c5613c26e145c475735",
+    "entries": 1348,
+    "gameFiles": 1323,
+    "assets": 1209,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 154,
+    "zipBytes": 45886644,
+    "uploadBytesWithoutRootManifest": 48621875,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

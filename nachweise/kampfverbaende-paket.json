@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "dbb548dbee6943230b675f26cc930ff5c6320c5b67ec5a596a8bfc9c796f830a",
+    "matchesHttpTest": null,
+    "version": "0.49.0-kampfverbaende",
+    "zip": "Epochalon-0.49.0-kampfverbaende-20261218-082238.zip",
+    "zipSha256": "9e9a69393235988494fcd98d0caa914e45fe89b43c3505e456ceeb5bcface7dd",
+    "entries": 1352,
+    "gameFiles": 1327,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 158,
+    "zipBytes": 46003371,
+    "uploadBytesWithoutRootManifest": 49000808,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

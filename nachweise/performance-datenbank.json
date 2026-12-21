@@ -1,0 +1,53 @@
+{
+    "localHost": false,
+    "samples": [
+        {
+            "requestedCompression": false,
+            "activeCompression": "OFF",
+            "connectMs": 151.15,
+            "queryMs": 88.99,
+            "roundtripPayloadBytes": 4050000,
+            "payloadMs": 4126.9
+        },
+        {
+            "requestedCompression": false,
+            "activeCompression": "OFF",
+            "connectMs": 142.92,
+            "queryMs": 81.68,
+            "roundtripPayloadBytes": 4050000,
+            "payloadMs": 3288.27
+        },
+        {
+            "requestedCompression": false,
+            "activeCompression": "OFF",
+            "connectMs": 127.03,
+            "queryMs": 94.32,
+            "roundtripPayloadBytes": 4050000,
+            "payloadMs": 5756.57
+        },
+        {
+            "requestedCompression": true,
+            "activeCompression": "ON",
+            "connectMs": 160.87,
+            "queryMs": 95.75,
+            "roundtripPayloadBytes": 4050000,
+            "payloadMs": 275.24
+        },
+        {
+            "requestedCompression": true,
+            "activeCompression": "ON",
+            "connectMs": 134.29,
+            "queryMs": 77.38,
+            "roundtripPayloadBytes": 4050000,
+            "payloadMs": 258.93
+        },
+        {
+            "requestedCompression": true,
+            "activeCompression": "ON",
+            "connectMs": 177.69,
+            "queryMs": 125.91,
+            "roundtripPayloadBytes": 4050000,
+            "payloadMs": 310.98
+        }
+    ]
+}

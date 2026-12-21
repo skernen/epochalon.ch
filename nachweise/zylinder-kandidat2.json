@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "9f201882cdfc662c09a43e9135b938ef6d96b343c715fead6e65ac3a42286e56",
+    "matchesHttpTest": null,
+    "version": "0.15.0-zylinderwelt",
+    "zip": "Epochalon-0.15.0-zylinderwelt-20261216-133029.zip",
+    "zipSha256": "5348fd7c5274303b4a09c5de965a68edf2f0268d5cc8bab20ba83eeba0a14fe6",
+    "entries": 1252,
+    "gameFiles": 1228,
+    "assets": 1133,
+    "decodedImages": 1159,
+    "atlasSheets": 4,
+    "staticReferencesChecked": 127,
+    "zipBytes": 44608869,
+    "uploadBytesWithoutRootManifest": 47127678,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

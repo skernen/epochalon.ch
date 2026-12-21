@@ -1,0 +1,95 @@
+{
+    "mode": "profile",
+    "scenario": "late",
+    "measurementsMs": {
+        "playerView": 714.268,
+        "playerCommand": 25.366,
+        "computerTurn": 3666.122,
+        "round": 5547.383,
+        "stateEncode": 74.117,
+        "viewEncode": 32.483
+    },
+    "functions": {
+        "aiOrders": {
+            "calls": 3,
+            "ms": 9195.598
+        },
+        "command": {
+            "calls": 50,
+            "ms": 6894.582
+        },
+        "aiNetworkPlan": {
+            "calls": 3,
+            "ms": 6757.087
+        },
+        "advanceTurn": {
+            "calls": 1,
+            "ms": 5535.508
+        },
+        "aiBuildPath": {
+            "calls": 487,
+            "ms": 5122.588
+        },
+        "aiKnownWorld": {
+            "calls": 6,
+            "ms": 2860.837
+        },
+        "hydrate": {
+            "calls": 51,
+            "ms": 886.219
+        },
+        "playerView": {
+            "calls": 1,
+            "ms": 714.256
+        },
+        "informationPower": {
+            "calls": 132,
+            "ms": 134.696
+        },
+        "connectedTiles": {
+            "calls": 1309,
+            "ms": 122.425
+        },
+        "buildOptions": {
+            "calls": 7,
+            "ms": 102.163
+        },
+        "resourceAccess": {
+            "calls": 455,
+            "ms": 92.194
+        },
+        "powerCanServe": {
+            "calls": 70,
+            "ms": 70.657
+        },
+        "powerSnapshot": {
+            "calls": 62,
+            "ms": 64.912
+        },
+        "reveal": {
+            "calls": 50,
+            "ms": 55.735
+        },
+        "localResourceAccess": {
+            "calls": 458,
+            "ms": 48.972
+        },
+        "unitActions": {
+            "calls": 38,
+            "ms": 13.651
+        },
+        "economy": {
+            "calls": 1,
+            "ms": 2.31
+        }
+    },
+    "peakBytes": 211812352,
+    "stateSha256": "21d4a4c2965401d2309b342f9cd1690391ec2bc1be9237a98a30847adb1a747b",
+    "aiSha256": "de5bfe67d7b52649f662b148e33930eec4d61a18576f283103e107f726e65fe7",
+    "commandSha256": "3823a67771d0db9e7e96e23377465503531a5418d728a1f933fba22399a8e965",
+    "viewSha256": "80b849e8ec82a0c26a1a0184d63fa8049a47171d90e94e406d59480cb412e27e",
+    "environment": {
+        "php": "8.2.12",
+        "os": "Windows"
+    }
+}

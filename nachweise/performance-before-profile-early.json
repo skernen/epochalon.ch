@@ -1,0 +1,87 @@
+{
+    "mode": "profile",
+    "scenario": "early",
+    "measurementsMs": {
+        "playerView": 166.526,
+        "playerCommand": 38.994,
+        "computerTurn": 306.199,
+        "round": 655.651,
+        "stateEncode": 27.796,
+        "viewEncode": 2.663
+    },
+    "functions": {
+        "aiOrders": {
+            "calls": 3,
+            "ms": 939.249
+        },
+        "aiKnownWorld": {
+            "calls": 6,
+            "ms": 835.396
+        },
+        "command": {
+            "calls": 5,
+            "ms": 751.988
+        },
+        "advanceTurn": {
+            "calls": 1,
+            "ms": 637.325
+        },
+        "aiNetworkPlan": {
+            "calls": 3,
+            "ms": 461.89
+        },
+        "playerView": {
+            "calls": 1,
+            "ms": 166.518
+        },
+        "hydrate": {
+            "calls": 6,
+            "ms": 129.787
+        },
+        "reveal": {
+            "calls": 5,
+            "ms": 1.15
+        },
+        "buildOptions": {
+            "calls": 4,
+            "ms": 1.11
+        },
+        "unitActions": {
+            "calls": 14,
+            "ms": 1.1
+        },
+        "powerSnapshot": {
+            "calls": 14,
+            "ms": 0.932
+        },
+        "informationPower": {
+            "calls": 14,
+            "ms": 0.862
+        },
+        "economy": {
+            "calls": 1,
+            "ms": 0.447
+        },
+        "connectedTiles": {
+            "calls": 17,
+            "ms": 0.324
+        },
+        "localResourceAccess": {
+            "calls": 10,
+            "ms": 0.302
+        },
+        "resourceAccess": {
+            "calls": 7,
+            "ms": 0.28
+        }
+    },
+    "peakBytes": 98566144,
+    "stateSha256": "dac6b153915b5007c2d1d3e86c4a51efa322dca9ddf400a90b8bc2c9f2e1530c",
+    "aiSha256": "9f416230460aa318d9214ccd3bc5a67589d4e0e21da302505b7ab238d0416d47",
+    "commandSha256": "5f40e9c1174ac93e4fea597c4e79d1cb85fe5bd1a38cee1448d59dd0c85cc91f",
+    "viewSha256": "be8ceb423a70037cfa3b6d4fa79c87dcfb800cae7e83edc4c3fb73004d54c9f0",
+    "environment": {
+        "php": "8.2.12",
+        "os": "Windows"
+    }
+}

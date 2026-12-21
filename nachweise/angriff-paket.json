@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "194a5d6f791b51127ab8b2f7b676f9a39f9bc34acc6bb5aec6547de3b5bda375",
+    "matchesHttpTest": null,
+    "version": "0.40.0-angriff",
+    "zip": "Epochalon-0.40.0-angriff-20261217-164056.zip",
+    "zipSha256": "f5f8c6a78ec4e5d14495d331a8121a93c456bcd102791d30ddf860066b0824c9",
+    "entries": 1351,
+    "gameFiles": 1326,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 157,
+    "zipBytes": 45971561,
+    "uploadBytesWithoutRootManifest": 48894290,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

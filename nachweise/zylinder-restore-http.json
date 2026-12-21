@@ -1,0 +1,16 @@
+{
+    "passed": true,
+    "checks": 15,
+    "cleanupComplete": true,
+    "fromUploadPackage": true,
+    "version": "0.15.0-zylinderwelt",
+    "gameManifestSha256": "9f201882cdfc662c09a43e9135b938ef6d96b343c715fead6e65ac3a42286e56",
+    "seconds": 112.38,
+    "importSeconds": 35.579097032547,
+    "environment": {
+        "php": "8.2.12",
+        "os": "Windows",
+        "uploadMax": "64M",
+        "postMax": "72M"
+    }
+}

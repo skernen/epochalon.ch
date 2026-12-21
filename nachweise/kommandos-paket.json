@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "ac06b0cc2a93e3b0ca5a002051e78b842fba5f29fa1f04fdf0bd3c83cdf3e44c",
+    "matchesHttpTest": null,
+    "version": "0.46.0-kommandos",
+    "zip": "Epochalon-0.46.0-kommandos-20261218-073411.zip",
+    "zipSha256": "563b5c40bed2ca6317b700b8716115df41335ff3c19d4763981654d2c860b0b6",
+    "entries": 1351,
+    "gameFiles": 1326,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 157,
+    "zipBytes": 45987534,
+    "uploadBytesWithoutRootManifest": 48948012,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

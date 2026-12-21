@@ -1,0 +1,21 @@
+{
+    "passed": true,
+    "checks": 16,
+    "cleanupComplete": true,
+    "fromUploadPackage": true,
+    "gameManifestSha256": "c7d57566a51aac4b5b64637fe8340f6bd87eb9f0191d253726118073d7491530",
+    "measurements": {
+        "oldRoundRequestsMs": 8301.259999999998,
+        "backgroundStartMs": 1571.08,
+        "backgroundBatchMs": 3393.48,
+        "backgroundRoundRequestsMs": 4964.56,
+        "parallelReadMs": 1020.38,
+        "parallelReadFinishedBeforeBackground": true,
+        "world": "160x100, Seed 2027"
+    },
+    "seconds": 40.72,
+    "environment": {
+        "php": "8.2.12",
+        "os": "Windows"
+    }
+}

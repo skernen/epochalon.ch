@@ -1,0 +1,13 @@
+{
+    "passed": false,
+    "checks": 196,
+    "cleanupComplete": true,
+    "fromUploadPackage": true,
+    "version": "0.15.0-zylinderwelt",
+    "gameManifestSha256": "8f825f17e3384c53b608cc8a1767660b7b160fa25d1e110d15961a95b4d3db47",
+    "seconds": 420.39,
+    "environment": {
+        "php": "8.2.12",
+        "os": "Windows"
+    }
+}

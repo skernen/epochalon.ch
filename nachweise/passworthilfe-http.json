@@ -1,0 +1,7 @@
+{
+    "passed": true,
+    "checks": 54,
+    "cleanupComplete": true,
+    "delivery": "Lokale MIME-Erfassung, kein externer Versand.",
+    "php": "8.2.12"
+}

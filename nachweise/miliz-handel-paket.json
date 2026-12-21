@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "2695986c93d2e5fd1831f073c74c778f1fa51aa3d845f5c9a3243aa01833a423",
+    "matchesHttpTest": null,
+    "version": "0.35.0-miliz-handel",
+    "zip": "Epochalon-0.35.0-miliz-handel-20261217-153142.zip",
+    "zipSha256": "8e35362dd06e60201df2ecfbb6cc502f89fabc70bb2741d50dae5f5a5feb5e78",
+    "entries": 1350,
+    "gameFiles": 1325,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 156,
+    "zipBytes": 45959700,
+    "uploadBytesWithoutRootManifest": 48856347,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "96f016a5d36ffbebaa44501e532c237ccfcb9abdab71663f27ca4221a0b668aa",
+    "matchesHttpTest": null,
+    "version": "0.38.0-bauwahl",
+    "zip": "Epochalon-0.38.0-bauwahl-20261217-155626.zip",
+    "zipSha256": "62e447e9077079e0d6c357482eba208a158bd065c6f21dfa3e694b4ba8ebe171",
+    "entries": 1350,
+    "gameFiles": 1325,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 156,
+    "zipBytes": 45964899,
+    "uploadBytesWithoutRootManifest": 48873513,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

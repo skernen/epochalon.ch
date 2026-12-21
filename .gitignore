@@ -13,3 +13,13 @@
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+/spiel/private/config.php
+/spiel/private/mail.php
+/spiel/private/*.lock
+/spiel/private/owner-*.txt
+/spiel/private/installed.json
+/spiel/private/setup-state.json
+/spiel/private/*.log
+/dist/
+/tmp/

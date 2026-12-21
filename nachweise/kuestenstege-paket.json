@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "c9943e616aae993ab2f56b1011b1d97c3ab9e794497b0d5ad8992e1f05449d07",
+    "matchesHttpTest": null,
+    "version": "0.25.0-kuestenstege",
+    "zip": "Epochalon-0.25.0-kuestenstege-20261217-080255.zip",
+    "zipSha256": "8b9466fdbe609ca6dd6900ef981cf58618b43085498115748e24d6fc7da33459",
+    "entries": 1349,
+    "gameFiles": 1324,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 155,
+    "zipBytes": 45902546,
+    "uploadBytesWithoutRootManifest": 48673257,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

@@ -1,0 +1,17 @@
+{
+    "version": "0.10.0-b-sieg",
+    "zip": "Epochalon-0.10.0-b-sieg-20261215-154357.zip",
+    "zipSha256": "43bd2d15bc100bb50d2ede975ba311bf8dc294126ba8b097d7debae023817f66",
+    "entries": 1245,
+    "gameFiles": 1222,
+    "assets": 1133,
+    "decodedImages": 1159,
+    "atlasSheets": 4,
+    "staticReferencesChecked": 109,
+    "zipBytes": 44487213,
+    "uploadBytesWithoutRootManifest": 46743419,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

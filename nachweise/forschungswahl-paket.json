@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "29a4d3126d6a68210f4fc5bdbb7ca8a60c33d2aa5921813a3d79186fc2ae6119",
+    "matchesHttpTest": null,
+    "version": "0.18.1-forschungswahl",
+    "zip": "Epochalon-0.18.1-forschungswahl-20261216-171739.zip",
+    "zipSha256": "ef7e95f076e297de01f89b17399b83dd28423af975efba13f14142cd0a2d8ee1",
+    "entries": 1340,
+    "gameFiles": 1315,
+    "assets": 1209,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 139,
+    "zipBytes": 45857396,
+    "uploadBytesWithoutRootManifest": 48543909,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

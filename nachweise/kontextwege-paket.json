@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "a86f4f6dd2d0c01bd6028747c9566a3607204f16bd59152e3a1d0345754ff927",
+    "matchesHttpTest": null,
+    "version": "0.32.0-kontextwege",
+    "zip": "Epochalon-0.32.0-kontextwege-20261217-112908.zip",
+    "zipSha256": "5d47a12f75e2db6419184f9f86f6310fa5e0e8f94fd7bbc0e6ecad467d9b2a62",
+    "entries": 1349,
+    "gameFiles": 1324,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 155,
+    "zipBytes": 45947741,
+    "uploadBytesWithoutRootManifest": 48818713,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

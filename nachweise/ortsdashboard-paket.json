@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "ad061d937a5bb4ec46f9efcc42e96570b98172c583213a00f1838b6021ea2b5a",
+    "matchesHttpTest": null,
+    "version": "0.23.0-ortsdashboard",
+    "zip": "Epochalon-0.23.0-ortsdashboard-20261217-064307.zip",
+    "zipSha256": "ba258b8d846eba1e277d9430d61482d7dac2df8a6239ae2aa315b50ecdcf9c03",
+    "entries": 1348,
+    "gameFiles": 1323,
+    "assets": 1209,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 154,
+    "zipBytes": 45892416,
+    "uploadBytesWithoutRootManifest": 48641631,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

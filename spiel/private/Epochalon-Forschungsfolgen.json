@@ -1,0 +1,2237 @@
+{
+  "version": "0.1",
+  "researchVersion": "0.2",
+  "status": "Vorschlag",
+  "types": {
+    "Z": "Zivile Einheit",
+    "M": "Militärische Einheit",
+    "B": "Bauwerk",
+    "I": "Infrastruktur"
+  },
+  "rules": [
+    "Jede Zivilisation startet mit einem Siedler, der bei der Gründung des ersten Orts verbraucht wird. Weitere Siedler können ab L2 ausgebildet werden. Alle Freischaltungen gelten für die Zivilisation, die die Forschung abschliesst.",
+    "Eine Ablösung sperrt neue Aufträge für den Vorgänger, sobald der Nachfolger vor Ort für denselben Zweck eingesetzt werden kann. Bei Strecken zählt die gesamte Verbindung. Prüfe die Bedingungen bei jeder Änderung am Netz erneut.",
+    "Bestehende Einheiten, Gebäude und Anlagen bleiben erhalten. Begonnene Aufträge dürfen fertig werden. Noch nicht begonnene Aufträge für gesperrte Vorgänger pausieren bis zur Wahl des Nachfolgers oder zum Abbruch.",
+    "Aufwertung ist freiwillig. Als Kostenansatz gilt die positive Differenz der Produktionskosten. Bei direktem Sprung über mehrere Stufen gelten alle nötigen Standortbedingungen. Der alte Typ bleibt bis zum Abschluss aktiv.",
+    "Beim Aufwerten bleiben Standort, Erfahrung und kompatible Aufträge erhalten. Der Nachfolger ersetzt die Wirkung des Vorgängers. Die angegebenen Gesamtwerte werden nicht mit früheren Stufen addiert.",
+    "Verschiedene Aufgaben bleiben parallel verfügbar. Ein Acker kann bewässert sein. Strasse und Gleis können dasselbe Feld nutzen. Ein Ruderboot bleibt für Binnengewässer nützlich.",
+    "Bei Stromausfall ruhen stromabhängige Zusatzleistungen. Frühere baubare Varianten stehen bei fehlenden Netzbedingungen wieder zur Wahl. Bestehende Anlagen werden dabei nicht automatisch zurückgebaut.",
+    "Für die Spielhilfe werden Freischaltungen und Ablösungen aus denselben Daten gelesen. Die umgekehrte Beziehung «wird abgelöst durch» ergibt sich aus replaces."
+  ],
+  "effects": [
+    {
+      "id": "F",
+      "name": "Beherrschung des Feuers",
+      "unlocks": [
+        {
+          "id": "F-B1",
+          "name": "Feuerstelle",
+          "type": "B",
+          "researchId": "F",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Der Ort kann pro Runde eine zusätzliche Person mit Nahrung versorgen."
+    },
+    {
+      "id": "T",
+      "name": "Erste Werkzeuge",
+      "unlocks": [
+        {
+          "id": "T-Z1",
+          "name": "Arbeitstrupp",
+          "type": "Z",
+          "researchId": "T",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Kann Wald roden und später freigeschaltete Feldverbesserungen bauen."
+    },
+    {
+      "id": "L1",
+      "name": "Garen von Nahrung",
+      "unlocks": [
+        {
+          "id": "L1-B1",
+          "name": "Kochhaus",
+          "type": "B",
+          "researchId": "L1",
+          "replaces": "F-B1",
+          "condition": null
+        }
+      ],
+      "description": "Versorgt zwei zusätzliche Personen pro Runde."
+    },
+    {
+      "id": "L2",
+      "name": "Ackerbau",
+      "unlocks": [
+        {
+          "id": "L2-I1",
+          "name": "Acker",
+          "type": "I",
+          "researchId": "L2",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "L2-Z2",
+          "name": "Siedler",
+          "type": "Z",
+          "researchId": "L2",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Ein bewirtschafteter Acker auf geeignetem Boden liefert +1 Nahrung pro Runde. Ab jetzt können Orte weitere Siedler für neue Gründungen ausbilden."
+    },
+    {
+      "id": "L3",
+      "name": "Bewässerung",
+      "unlocks": [
+        {
+          "id": "L3-I1",
+          "name": "Bewässerungsgraben",
+          "type": "I",
+          "researchId": "L3",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Neben einer Wasserquelle erhält ein Acker zusätzlich +1 Nahrung."
+    },
+    {
+      "id": "L4",
+      "name": "Pflugwirtschaft",
+      "unlocks": [
+        {
+          "id": "L4-I1",
+          "name": "Pflugfeld",
+          "type": "I",
+          "researchId": "L4",
+          "replaces": "L2-I1",
+          "condition": null
+        }
+      ],
+      "description": "Liefert +2 Nahrung auf geeignetem Boden. Bewässerung bleibt erhalten."
+    },
+    {
+      "id": "L5",
+      "name": "Fruchtwechsel",
+      "unlocks": [
+        {
+          "id": "L5-B1",
+          "name": "Feldscheune",
+          "type": "B",
+          "researchId": "L5",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Ab zwei bewirtschafteten Pflugfeldern erhält der Ort insgesamt +1 Nahrung pro Runde."
+    },
+    {
+      "id": "L6",
+      "name": "Fruchtbarmachung",
+      "unlocks": [
+        {
+          "id": "L6-I1",
+          "name": "Bodenverbesserung",
+          "type": "I",
+          "researchId": "L6",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Ein Arbeitstrupp macht trockenes Flachland mit Wasserzugang für den Ackerbau nutzbar."
+    },
+    {
+      "id": "L7",
+      "name": "Dreifelderwirtschaft",
+      "unlocks": [
+        {
+          "id": "L7-B1",
+          "name": "Landgut",
+          "type": "B",
+          "researchId": "L7",
+          "replaces": "L5-B1",
+          "condition": null
+        }
+      ],
+      "description": "Ab zwei bewirtschafteten Pflugfeldern erhält der Ort insgesamt +2 Nahrung pro Runde."
+    },
+    {
+      "id": "L8",
+      "name": "Saatgutauswahl",
+      "unlocks": [
+        {
+          "id": "L8-B1",
+          "name": "Saatgutlager",
+          "type": "B",
+          "researchId": "L8",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Bei Bevölkerungswachstum bleiben 10 % der benötigten Nahrung als Startvorrat erhalten."
+    },
+    {
+      "id": "L9",
+      "name": "Pflanzenzüchtung",
+      "unlocks": [
+        {
+          "id": "L9-B1",
+          "name": "Zuchtstation",
+          "type": "B",
+          "researchId": "L9",
+          "replaces": "L8-B1",
+          "condition": null
+        }
+      ],
+      "description": "Nach Wachstum bleiben 20 % als Startvorrat erhalten."
+    },
+    {
+      "id": "L10",
+      "name": "Agrarchemie",
+      "unlocks": [
+        {
+          "id": "L10-B1",
+          "name": "Bodenlabor",
+          "type": "B",
+          "researchId": "L10",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Die ersten zwei bewirtschafteten Felder mit Bodenverbesserung liefern je +1 Nahrung."
+    },
+    {
+      "id": "L11",
+      "name": "Mineraldünger",
+      "unlocks": [
+        {
+          "id": "L11-B1",
+          "name": "Düngerwerk",
+          "type": "B",
+          "researchId": "L11",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Bis zu drei bewirtschaftete Pflugfelder liefern je +1 Nahrung."
+    },
+    {
+      "id": "L12",
+      "name": "Motorisierter Anbau",
+      "unlocks": [
+        {
+          "id": "L12-Z1",
+          "name": "Agrarteam",
+          "type": "Z",
+          "researchId": "L12",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "L12-B2",
+          "name": "Maschinenhof",
+          "type": "B",
+          "researchId": "L12",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Das Agrarteam legt Pflugfelder in der halben Rundenzahl an. Der Hof liefert +1 Produktion pro zwei Pflugfelder."
+    },
+    {
+      "id": "L13",
+      "name": "Präzisionsbewässerung",
+      "unlocks": [
+        {
+          "id": "L13-I1",
+          "name": "Tropfbewässerung",
+          "type": "I",
+          "researchId": "L13",
+          "replaces": "L3-I1",
+          "condition": "Stromanschluss des zuständigen Orts"
+        }
+      ],
+      "description": "Liefert +2 Nahrung auf dem angeschlossenen Feld."
+    },
+    {
+      "id": "L14",
+      "name": "Sensorgestützter Anbau",
+      "unlocks": [
+        {
+          "id": "L14-B1",
+          "name": "Agrarsensorzentrale",
+          "type": "B",
+          "researchId": "L14",
+          "replaces": "L10-B1",
+          "condition": null
+        }
+      ],
+      "description": "Alle bewirtschafteten Felder mit Bodenverbesserung liefern je +1 Nahrung."
+    },
+    {
+      "id": "L15",
+      "name": "Autonome Feldarbeit",
+      "unlocks": [
+        {
+          "id": "L15-Z1",
+          "name": "Agrarroboter",
+          "type": "Z",
+          "researchId": "L15",
+          "replaces": "L12-Z1",
+          "condition": null
+        },
+        {
+          "id": "L15-B2",
+          "name": "Automatisierter Hof",
+          "type": "B",
+          "researchId": "L15",
+          "replaces": "L12-B2",
+          "condition": null
+        }
+      ],
+      "description": "Roboter behalten das Bautempo und bearbeiten Auftragslisten. Der Hof liefert +1 Produktion je Pflugfeld."
+    },
+    {
+      "id": "L16",
+      "name": "Geschlossene Agrarkreisläufe",
+      "unlocks": [
+        {
+          "id": "L16-B1",
+          "name": "Kreislaufgewächshaus",
+          "type": "B",
+          "researchId": "L16",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erzeugt unabhängig vom Umland 4 Nahrung pro Runde und benötigt Strom."
+    },
+    {
+      "id": "H1",
+      "name": "Steinbearbeitung",
+      "unlocks": [
+        {
+          "id": "H1-B1",
+          "name": "Werkplatz",
+          "type": "B",
+          "researchId": "H1",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "H1-I2",
+          "name": "Steinbruch",
+          "type": "I",
+          "researchId": "H1",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Der Werkplatz bringt +1 Produktion. Ein bewirtschafteter Steinbruch auf felsigem Gelände bringt +2 Produktion."
+    },
+    {
+      "id": "H2",
+      "name": "Töpferei",
+      "unlocks": [
+        {
+          "id": "H2-B1",
+          "name": "Tonspeicher",
+          "type": "B",
+          "researchId": "H2",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erhöht die örtliche Lagergrenze für Nahrung um 10."
+    },
+    {
+      "id": "H3",
+      "name": "Kupferverarbeitung",
+      "unlocks": [
+        {
+          "id": "H3-I1",
+          "name": "Erzgrube",
+          "type": "I",
+          "researchId": "H3",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "H3-B2",
+          "name": "Metallwerkstatt",
+          "type": "B",
+          "researchId": "H3",
+          "replaces": "H1-B1",
+          "condition": null
+        }
+      ],
+      "description": "Erzgruben liefern +2 Produktion auf Erzvorkommen. Die Werkstatt bringt +2 Produktion."
+    },
+    {
+      "id": "H4",
+      "name": "Bronzeverarbeitung",
+      "unlocks": [
+        {
+          "id": "H4-B1",
+          "name": "Giesserei",
+          "type": "B",
+          "researchId": "H4",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Verkürzt die Ausbildung ziviler Arbeitseinheiten durch +20 % Produktion für diese Aufträge."
+    },
+    {
+      "id": "H5",
+      "name": "Eisenverarbeitung",
+      "unlocks": [
+        {
+          "id": "H5-I1",
+          "name": "Bergwerk",
+          "type": "I",
+          "researchId": "H5",
+          "replaces": "H3-I1",
+          "condition": null
+        }
+      ],
+      "description": "Ein bewirtschaftetes Erzvorkommen liefert +3 Produktion."
+    },
+    {
+      "id": "H6",
+      "name": "Schmiedekunst",
+      "unlocks": [
+        {
+          "id": "H6-B1",
+          "name": "Schmiede",
+          "type": "B",
+          "researchId": "H6",
+          "replaces": "H3-B2",
+          "condition": null
+        }
+      ],
+      "description": "Bringt +3 Produktion pro Runde."
+    },
+    {
+      "id": "H7",
+      "name": "Feinmechanik",
+      "unlocks": [
+        {
+          "id": "H7-B1",
+          "name": "Uhrmacherei",
+          "type": "B",
+          "researchId": "H7",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erzeugt +1 Wissen und +1 Produktion pro Runde."
+    },
+    {
+      "id": "H8",
+      "name": "Präzisionswerkzeuge",
+      "unlocks": [
+        {
+          "id": "H8-B1",
+          "name": "Präzisionswerkstatt",
+          "type": "B",
+          "researchId": "H8",
+          "replaces": "H7-B1",
+          "condition": null
+        }
+      ],
+      "description": "Erzeugt +2 Wissen und +2 Produktion pro Runde."
+    },
+    {
+      "id": "H9",
+      "name": "Werkzeugmaschinen",
+      "unlocks": [
+        {
+          "id": "H9-B1",
+          "name": "Maschinenfabrik",
+          "type": "B",
+          "researchId": "H9",
+          "replaces": "H6-B1",
+          "condition": null
+        }
+      ],
+      "description": "Bringt +5 Produktion pro Runde."
+    },
+    {
+      "id": "H10",
+      "name": "Dampfmaschine",
+      "unlocks": [
+        {
+          "id": "H10-B1",
+          "name": "Dampfwerk",
+          "type": "B",
+          "researchId": "H10",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Steigert die örtliche Produktion um 15 %."
+    },
+    {
+      "id": "H11",
+      "name": "Massenproduktion",
+      "unlocks": [
+        {
+          "id": "H11-B1",
+          "name": "Serienfabrik",
+          "type": "B",
+          "researchId": "H11",
+          "replaces": "H9-B1",
+          "condition": null
+        }
+      ],
+      "description": "Bringt +7 Produktion. Wiederholte Aufträge desselben Typs erhalten zusätzlich 10 % Produktionsbonus."
+    },
+    {
+      "id": "H12",
+      "name": "Elektrotechnik",
+      "unlocks": [
+        {
+          "id": "H12-B1",
+          "name": "Kraftwerk",
+          "type": "B",
+          "researchId": "H12",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Versorgt den eigenen Ort mit Strom. Mit B12 können weitere Orte angeschlossen werden."
+    },
+    {
+      "id": "H13",
+      "name": "Elektronik",
+      "unlocks": [
+        {
+          "id": "H13-B1",
+          "name": "Elektronikwerk",
+          "type": "B",
+          "researchId": "H13",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Ein Ort mit Strom erhält +3 Wissen und +3 Produktion."
+    },
+    {
+      "id": "H14",
+      "name": "Industrieroboter",
+      "unlocks": [
+        {
+          "id": "H14-B1",
+          "name": "Roboterfabrik",
+          "type": "B",
+          "researchId": "H14",
+          "replaces": "H11-B1",
+          "condition": "Stromversorgung"
+        }
+      ],
+      "description": "Bringt +10 Produktion und 10 % Serienbonus."
+    },
+    {
+      "id": "H15",
+      "name": "Adaptive Fertigung",
+      "unlocks": [
+        {
+          "id": "H15-B1",
+          "name": "Flexible Fabrik",
+          "type": "B",
+          "researchId": "H15",
+          "replaces": "H14-B1",
+          "condition": "Stromversorgung"
+        }
+      ],
+      "description": "Bringt +10 Produktion und 10 % Bonus auf alle Produktionsaufträge."
+    },
+    {
+      "id": "H16",
+      "name": "Selbstreparierende Maschinen",
+      "unlocks": [
+        {
+          "id": "H16-B1",
+          "name": "Selbstwartende Fabrik",
+          "type": "B",
+          "researchId": "H16",
+          "replaces": "H15-B1",
+          "condition": "Stromversorgung"
+        }
+      ],
+      "description": "Behält die Leistung der flexiblen Fabrik und halbiert deren laufenden Unterhalt."
+    },
+    {
+      "id": "B1",
+      "name": "Hüttenbau",
+      "unlocks": [
+        {
+          "id": "B1-B1",
+          "name": "Hüttensiedlung",
+          "type": "B",
+          "researchId": "B1",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erhöht die örtliche Bevölkerungsgrenze um 2."
+    },
+    {
+      "id": "B2",
+      "name": "Erdbau",
+      "unlocks": [
+        {
+          "id": "B2-I1",
+          "name": "Erdwall",
+          "type": "I",
+          "researchId": "B2",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "B2-Z2",
+          "name": "Bautrupp",
+          "type": "Z",
+          "researchId": "B2",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Ein Erdwall schützt ein Uferfeld vor Überschwemmung. Der Bautrupp baut Verkehrswege mit 50 % mehr Arbeitsleistung."
+    },
+    {
+      "id": "B3",
+      "name": "Strassenbau",
+      "unlocks": [
+        {
+          "id": "B3-I1",
+          "name": "Strasse",
+          "type": "I",
+          "researchId": "B3",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Zwischen verbundenen Feldern kostet ein Schritt höchstens einen halben Bewegungspunkt."
+    },
+    {
+      "id": "B4",
+      "name": "Steinbau",
+      "unlocks": [
+        {
+          "id": "B4-B1",
+          "name": "Steinviertel",
+          "type": "B",
+          "researchId": "B4",
+          "replaces": "B1-B1",
+          "condition": null
+        }
+      ],
+      "description": "Erhöht die örtliche Bevölkerungsgrenze um 4."
+    },
+    {
+      "id": "B5",
+      "name": "Brückenbau",
+      "unlocks": [
+        {
+          "id": "B5-I1",
+          "name": "Brücke",
+          "type": "I",
+          "researchId": "B5",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Verbindet zwei Strassen über einen Fluss. Die Überquerung kostet einen normalen Strassenschritt."
+    },
+    {
+      "id": "B6",
+      "name": "Wasserleitungen",
+      "unlocks": [
+        {
+          "id": "B6-I1",
+          "name": "Wasserleitung",
+          "type": "I",
+          "researchId": "B6",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "B6-B2",
+          "name": "Brunnenhaus",
+          "type": "B",
+          "researchId": "B6",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Verbindet den Ort mit einer Quelle. Das angeschlossene Brunnenhaus erhöht die Bevölkerungsgrenze um 2."
+    },
+    {
+      "id": "B7",
+      "name": "Mühlkanäle",
+      "unlocks": [
+        {
+          "id": "B7-I1",
+          "name": "Mühlkanal",
+          "type": "I",
+          "researchId": "B7",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "B7-B2",
+          "name": "Wassermühle",
+          "type": "B",
+          "researchId": "B7",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "An einem Mühlkanal liefert die Mühle +2 Produktion und +1 Nahrung."
+    },
+    {
+      "id": "B8",
+      "name": "Schleusen",
+      "unlocks": [
+        {
+          "id": "B8-I1",
+          "name": "Schleuse",
+          "type": "I",
+          "researchId": "B8",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Schiffe können einen Höhenunterschied zwischen zwei benachbarten schiffbaren Gewässern überwinden."
+    },
+    {
+      "id": "B9",
+      "name": "Kanalnetze",
+      "unlocks": [
+        {
+          "id": "B9-I1",
+          "name": "Schifffahrtskanal",
+          "type": "I",
+          "researchId": "B9",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Eröffnet Schiffen einen künstlichen Wasserweg durch Flachland."
+    },
+    {
+      "id": "B10",
+      "name": "Eisenbahn",
+      "unlocks": [
+        {
+          "id": "B10-I1",
+          "name": "Bahnstrecke",
+          "type": "I",
+          "researchId": "B10",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "B10-B2",
+          "name": "Bahnhof",
+          "type": "B",
+          "researchId": "B10",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "B10-Z3",
+          "name": "Dampfzug",
+          "type": "Z",
+          "researchId": "B10",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Transportiert bis zu vier eigene Landeinheiten zwischen Bahnhöfen über höchstens zwölf Gleisfelder pro Runde."
+    },
+    {
+      "id": "B11",
+      "name": "Motorisierter Verkehr",
+      "unlocks": [
+        {
+          "id": "B11-Z1",
+          "name": "Motorisierter Bautrupp",
+          "type": "Z",
+          "researchId": "B11",
+          "replaces": "B2-Z2",
+          "condition": null
+        },
+        {
+          "id": "B11-I2",
+          "name": "Fernstrasse",
+          "type": "I",
+          "researchId": "B11",
+          "replaces": "B3-I1",
+          "condition": null
+        }
+      ],
+      "description": "Der Trupp verdoppelt die Grundleistung im Wegebau. Ein Fernstrassenschritt kostet höchstens einen Drittel Bewegungspunkt."
+    },
+    {
+      "id": "B12",
+      "name": "Stromnetze",
+      "unlocks": [
+        {
+          "id": "B12-I1",
+          "name": "Stromleitung",
+          "type": "I",
+          "researchId": "B12",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "B12-B2",
+          "name": "Umspannwerk",
+          "type": "B",
+          "researchId": "B12",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Ein Umspannwerk bezieht Strom über eine durchgehende Leitung zu einem Kraftwerk."
+    },
+    {
+      "id": "B13",
+      "name": "Elektrische Bahnen",
+      "unlocks": [
+        {
+          "id": "B13-I1",
+          "name": "Elektrifizierte Bahnstrecke",
+          "type": "I",
+          "researchId": "B13",
+          "replaces": "B10-I1",
+          "condition": "Stromanschluss"
+        },
+        {
+          "id": "B13-Z2",
+          "name": "Elektrozug",
+          "type": "Z",
+          "researchId": "B13",
+          "replaces": "B10-Z3",
+          "condition": "Durchgehend elektrifizierte Verbindung zum Ziel"
+        }
+      ],
+      "description": "Elektrozüge transportieren sechs Einheiten über 18 Gleisfelder pro Runde. Dampfzüge können weiterhin alle Gleise nutzen."
+    },
+    {
+      "id": "B14",
+      "name": "Digitale Verkehrslenkung",
+      "unlocks": [
+        {
+          "id": "B14-B1",
+          "name": "Verkehrszentrale",
+          "type": "B",
+          "researchId": "B14",
+          "replaces": "B10-B2",
+          "condition": null
+        }
+      ],
+      "description": "Züge mit Abfahrt an dieser Station erhalten in der Abfahrtsrunde vier zusätzliche Gleisfelder Reichweite."
+    },
+    {
+      "id": "B15",
+      "name": "Intelligente Stromnetze",
+      "unlocks": [
+        {
+          "id": "B15-B1",
+          "name": "Netzspeicher",
+          "type": "B",
+          "researchId": "B15",
+          "replaces": "B12-B2",
+          "condition": null
+        }
+      ],
+      "description": "Hält die Stromversorgung bei Leitungsunterbruch für drei Runden aufrecht."
+    },
+    {
+      "id": "B16",
+      "name": "Autarke Stadtquartiere",
+      "unlocks": [
+        {
+          "id": "B16-B1",
+          "name": "Autarkes Quartier",
+          "type": "B",
+          "researchId": "B16",
+          "replaces": "B4-B1",
+          "condition": null
+        }
+      ],
+      "description": "Erhöht die Bevölkerungsgrenze um 8 und versorgt die eigenen Bewohner unabhängig vom Stromnetz."
+    },
+    {
+      "id": "V1",
+      "name": "Flossbau",
+      "unlocks": [
+        {
+          "id": "V1-Z1",
+          "name": "Floss",
+          "type": "Z",
+          "researchId": "V1",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Transportiert eine Landeinheit auf Flüssen und Seen mit einem Feld pro Runde."
+    },
+    {
+      "id": "V2",
+      "name": "Einbaum",
+      "unlocks": [
+        {
+          "id": "V2-Z1",
+          "name": "Einbaum",
+          "type": "Z",
+          "researchId": "V2",
+          "replaces": "V1-Z1",
+          "condition": null
+        }
+      ],
+      "description": "Gleiche Gewässer und Kapazität wie das Floss, zwei Felder pro Runde."
+    },
+    {
+      "id": "V3",
+      "name": "Ruderboote",
+      "unlocks": [
+        {
+          "id": "V3-Z1",
+          "name": "Ruderboot",
+          "type": "Z",
+          "researchId": "V3",
+          "replaces": "V2-Z1",
+          "condition": null
+        },
+        {
+          "id": "V3-B2",
+          "name": "Bootssteg",
+          "type": "B",
+          "researchId": "V3",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Das Ruderboot transportiert zwei Einheiten auf Binnen- und Küstengewässern. Der Steg erlaubt das Einschiffen im Ort."
+    },
+    {
+      "id": "V4",
+      "name": "Segelschifffahrt",
+      "unlocks": [
+        {
+          "id": "V4-Z1",
+          "name": "Küstensegler",
+          "type": "Z",
+          "researchId": "V4",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "V4-B2",
+          "name": "Werft",
+          "type": "B",
+          "researchId": "V4",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Transportiert drei Einheiten auf Küstengewässern. Die Werft beschleunigt Schiffbau um 20 %."
+    },
+    {
+      "id": "V5",
+      "name": "Fährverbindungen",
+      "unlocks": [
+        {
+          "id": "V5-I1",
+          "name": "Fährlinie",
+          "type": "I",
+          "researchId": "V5",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "V5-B2",
+          "name": "Fähranleger",
+          "type": "B",
+          "researchId": "V5",
+          "replaces": "V3-B2",
+          "condition": null
+        }
+      ],
+      "description": "Verbindet zwei Anleger über bis zu drei Wasserfelder. Die Überfahrt ohne eigenes Schiff kostet eine Runde. Einschiffen bleibt möglich."
+    },
+    {
+      "id": "V6",
+      "name": "Küstennavigation",
+      "unlocks": [
+        {
+          "id": "V6-B1",
+          "name": "Leuchtturm",
+          "type": "B",
+          "researchId": "V6",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Deckt Küstengewässer im Umkreis von drei Feldern dauerhaft auf."
+    },
+    {
+      "id": "V7",
+      "name": "Seekarten",
+      "unlocks": [
+        {
+          "id": "V7-Z1",
+          "name": "Kartografenschiff",
+          "type": "Z",
+          "researchId": "V7",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erkundet Küsten mit zwei zusätzlichen Feldern Sichtweite."
+    },
+    {
+      "id": "V8",
+      "name": "Hochseeschifffahrt",
+      "unlocks": [
+        {
+          "id": "V8-Z1",
+          "name": "Hochseesegler",
+          "type": "Z",
+          "researchId": "V8",
+          "replaces": "V4-Z1",
+          "condition": null
+        }
+      ],
+      "description": "Transportiert vier Einheiten über Küstengewässer und offenen Ozean."
+    },
+    {
+      "id": "V9",
+      "name": "Präzisionsnavigation",
+      "unlocks": [
+        {
+          "id": "V9-Z1",
+          "name": "Vermessungsschiff",
+          "type": "Z",
+          "researchId": "V9",
+          "replaces": "V7-Z1",
+          "condition": null
+        }
+      ],
+      "description": "Behält den Sichtbonus und kann offene Ozeane kartieren."
+    },
+    {
+      "id": "V10",
+      "name": "Dampfschifffahrt",
+      "unlocks": [
+        {
+          "id": "V10-Z1",
+          "name": "Dampfer",
+          "type": "Z",
+          "researchId": "V10",
+          "replaces": "V8-Z1",
+          "condition": null
+        }
+      ],
+      "description": "Transportiert fünf Einheiten über Küstengewässer und Ozeane mit fünf Feldern pro Runde."
+    },
+    {
+      "id": "V11",
+      "name": "Motorschiffe",
+      "unlocks": [
+        {
+          "id": "V11-Z1",
+          "name": "Motorschiff",
+          "type": "Z",
+          "researchId": "V11",
+          "replaces": "V10-Z1",
+          "condition": null
+        }
+      ],
+      "description": "Transportiert sechs Einheiten mit sieben Feldern pro Runde."
+    },
+    {
+      "id": "V12",
+      "name": "Funknavigation",
+      "unlocks": [
+        {
+          "id": "V12-B1",
+          "name": "Funkstation",
+          "type": "B",
+          "researchId": "V12",
+          "replaces": "V6-B1",
+          "condition": null
+        }
+      ],
+      "description": "Deckt Wasserfelder im Umkreis von fünf Feldern dauerhaft auf."
+    },
+    {
+      "id": "V13",
+      "name": "Containerverkehr",
+      "unlocks": [
+        {
+          "id": "V13-Z1",
+          "name": "Containerschiff",
+          "type": "Z",
+          "researchId": "V13",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "V13-B2",
+          "name": "Containerterminal",
+          "type": "B",
+          "researchId": "V13",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Eine Handelsroute zwischen zwei Terminals erwirtschaftet mit einem Containerschiff +4 Geld pro Runde."
+    },
+    {
+      "id": "V14",
+      "name": "Satellitennavigation",
+      "unlocks": [
+        {
+          "id": "V14-Z1",
+          "name": "Ozeanscanner",
+          "type": "Z",
+          "researchId": "V14",
+          "replaces": "V9-Z1",
+          "condition": null
+        }
+      ],
+      "description": "Kartiert offene Gewässer mit vier zusätzlichen Feldern Sichtweite."
+    },
+    {
+      "id": "V15",
+      "name": "Autonome Schiffe",
+      "unlocks": [
+        {
+          "id": "V15-Z1",
+          "name": "Autonomer Frachter",
+          "type": "Z",
+          "researchId": "V15",
+          "replaces": "V13-Z1",
+          "condition": null
+        }
+      ],
+      "description": "Behält den Handelsbonus und halbiert die Betriebskosten des Schiffs."
+    },
+    {
+      "id": "V16",
+      "name": "Emissionsfreie Schifffahrt",
+      "unlocks": [
+        {
+          "id": "V16-Z1",
+          "name": "Elektrofrachter",
+          "type": "Z",
+          "researchId": "V16",
+          "replaces": "V15-Z1",
+          "condition": "Ladestationen an beiden Enden der Route"
+        },
+        {
+          "id": "V16-B2",
+          "name": "Ladestation",
+          "type": "B",
+          "researchId": "V16",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Behält den Handelsbonus und fährt zwischen versorgten Häfen ohne laufende Treibstoffkosten."
+    },
+    {
+      "id": "W1",
+      "name": "Naturbeobachtung",
+      "unlocks": [
+        {
+          "id": "W1-Z1",
+          "name": "Späher",
+          "type": "Z",
+          "researchId": "W1",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erkundet Land mit einem zusätzlichen Feld Sichtweite und zeigt die natürlichen Felderträge an."
+    },
+    {
+      "id": "W2",
+      "name": "Zählen",
+      "unlocks": [
+        {
+          "id": "W2-B1",
+          "name": "Rechenstube",
+          "type": "B",
+          "researchId": "W2",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erzeugt +1 Wissen pro Runde."
+    },
+    {
+      "id": "W3",
+      "name": "Kalender",
+      "unlocks": [
+        {
+          "id": "W3-B1",
+          "name": "Kalenderstätte",
+          "type": "B",
+          "researchId": "W3",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erzeugt +1 Wissen. Im Ort wird zusätzlich die Rundenzahl bis zum nächsten Wachstum angezeigt."
+    },
+    {
+      "id": "W4",
+      "name": "Geometrie",
+      "unlocks": [
+        {
+          "id": "W4-Z1",
+          "name": "Landvermesser",
+          "type": "Z",
+          "researchId": "W4",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Kann für ein geplantes Bauwerk auf der Karte eine Vermessung durchführen und dessen Bauzeit um eine Runde verkürzen."
+    },
+    {
+      "id": "W5",
+      "name": "Astronomie",
+      "unlocks": [
+        {
+          "id": "W5-B1",
+          "name": "Sternwarte",
+          "type": "B",
+          "researchId": "W5",
+          "replaces": "W3-B1",
+          "condition": null
+        }
+      ],
+      "description": "Erzeugt +3 Wissen und behält die Wachstumsanzeige."
+    },
+    {
+      "id": "W6",
+      "name": "Algebra",
+      "unlocks": [
+        {
+          "id": "W6-B1",
+          "name": "Rechenschule",
+          "type": "B",
+          "researchId": "W6",
+          "replaces": "W2-B1",
+          "condition": null
+        }
+      ],
+      "description": "Erzeugt +3 Wissen pro Runde."
+    },
+    {
+      "id": "W7",
+      "name": "Universitäten",
+      "unlocks": [
+        {
+          "id": "W7-B1",
+          "name": "Universität",
+          "type": "B",
+          "researchId": "W7",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "W7-Z2",
+          "name": "Gelehrter",
+          "type": "Z",
+          "researchId": "W7",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Die Universität bringt +25 % Wissen. Ein Gelehrter kann sich dauerhaft in einem Ort niederlassen und dort +2 Wissen erzeugen."
+    },
+    {
+      "id": "W8",
+      "name": "Buchdruck",
+      "unlocks": [
+        {
+          "id": "W8-B1",
+          "name": "Druckerei",
+          "type": "B",
+          "researchId": "W8",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erzeugt +2 Wissen. Mit einer Universität am selben Ort sind es +4."
+    },
+    {
+      "id": "W9",
+      "name": "Experimentelle Physik",
+      "unlocks": [
+        {
+          "id": "W9-B1",
+          "name": "Forschungslabor",
+          "type": "B",
+          "researchId": "W9",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erzeugt +5 Wissen pro Runde."
+    },
+    {
+      "id": "W10",
+      "name": "Elektromagnetismus",
+      "unlocks": [
+        {
+          "id": "W10-B1",
+          "name": "Physikalisches Institut",
+          "type": "B",
+          "researchId": "W10",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erzeugt +3 Wissen oder bei Stromversorgung +6."
+    },
+    {
+      "id": "W11",
+      "name": "Rechentechnik",
+      "unlocks": [
+        {
+          "id": "W11-B1",
+          "name": "Recheninstitut",
+          "type": "B",
+          "researchId": "W11",
+          "replaces": "W6-B1",
+          "condition": null
+        }
+      ],
+      "description": "Erzeugt +6 Wissen pro Runde."
+    },
+    {
+      "id": "W12",
+      "name": "Programmierbare Rechner",
+      "unlocks": [
+        {
+          "id": "W12-B1",
+          "name": "Rechenzentrum",
+          "type": "B",
+          "researchId": "W12",
+          "replaces": "W11-B1",
+          "condition": "Stromversorgung"
+        }
+      ],
+      "description": "Erzeugt +10 Wissen pro Runde."
+    },
+    {
+      "id": "W13",
+      "name": "Informatik",
+      "unlocks": [
+        {
+          "id": "W13-I1",
+          "name": "Datenleitung",
+          "type": "I",
+          "researchId": "W13",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "W13-B2",
+          "name": "Datennetzknoten",
+          "type": "B",
+          "researchId": "W13",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Jeder angeschlossene Ort mit Netzknoten erhält +1 Wissen pro weiterer verbundener Universität bis höchstens +5."
+    },
+    {
+      "id": "W14",
+      "name": "Maschinelles Lernen",
+      "unlocks": [
+        {
+          "id": "W14-B1",
+          "name": "KI-Rechenzentrum",
+          "type": "B",
+          "researchId": "W14",
+          "replaces": "W12-B1",
+          "condition": "Stromversorgung"
+        }
+      ],
+      "description": "Erzeugt +14 Wissen pro Runde."
+    },
+    {
+      "id": "W15",
+      "name": "Erklärbare KI",
+      "unlocks": [
+        {
+          "id": "W15-B1",
+          "name": "Prüfinstitut",
+          "type": "B",
+          "researchId": "W15",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Steigert die Wissensproduktion des örtlichen KI-Rechenzentrums um 25 %."
+    },
+    {
+      "id": "W16",
+      "name": "Autonome Forschung",
+      "unlocks": [
+        {
+          "id": "W16-B1",
+          "name": "Autonomes Labor",
+          "type": "B",
+          "researchId": "W16",
+          "replaces": "W9-B1",
+          "condition": "Stromversorgung"
+        }
+      ],
+      "description": "Erzeugt +12 Wissen. Nach Abschluss aller Entdeckungen erzeugt es stattdessen +6 Produktion."
+    },
+    {
+      "id": "G1",
+      "name": "Arbeitsteilung",
+      "unlocks": [
+        {
+          "id": "G1-B1",
+          "name": "Gemeinschaftshaus",
+          "type": "B",
+          "researchId": "G1",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erlaubt die Zuweisung eines Bewohners als Handwerker für +2 Produktion anstelle der Feldarbeit."
+    },
+    {
+      "id": "G2",
+      "name": "Tauschhandel",
+      "unlocks": [
+        {
+          "id": "G2-Z1",
+          "name": "Händler",
+          "type": "Z",
+          "researchId": "G2",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "G2-B2",
+          "name": "Markt",
+          "type": "B",
+          "researchId": "G2",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Ein Händler richtet zwischen zwei Märkten eine Landhandelsroute für +2 Geld pro Runde am Ausgangsort ein."
+    },
+    {
+      "id": "G3",
+      "name": "Vorratsverwaltung",
+      "unlocks": [
+        {
+          "id": "G3-B1",
+          "name": "Vorratshaus",
+          "type": "B",
+          "researchId": "G3",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erlaubt den Transfer von bis zu 3 Nahrung pro Runde zwischen zwei durch einen Landweg verbundenen Vorratshäusern."
+    },
+    {
+      "id": "G4",
+      "name": "Schrift",
+      "unlocks": [
+        {
+          "id": "G4-B1",
+          "name": "Archiv",
+          "type": "B",
+          "researchId": "G4",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erzeugt +2 Wissen und führt eine Chronik der örtlichen Bauaufträge."
+    },
+    {
+      "id": "G5",
+      "name": "Gesetzgebung",
+      "unlocks": [
+        {
+          "id": "G5-B1",
+          "name": "Gerichtshaus",
+          "type": "B",
+          "researchId": "G5",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erhöht die örtliche Zufriedenheit um 1."
+    },
+    {
+      "id": "G6",
+      "name": "Staatsverwaltung",
+      "unlocks": [
+        {
+          "id": "G6-B1",
+          "name": "Rathaus",
+          "type": "B",
+          "researchId": "G6",
+          "replaces": "G1-B1",
+          "condition": null
+        }
+      ],
+      "description": "Erlaubt zwei Handwerkerstellen und eine Warteschlange mit drei Bauaufträgen."
+    },
+    {
+      "id": "G7",
+      "name": "Diplomatie",
+      "unlocks": [
+        {
+          "id": "G7-Z1",
+          "name": "Gesandter",
+          "type": "Z",
+          "researchId": "G7",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "G7-B2",
+          "name": "Botschaft",
+          "type": "B",
+          "researchId": "G7",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Ein Gesandter kann mit Zustimmung der Gegenseite eine Botschaft gründen. Sie ermöglicht dauerhafte Handelsabkommen."
+    },
+    {
+      "id": "G8",
+      "name": "Bankwesen",
+      "unlocks": [
+        {
+          "id": "G8-B1",
+          "name": "Bank",
+          "type": "B",
+          "researchId": "G8",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erhöht die örtlichen Geldeinnahmen um 25 %."
+    },
+    {
+      "id": "G9",
+      "name": "Handelsgesellschaften",
+      "unlocks": [
+        {
+          "id": "G9-Z1",
+          "name": "Handelskarawane",
+          "type": "Z",
+          "researchId": "G9",
+          "replaces": "G2-Z1",
+          "condition": null
+        },
+        {
+          "id": "G9-B2",
+          "name": "Handelskontor",
+          "type": "B",
+          "researchId": "G9",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Die Karawane bringt +4 Geld je Landroute. Ein Kontor eröffnet eine zusätzliche Handelsroute im Ort."
+    },
+    {
+      "id": "G10",
+      "name": "Versicherungswesen",
+      "unlocks": [
+        {
+          "id": "G10-B1",
+          "name": "Versicherungshaus",
+          "type": "B",
+          "researchId": "G10",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erstattet bei Verlust einer Handelseinheit die Hälfte ihrer Produktionskosten am Heimatort."
+    },
+    {
+      "id": "G11",
+      "name": "Sozialversicherung",
+      "unlocks": [
+        {
+          "id": "G11-B1",
+          "name": "Sozialkasse",
+          "type": "B",
+          "researchId": "G11",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erhöht die Zufriedenheit um 2 und kostet 1 Geld pro Runde."
+    },
+    {
+      "id": "G12",
+      "name": "Internationale Organisationen",
+      "unlocks": [
+        {
+          "id": "G12-B1",
+          "name": "Konferenzzentrum",
+          "type": "B",
+          "researchId": "G12",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Ermöglicht multilaterale Abkommen mit mindestens zwei weiteren Zivilisationen."
+    },
+    {
+      "id": "G13",
+      "name": "Globale Handelsnetze",
+      "unlocks": [
+        {
+          "id": "G13-B1",
+          "name": "Handelszentrale",
+          "type": "B",
+          "researchId": "G13",
+          "replaces": "G9-B2",
+          "condition": null
+        }
+      ],
+      "description": "Eröffnet zwei zusätzliche Handelsrouten und erhöht Einnahmen aus Seehandel um 20 %."
+    },
+    {
+      "id": "G14",
+      "name": "Digitale Verwaltung",
+      "unlocks": [
+        {
+          "id": "G14-B1",
+          "name": "Digitales Rathaus",
+          "type": "B",
+          "researchId": "G14",
+          "replaces": "G6-B1",
+          "condition": "Stromversorgung"
+        }
+      ],
+      "description": "Behält zwei Handwerkerstellen und erweitert die Warteschlange auf sechs Aufträge."
+    },
+    {
+      "id": "G15",
+      "name": "Digitale Mitbestimmung",
+      "unlocks": [
+        {
+          "id": "G15-B1",
+          "name": "Bürgerforum",
+          "type": "B",
+          "researchId": "G15",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erlaubt eine örtliche Abstimmung über einen Schwerpunkt für zehn Runden mit wahlweise +10 % Nahrung oder Produktion."
+    },
+    {
+      "id": "G16",
+      "name": "Politiksimulationen",
+      "unlocks": [
+        {
+          "id": "G16-B1",
+          "name": "Planungsinstitut",
+          "type": "B",
+          "researchId": "G16",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Zeigt vor der Abstimmung die voraussichtlichen Erträge beider Schwerpunkte und verlängert den gewählten Bonus auf 15 Runden."
+    },
+    {
+      "id": "M1",
+      "name": "Gemeinsame Wache",
+      "unlocks": [
+        {
+          "id": "M1-M1",
+          "name": "Ortswache",
+          "type": "M",
+          "researchId": "M1",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Kann im eigenen Ort stationiert werden und ihn verteidigen."
+    },
+    {
+      "id": "M2",
+      "name": "Organisierte Verteidigung",
+      "unlocks": [
+        {
+          "id": "M2-M1",
+          "name": "Miliz",
+          "type": "M",
+          "researchId": "M2",
+          "replaces": "M1-M1",
+          "condition": null
+        },
+        {
+          "id": "M2-B2",
+          "name": "Wachhaus",
+          "type": "B",
+          "researchId": "M2",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Miliz kann auch Nachbarfelder sichern. Ein Wachhaus erhöht die Verteidigung stationierter Einheiten um 10 %."
+    },
+    {
+      "id": "M3",
+      "name": "Kriegerverbände",
+      "unlocks": [
+        {
+          "id": "M3-M1",
+          "name": "Kriegerverband",
+          "type": "M",
+          "researchId": "M3",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erste frei bewegliche militärische Landeinheit für Einsätze ausserhalb des eigenen Ortsgebiets."
+    },
+    {
+      "id": "M4",
+      "name": "Befehlshierarchie",
+      "unlocks": [
+        {
+          "id": "M4-B1",
+          "name": "Kaserne",
+          "type": "B",
+          "researchId": "M4",
+          "replaces": "M2-B2",
+          "condition": null
+        }
+      ],
+      "description": "Behält den Verteidigungsbonus und verleiht neuen militärischen Landeinheiten eine Erfahrungsstufe."
+    },
+    {
+      "id": "M5",
+      "name": "Berufsheer",
+      "unlocks": [
+        {
+          "id": "M5-M1",
+          "name": "Berufssoldaten",
+          "type": "M",
+          "researchId": "M5",
+          "replaces": "M3-M1",
+          "condition": null
+        }
+      ],
+      "description": "Beginnen mit einer zusätzlichen Erfahrungsstufe und benötigen regelmässigen Unterhalt."
+    },
+    {
+      "id": "M6",
+      "name": "Versorgungstrupps",
+      "unlocks": [
+        {
+          "id": "M6-M1",
+          "name": "Versorgungstrupp",
+          "type": "M",
+          "researchId": "M6",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "M6-I2",
+          "name": "Versorgungsposten",
+          "type": "I",
+          "researchId": "M6",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Der Trupp errichtet Posten. Eigene ruhende Einheiten auf einem Posten regenerieren doppelt so schnell."
+    },
+    {
+      "id": "M7",
+      "name": "Flottenorganisation",
+      "unlocks": [
+        {
+          "id": "M7-M1",
+          "name": "Patrouillenschiff",
+          "type": "M",
+          "researchId": "M7",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "M7-B2",
+          "name": "Marinestützpunkt",
+          "type": "B",
+          "researchId": "M7",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Ermöglicht Küstenpatrouillen. Im Stützpunkt regenerieren eigene Schiffe doppelt so schnell."
+    },
+    {
+      "id": "M8",
+      "name": "Militärakademien",
+      "unlocks": [
+        {
+          "id": "M8-B1",
+          "name": "Militärakademie",
+          "type": "B",
+          "researchId": "M8",
+          "replaces": "M4-B1",
+          "condition": null
+        }
+      ],
+      "description": "Behält den Verteidigungsbonus und verleiht neuen militärischen Landeinheiten zwei Erfahrungsstufen."
+    },
+    {
+      "id": "M9",
+      "name": "Stehendes Heer",
+      "unlocks": [
+        {
+          "id": "M9-M1",
+          "name": "Garnison",
+          "type": "M",
+          "researchId": "M9",
+          "replaces": "M2-M1",
+          "condition": null
+        }
+      ],
+      "description": "Darf wie die Miliz das Ortsumland sichern und erhält im eigenen Ort +25 % Verteidigung."
+    },
+    {
+      "id": "M10",
+      "name": "Generalstab",
+      "unlocks": [
+        {
+          "id": "M10-B1",
+          "name": "Stabsgebäude",
+          "type": "B",
+          "researchId": "M10",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erlaubt gemeinsame Bewegungsaufträge für mehrere Einheiten. Die Gruppe bewegt sich im Tempo der langsamsten Einheit."
+    },
+    {
+      "id": "M11",
+      "name": "Bahnlogistik",
+      "unlocks": [
+        {
+          "id": "M11-M1",
+          "name": "Versorgungszug",
+          "type": "M",
+          "researchId": "M11",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "M11-I2",
+          "name": "Bahndepot",
+          "type": "I",
+          "researchId": "M11",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Ein Versorgungszug kann an einem Bahndepot alle angeschlossenen Versorgungsposten für zwei Runden mit einem zusätzlichen Regenerationsbonus versorgen."
+    },
+    {
+      "id": "M12",
+      "name": "Motorisierte Verbände",
+      "unlocks": [
+        {
+          "id": "M12-M1",
+          "name": "Motorisierter Versorgungstrupp",
+          "type": "M",
+          "researchId": "M12",
+          "replaces": "M6-M1",
+          "condition": null
+        },
+        {
+          "id": "M12-M2",
+          "name": "Motorisierter Verband",
+          "type": "M",
+          "researchId": "M12",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Der neue Trupp behält den Postenbau. Beide Einheiten erhalten auf Strassen einen zusätzlichen Bewegungspunkt pro Runde."
+    },
+    {
+      "id": "M13",
+      "name": "Luftstreitkräfte",
+      "unlocks": [
+        {
+          "id": "M13-M1",
+          "name": "Aufklärungsflugzeug",
+          "type": "M",
+          "researchId": "M13",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "M13-B2",
+          "name": "Flugplatz",
+          "type": "B",
+          "researchId": "M13",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erkundet pro Runde ein Zielgebiet im Umkreis von sechs Feldern um den Flugplatz."
+    },
+    {
+      "id": "M14",
+      "name": "Satellitenaufklärung",
+      "unlocks": [
+        {
+          "id": "M14-B1",
+          "name": "Satellitenzentrum",
+          "type": "B",
+          "researchId": "M14",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Deckt pro Runde ein frei gewähltes Kartenfeld und dessen acht Nachbarfelder für eine Runde auf."
+    },
+    {
+      "id": "M15",
+      "name": "Autonome Aufklärung",
+      "unlocks": [
+        {
+          "id": "M15-M1",
+          "name": "Autonomer Aufklärer",
+          "type": "M",
+          "researchId": "M15",
+          "replaces": "M13-M1",
+          "condition": null
+        }
+      ],
+      "description": "Behält die Luftaufklärung und kann ein Gebiet bis zu zehn Felder vom Flugplatz entfernt wiederholt beobachten."
+    },
+    {
+      "id": "M16",
+      "name": "Vernetzte Schutzverbände",
+      "unlocks": [
+        {
+          "id": "M16-M1",
+          "name": "Schutzverband",
+          "type": "M",
+          "researchId": "M16",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "M16-B2",
+          "name": "Koordinationszentrum",
+          "type": "B",
+          "researchId": "M16",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Ein Schutzverband kann bei Katastrophen ausgefallene Infrastruktur reparieren. Das Zentrum halbiert die dafür benötigten Runden."
+    },
+    {
+      "id": "K1",
+      "name": "Pflanzenheilkunde",
+      "unlocks": [
+        {
+          "id": "K1-Z1",
+          "name": "Heiler",
+          "type": "Z",
+          "researchId": "K1",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "K1-B2",
+          "name": "Kräutergarten",
+          "type": "B",
+          "researchId": "K1",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Heiler beschleunigen die Erholung einer Einheit. Der Garten erhöht die örtliche Gesundheit um 1."
+    },
+    {
+      "id": "K2",
+      "name": "Wundversorgung",
+      "unlocks": [
+        {
+          "id": "K2-Z1",
+          "name": "Sanitätstrupp",
+          "type": "Z",
+          "researchId": "K2",
+          "replaces": "K1-Z1",
+          "condition": null
+        }
+      ],
+      "description": "Beschleunigt die Erholung aller eigenen Einheiten auf demselben Feld."
+    },
+    {
+      "id": "K3",
+      "name": "Geburtshilfe",
+      "unlocks": [
+        {
+          "id": "K3-B1",
+          "name": "Geburtshaus",
+          "type": "B",
+          "researchId": "K3",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Senkt den Nahrungsbedarf für den nächsten Bevölkerungszuwachs um 10 %."
+    },
+    {
+      "id": "K4",
+      "name": "Heilkunde",
+      "unlocks": [
+        {
+          "id": "K4-B1",
+          "name": "Heilstube",
+          "type": "B",
+          "researchId": "K4",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erhöht die Gesundheit des Orts um 2."
+    },
+    {
+      "id": "K5",
+      "name": "Anatomie",
+      "unlocks": [
+        {
+          "id": "K5-B1",
+          "name": "Anatomiesaal",
+          "type": "B",
+          "researchId": "K5",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Erzeugt +2 Wissen und erhöht die Gesundheit um 1."
+    },
+    {
+      "id": "K6",
+      "name": "Ärzteschulen",
+      "unlocks": [
+        {
+          "id": "K6-B1",
+          "name": "Ärzteschule",
+          "type": "B",
+          "researchId": "K6",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "K6-Z2",
+          "name": "Arzt",
+          "type": "Z",
+          "researchId": "K6",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Die Schule erzeugt +2 Wissen. Ein Arzt kann sich in einem Ort niederlassen und dessen Gesundheit um 2 erhöhen."
+    },
+    {
+      "id": "K7",
+      "name": "Hospitäler",
+      "unlocks": [
+        {
+          "id": "K7-B1",
+          "name": "Hospital",
+          "type": "B",
+          "researchId": "K7",
+          "replaces": "K4-B1",
+          "condition": null
+        }
+      ],
+      "description": "Erhöht die Gesundheit um 4 und halbiert die Erholungszeit stationierter Einheiten."
+    },
+    {
+      "id": "K8",
+      "name": "Öffentliche Hygiene",
+      "unlocks": [
+        {
+          "id": "K8-I1",
+          "name": "Kanalisation",
+          "type": "I",
+          "researchId": "K8",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Eine angeschlossene Siedlung erhält +2 Gesundheit und kann zwei zusätzliche Bewohner versorgen."
+    },
+    {
+      "id": "K9",
+      "name": "Impfungen",
+      "unlocks": [
+        {
+          "id": "K9-B1",
+          "name": "Impfstation",
+          "type": "B",
+          "researchId": "K9",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Halbiert die Wahrscheinlichkeit eines örtlichen Krankheitsausbruchs."
+    },
+    {
+      "id": "K10",
+      "name": "Mikrobiologie",
+      "unlocks": [
+        {
+          "id": "K10-B1",
+          "name": "Diagnostiklabor",
+          "type": "B",
+          "researchId": "K10",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Verkürzt örtliche Krankheitsausbrüche um zwei Runden bis auf mindestens eine Runde."
+    },
+    {
+      "id": "K11",
+      "name": "Keimfreie Chirurgie",
+      "unlocks": [
+        {
+          "id": "K11-B1",
+          "name": "Krankenhaus",
+          "type": "B",
+          "researchId": "K11",
+          "replaces": "K7-B1",
+          "condition": null
+        }
+      ],
+      "description": "Erhöht die Gesundheit um 6 und behält den Erholungsbonus des Hospitals."
+    },
+    {
+      "id": "K12",
+      "name": "Antibiotika",
+      "unlocks": [
+        {
+          "id": "K12-B1",
+          "name": "Arzneiwerk",
+          "type": "B",
+          "researchId": "K12",
+          "replaces": null,
+          "condition": null
+        },
+        {
+          "id": "K12-Z2",
+          "name": "Mobiles Ärzteteam",
+          "type": "Z",
+          "researchId": "K12",
+          "replaces": "K2-Z1",
+          "condition": null
+        }
+      ],
+      "description": "Das Werk halbiert krankheitsbedingte Produktionsausfälle. Das Team beschleunigt zusätzlich die Erholung auf Nachbarfeldern."
+    },
+    {
+      "id": "K13",
+      "name": "Intensivmedizin",
+      "unlocks": [
+        {
+          "id": "K13-B1",
+          "name": "Universitätsklinik",
+          "type": "B",
+          "researchId": "K13",
+          "replaces": "K11-B1",
+          "condition": "Stromversorgung"
+        }
+      ],
+      "description": "Erhöht die Gesundheit um 8, behält den Erholungsbonus und erzeugt +4 Wissen."
+    },
+    {
+      "id": "K14",
+      "name": "Genommedizin",
+      "unlocks": [
+        {
+          "id": "K14-B1",
+          "name": "Genomlabor",
+          "type": "B",
+          "researchId": "K14",
+          "replaces": "K10-B1",
+          "condition": null
+        }
+      ],
+      "description": "Verkürzt Ausbrüche um drei Runden bis auf mindestens eine Runde und erzeugt +3 Wissen."
+    },
+    {
+      "id": "K15",
+      "name": "Regenerative Medizin",
+      "unlocks": [
+        {
+          "id": "K15-B1",
+          "name": "Regenerationszentrum",
+          "type": "B",
+          "researchId": "K15",
+          "replaces": null,
+          "condition": null
+        }
+      ],
+      "description": "Ruhende Einheiten im Ort erholen sich vollständig innerhalb einer Runde."
+    },
+    {
+      "id": "K16",
+      "name": "Gezüchtete Ersatzorgane",
+      "unlocks": [
+        {
+          "id": "K16-B1",
+          "name": "Gewebezentrum",
+          "type": "B",
+          "researchId": "K16",
+          "replaces": "K15-B1",
+          "condition": "Stromversorgung"
+        }
+      ],
+      "description": "Behält die vollständige Erholung und erhöht die Gesundheit zusätzlich um 4."
+    }
+  ]
+}

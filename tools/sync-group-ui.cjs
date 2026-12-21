@@ -1,0 +1,2 @@
+'use strict';
+const fs=require('node:fs'),file='spiel/assets/interface.js';let code=fs.readFileSync(file,'utf8');const start=code.indexOf('function groupCandidates(')>=0?code.indexOf('function groupCandidates('):code.indexOf('function groupDialog(u){'),end=code.indexOf('// Datenbasierte Spielhilfe;',start);if(start<0||end<0)throw Error('Kommando-Einfügepunkt fehlt');fs.writeFileSync(file,code.slice(0,start)+fs.readFileSync('tools/group-ui-source.js','utf8')+'\n'+code.slice(end));

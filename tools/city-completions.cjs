@@ -1,0 +1,9 @@
+'use strict';
+const fs=require('node:fs'),file='spiel/assets/game.js';let s=fs.readFileSync(file,'utf8');
+const old="for(const c of state.cities){if(!EpochalonCamera.contains(drawnBounds,c.x,c.y))continue;if(!drawnDetail){world.addChild(new PIXI.Graphics().rect(c.x*128+32,c.y*128+32,64,64).fill(0xffefbd).stroke({color:0x14212b,width:8}));continue;}sprite('village',c.x*128,c.y*128);const label=new PIXI.Text({text:c.name+' · '+c.population,style:{fontSize:14,fill:0xffefbd,fontFamily:'Georgia'}});";
+const replacement="for(const c of state.cities){if(!EpochalonCamera.contains(drawnBounds,c.x,c.y))continue;const notice=globalThis.EpochalonCityCompletionLabel?.(c)||'';if(!drawnDetail){world.addChild(new PIXI.Graphics().rect(c.x*128+32,c.y*128+32,64,64).fill(0xffefbd).stroke({color:0x14212b,width:8}));if(notice){const mark=new PIXI.Text({text:'✓',style:{fontSize:48,fill:0xffd878,fontFamily:'Georgia'}});mark.position.set(c.x*128+76,c.y*128+10);world.addChild(mark);}continue;}sprite('village',c.x*128,c.y*128);const label=new PIXI.Text({text:c.name+' · '+c.population+(notice?'\\n✓ '+notice:''),style:{fontSize:14,fill:0xffefbd,fontFamily:'Georgia',wordWrap:true,wordWrapWidth:224}});";
+if(!s.includes(old))throw Error('Ortsbeschriftung fehlt');s=s.replace(old,replacement).replace('assets/interface.js?v=autorunde1','assets/interface.js?v=bauinfo1');
+// In der erzeugten JavaScript-Datei ein echtes Zeilenumbruch-Escape verwenden.
+s=s.replace("notice?'\\\\n✓ '","notice?'\\n✓ '");fs.writeFileSync(file,s);
+for(const name of ['spiel/index.php','spiel/graphics.php']){s=fs.readFileSync(name,'utf8');fs.writeFileSync(name,s.replace('assets/game.js?v=autorunde1','assets/game.js?v=bauinfo1').replace('assets/style.css?v=panels1','assets/style.css?v=bauinfo1'));}
+for(const name of ['tools/package.php','tools/manifest.php']){s=fs.readFileSync(name,'utf8');fs.writeFileSync(name,s.replaceAll('0.13.1-autorunden','0.13.2-baumeldungen'));}

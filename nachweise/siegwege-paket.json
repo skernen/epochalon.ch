@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "0b14fc18346d7066be70a3a4a7369b505bfb9ce9d8dcea28f8fb63b734780a8d",
+    "matchesHttpTest": true,
+    "version": "0.12.1-siegwege",
+    "zip": "Epochalon-0.12.1-siegwege-20261216-081203.zip",
+    "zipSha256": "5deeae61c57b3cf6451e29c6d62b744f46e67bf36db82596d3e967615c25aab0",
+    "entries": 1250,
+    "gameFiles": 1226,
+    "assets": 1133,
+    "decodedImages": 1159,
+    "atlasSheets": 4,
+    "staticReferencesChecked": 125,
+    "zipBytes": 44512950,
+    "uploadBytesWithoutRootManifest": 46808523,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

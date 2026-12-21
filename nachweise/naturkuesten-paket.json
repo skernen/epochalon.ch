@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "902bbca1ef3a40a972e3845fa5e3b6d6a1778fb55298eb5373e0a28b17cd128c",
+    "matchesHttpTest": null,
+    "version": "0.16.1-naturkuesten",
+    "zip": "Epochalon-0.16.1-naturkuesten-20261216-144914.zip",
+    "zipSha256": "a8fd300a34758a247dc8aef0f8e5aab590be436d16df081801fe4be0678d3897",
+    "entries": 1334,
+    "gameFiles": 1310,
+    "assets": 1209,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 134,
+    "zipBytes": 45830136,
+    "uploadBytesWithoutRootManifest": 48472302,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

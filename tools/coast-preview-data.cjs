@@ -1,0 +1,6 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),context={};vm.createContext(context);vm.runInContext(fs.readFileSync('spiel/assets/network-topology.js','utf8'),context);const N=context.EpochalonNetworks;
+const examples=[['Wuestenkueste',['~ssss','~ssss','~ssss','~ssss']],['Sand und Wiese',['~~sgg','~ssgg','~sggg','~ssgg']],['Steinige Inseln',['~~~~~','~gg~~','~ggg~','~~~g~']],['Bucht',['ggggg','g~~~g','gg~~g','ggggg']],['Kuestenverlauf',['~~ggg','~~ggg','~~ggg','~~ggg']],['Wuestenbuchten',['s~sss','s~sss','s~~ss','sss~s']]];
+const result=examples.map(([label,rows])=>{const w=rows[0].length,h=rows.length,tiles=rows.flatMap((row,y)=>[...row].map((ch,x)=>({x,y,ground:ch==='~'?'shallow':ch==='s'?'sand':'grass',improvements:[]})));
+ return {label,w,h,cells:tiles.map(t=>{const keys=['terrain-'+t.ground],edge=N.edges(t,tiles,w,h);if(edge.sand)keys.push('edge-sand-'+edge.sand);if(edge.snow)keys.push('edge-snow-'+edge.snow);if(!['water','shallow','ice'].includes(t.ground)){const mask=N.surfaceMask(t,'coast',tiles,w,h)&85;if(mask)keys.push(N.coastKey(t,mask));if(edge.corner)keys.push(N.coastKey(t,edge.corner,true));}keys.push(...N.coastRocks(t,tiles,w,h));return {x:t.x,y:t.y,keys};})};});
+fs.writeFileSync('nachweise/naturkuesten-vorschau.json',JSON.stringify(result));

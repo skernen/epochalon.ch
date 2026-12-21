@@ -1,0 +1,87 @@
+{
+    "mode": "profile",
+    "scenario": "early",
+    "measurementsMs": {
+        "playerView": 67.948,
+        "playerCommand": 26.882,
+        "computerTurn": 115.754,
+        "round": 293.751,
+        "stateEncode": 21.558,
+        "viewEncode": 4.501
+    },
+    "functions": {
+        "aiOrders": {
+            "calls": 3,
+            "ms": 381.508
+        },
+        "command": {
+            "calls": 5,
+            "ms": 372.03
+        },
+        "aiKnownWorld": {
+            "calls": 6,
+            "ms": 309.032
+        },
+        "advanceTurn": {
+            "calls": 1,
+            "ms": 270.798
+        },
+        "aiNetworkPlan": {
+            "calls": 3,
+            "ms": 163.259
+        },
+        "hydrate": {
+            "calls": 6,
+            "ms": 114.337
+        },
+        "playerView": {
+            "calls": 1,
+            "ms": 67.942
+        },
+        "economy": {
+            "calls": 1,
+            "ms": 1.595
+        },
+        "reveal": {
+            "calls": 5,
+            "ms": 1.313
+        },
+        "connectedTiles": {
+            "calls": 17,
+            "ms": 1.119
+        },
+        "powerSnapshot": {
+            "calls": 14,
+            "ms": 1.115
+        },
+        "resourceAccess": {
+            "calls": 7,
+            "ms": 1.093
+        },
+        "localResourceAccess": {
+            "calls": 10,
+            "ms": 1.078
+        },
+        "informationPower": {
+            "calls": 14,
+            "ms": 1.053
+        },
+        "buildOptions": {
+            "calls": 4,
+            "ms": 0.928
+        },
+        "unitActions": {
+            "calls": 14,
+            "ms": 0.805
+        }
+    },
+    "peakBytes": 90177536,
+    "stateSha256": "dac6b153915b5007c2d1d3e86c4a51efa322dca9ddf400a90b8bc2c9f2e1530c",
+    "aiSha256": "9f416230460aa318d9214ccd3bc5a67589d4e0e21da302505b7ab238d0416d47",
+    "commandSha256": "5f40e9c1174ac93e4fea597c4e79d1cb85fe5bd1a38cee1448d59dd0c85cc91f",
+    "viewSha256": "be8ceb423a70037cfa3b6d4fa79c87dcfb800cae7e83edc4c3fb73004d54c9f0",
+    "environment": {
+        "php": "8.2.12",
+        "os": "Windows"
+    }
+}

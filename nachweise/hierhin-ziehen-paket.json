@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "d14a77c0909c3d3e22d5daf7fe6efdc4af3c187565ef8a62ce9921bfd8df8357",
+    "matchesHttpTest": null,
+    "version": "0.38.1-hierhin-ziehen",
+    "zip": "Epochalon-0.38.1-hierhin-ziehen-20261217-160718.zip",
+    "zipSha256": "81f61e0ddd6c8fe4238e5c0d781bd3949f65ac47fe3f42b783d091cf4087b354",
+    "entries": 1350,
+    "gameFiles": 1325,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 156,
+    "zipBytes": 45965437,
+    "uploadBytesWithoutRootManifest": 48875577,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

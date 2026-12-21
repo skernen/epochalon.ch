@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "34b7fe6e8312317dfa2e9f11af9fb8e20dbba4f3009d52620a0fb58549cce2c7",
+    "matchesHttpTest": null,
+    "version": "0.29.1-einheitenfokus",
+    "zip": "Epochalon-0.29.1-einheitenfokus-20261217-104902.zip",
+    "zipSha256": "47765409464a407e7c490d4df77c88e9cbf93f67072fe106fd15ecdc9bace3ea",
+    "entries": 1349,
+    "gameFiles": 1324,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 155,
+    "zipBytes": 45930653,
+    "uploadBytesWithoutRootManifest": 48764628,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

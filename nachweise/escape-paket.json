@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "b26534841bca44472c9219ad6e205aa0a450a52073b87ceb237a363c9ebd21b1",
+    "matchesHttpTest": null,
+    "version": "0.45.1-escape",
+    "zip": "Epochalon-0.45.1-escape-20261218-071847.zip",
+    "zipSha256": "8a7c2de4898d80717b70ff4f0a098e5ef1be93bd535bd64dd19f72ed77f85764",
+    "entries": 1351,
+    "gameFiles": 1326,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 157,
+    "zipBytes": 45983779,
+    "uploadBytesWithoutRootManifest": 48934991,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

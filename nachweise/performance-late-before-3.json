@@ -1,0 +1,22 @@
+{
+    "mode": "measure",
+    "scenario": "late",
+    "measurementsMs": {
+        "playerView": 581.495,
+        "playerCommand": 20.342,
+        "computerTurn": 3985.086,
+        "round": 7577.491,
+        "stateEncode": 114.454,
+        "viewEncode": 47.554
+    },
+    "functions": [],
+    "peakBytes": 209715200,
+    "stateSha256": "21d4a4c2965401d2309b342f9cd1690391ec2bc1be9237a98a30847adb1a747b",
+    "aiSha256": "de5bfe67d7b52649f662b148e33930eec4d61a18576f283103e107f726e65fe7",
+    "commandSha256": "3823a67771d0db9e7e96e23377465503531a5418d728a1f933fba22399a8e965",
+    "viewSha256": "80b849e8ec82a0c26a1a0184d63fa8049a47171d90e94e406d59480cb412e27e",
+    "environment": {
+        "php": "8.2.12",
+        "os": "Windows"
+    }
+}

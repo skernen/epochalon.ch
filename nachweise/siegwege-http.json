@@ -1,0 +1,13 @@
+{
+    "passed": true,
+    "checks": 207,
+    "cleanupComplete": true,
+    "fromUploadPackage": true,
+    "version": "0.12.1-siegwege",
+    "gameManifestSha256": "0b14fc18346d7066be70a3a4a7369b505bfb9ce9d8dcea28f8fb63b734780a8d",
+    "seconds": 346.68,
+    "environment": {
+        "php": "8.2.12",
+        "os": "Windows"
+    }
+}

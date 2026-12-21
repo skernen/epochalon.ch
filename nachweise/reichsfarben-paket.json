@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "05afda5487d2ad756a1702267c9adaa9f2eb2ea2897cff7b91a2e9d81f74514a",
+    "matchesHttpTest": null,
+    "version": "0.42.0-reichsfarben",
+    "zip": "Epochalon-0.42.0-reichsfarben-20261217-165304.zip",
+    "zipSha256": "684575e141d101492b6bd5cc09b0ff008ea77663b0dc67c50ff7b37fd2493208",
+    "entries": 1351,
+    "gameFiles": 1326,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 157,
+    "zipBytes": 45975697,
+    "uploadBytesWithoutRootManifest": 48906602,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

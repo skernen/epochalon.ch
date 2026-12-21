@@ -1,0 +1,19 @@
+<?php
+declare(strict_types=1);
+ini_set('display_errors','0');ini_set('session.use_strict_mode','1');
+$local=in_array($_SERVER['REMOTE_ADDR']??'', ['127.0.0.1','::1'],true);
+$https=($_SERVER['HTTPS']??'')==='on';
+if(PHP_SAPI!=='cli'&&!$https&&!$local){http_response_code(403);exit('Bitte HTTPS verwenden.');}
+session_name('epochalon');session_set_cookie_params(['lifetime'=>0,'path'=>rtrim(dirname($_SERVER['SCRIPT_NAME']??'/spiel/index.php'),'/').'/', 'secure'=>$https,'httponly'=>true,'samesite'=>'Strict']);session_start();
+header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'");header('X-Content-Type-Options: nosniff');header('Referrer-Policy: no-referrer');header('Cache-Control: no-store');
+$_SESSION['csrf']??=bin2hex(random_bytes(32));
+function csrf(): void {if(!hash_equals($_SESSION['csrf'],$_POST['csrf']??$_SERVER['HTTP_X_CSRF_TOKEN']??''))throw new RuntimeException('Sitzung abgelaufen. Seite neu laden.');}
+function config(): array {return require __DIR__.'/config.php';}
+function db(): PDO {static $pdo;if($pdo)return $pdo;$c=config();if(!preg_match('/^[a-z][a-z0-9_]{0,15}$/D',$c['prefix']))throw new RuntimeException('Ungültiges Tabellenpräfix.');$options=[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false];if(defined('PDO::MYSQL_ATTR_COMPRESS')&&($c['db_compression']??true))$options[PDO::MYSQL_ATTR_COMPRESS]=true;return $pdo=new PDO('mysql:host='.$c['host'].';port='.(int)$c['port'].';dbname='.$c['database'].';charset=utf8mb4',$c['username'],$c['password'],$options);}
+function table(string $name): string {if(!in_array($name,['users','games','commands','meta','attempts','audit','content','registrations'],true))throw new RuntimeException('Tabelle ungültig.');return '`'.config()['prefix'].$name.'`';}
+function query(string $sql,array $p=[]): PDOStatement {if(!$p)return db()->query($sql);$q=db()->prepare($sql);$q->execute($p);return $q;}
+function user(): array {if(!isset($_SESSION['uid'])||time()-($_SESSION['touched']??0)>3600)throw new RuntimeException('Bitte anmelden.');$u=query('SELECT id,name,role,disabled,revision FROM '.table('users').' WHERE id=?',[$_SESSION['uid']])->fetch(PDO::FETCH_ASSOC);if(!$u||$u['disabled']||(int)$u['revision']!==$_SESSION['revision']){$_SESSION=[];session_regenerate_id(true);$_SESSION['csrf']=bin2hex(random_bytes(32));throw new RuntimeException('Bitte anmelden.');}$_SESSION['touched']=time();return $u;}
+function admin(): array {$u=user();if($u['role']!=='admin')throw new RuntimeException('Zugriff verweigert.');return $u;}
+function esc($s): string {return htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
+function page(string $title,string $body): void {echo '<!doctype html><html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.esc($title).' · Epochalon</title><link rel="icon" href="favicon.ico?v=logo1" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=logo1"><link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=logo1"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=logo1"><link rel="manifest" href="site.webmanifest?v=logo1"><meta name="theme-color" content="#162d32"><link rel="stylesheet" href="assets/style.css"><body><main class="paper"><a class="brand" href="index.php"><img src="assets/brand/epochalon-logo-gold.png" alt="Epochalon"></a> · <a href="profile.php">Profil</a> · <a href="forgot.php">Passwort vergessen</a> · <a href="versionen.php">Versionsverlauf</a><h1>'.esc($title).'</h1>'.$body.'</main></body></html>';}
+function token(): string {return '<input type="hidden" name="csrf" value="'.esc($_SESSION['csrf']).'">';}

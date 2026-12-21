@@ -1,0 +1,2 @@
+'use strict';
+const fs=require('node:fs'),file='spiel/assets/interface.js';let source=fs.readFileSync(file,'utf8');const start=source.indexOf('// Beraterhinweise aus der bereits sichtbaren Ansicht'),end=source.indexOf('// Statusleiste und Overlay-Menüs\n');if(end<0)throw Error('Statusoberfläche fehlt');source=source.slice(0,start>=0?start:end)+fs.readFileSync('tools/advisor-ui-source.js','utf8')+'\n'+source.slice(end);fs.writeFileSync(file,source);

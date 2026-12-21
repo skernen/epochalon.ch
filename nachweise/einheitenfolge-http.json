@@ -1,0 +1,13 @@
+{
+    "passed": true,
+    "checks": 224,
+    "cleanupComplete": true,
+    "fromUploadPackage": true,
+    "version": "0.13.0-einheitenfolge",
+    "gameManifestSha256": "6bc34f802a358d796f1c0d4b6bf86e576334be5e0b9ed72d414f95fea6d7d3c6",
+    "seconds": 429.68,
+    "environment": {
+        "php": "8.2.12",
+        "os": "Windows"
+    }
+}

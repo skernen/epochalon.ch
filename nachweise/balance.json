@@ -1,0 +1,94 @@
+{
+    "easy": {
+        "turn": 121,
+        "civilizations": [
+            {
+                "slot": 0,
+                "discoveries": 50,
+                "era": 3,
+                "money": 215,
+                "cities": 3
+            },
+            {
+                "slot": 1,
+                "discoveries": 55,
+                "era": 3,
+                "money": 243,
+                "cities": 3
+            },
+            {
+                "slot": 2,
+                "discoveries": 56,
+                "era": 3,
+                "money": 407,
+                "cities": 3
+            }
+        ],
+        "tradeRoutes": 6,
+        "railFields": 0,
+        "resourceFields": 8
+    },
+    "normal": {
+        "turn": 121,
+        "civilizations": [
+            {
+                "slot": 0,
+                "discoveries": 60,
+                "era": 3,
+                "money": 571,
+                "cities": 3
+            },
+            {
+                "slot": 1,
+                "discoveries": 71,
+                "era": 4,
+                "money": 763,
+                "cities": 4
+            },
+            {
+                "slot": 2,
+                "discoveries": 54,
+                "era": 3,
+                "money": 183,
+                "cities": 3
+            }
+        ],
+        "tradeRoutes": 10,
+        "railFields": 0,
+        "resourceFields": 11
+    },
+    "hard": {
+        "turn": 121,
+        "civilizations": [
+            {
+                "slot": 0,
+                "discoveries": 56,
+                "era": 3,
+                "money": 162,
+                "cities": 3
+            },
+            {
+                "slot": 1,
+                "discoveries": 72,
+                "era": 4,
+                "money": 374,
+                "cities": 3
+            },
+            {
+                "slot": 2,
+                "discoveries": 57,
+                "era": 3,
+                "money": 160,
+                "cities": 3
+            }
+        ],
+        "tradeRoutes": 6,
+        "railFields": 0,
+        "resourceFields": 9
+    },
+    "maxStepMs": 412,
+    "p95StepMs": 114.47,
+    "checks": 3478,
+    "seconds": 58.11,
+    "peakBytes": 12582912
+}
