@@ -167,6 +167,11 @@ body[data-graphics-test] aside>button:not([id]),body[data-graphics-test] #victor
 .epochalon-prompt-primary{background:#405b50;border-color:#bca06a}.epochalon-prompt.is-danger{border-color:#d29470}.epochalon-prompt-danger{background:#783e35;border-color:#dba582}.epochalon-prompt-danger:hover{background:#945044}
 @media(max-width:560px){.epochalon-prompt{padding:1.15rem}.epochalon-prompt-actions{flex-direction:column-reverse}.epochalon-prompt-actions button{width:100%}}
 /* Ende Ingame-Dialoge */
-
 /* Kampfverbände: Aufstellung */
 .formation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:1rem 0}.formation-cell{display:flex;flex-direction:column;justify-content:center;gap:.3rem;min-height:95px;padding:.5rem;background:#192b28;border:1px solid #71806e;border-radius:6px;text-align:center;overflow-wrap:anywhere}.formation-cell.is-selected{border:2px solid #f0d998}.formation-cell button{width:100%;margin:0;padding:.4rem;font-size:.9rem}.formation-cell small{color:#d1c7aa}.formation-cell:has(>small:only-child){opacity:.55}@media(max-width:480px){.formation-cell{min-height:76px;padding:.25rem}.formation-cell button{font-size:.75rem}}
+
+/* Grafische Ortswahl ohne Koordinaten */
+.place-card{display:flex;align-items:center;gap:.65rem;text-align:left;max-width:100%;padding:.35rem .6rem;border-color:#718a78;background:#233a34}.place-card img{width:48px;height:48px;object-fit:cover;border-radius:5px;flex-shrink:0}.place-card span{overflow-wrap:anywhere}.place-unknown{filter:brightness(.2)}.place-dialog{width:min(1100px,94vw);max-width:94vw;max-height:92vh;background:#192f2b;color:#f4ead2;border:1px solid #ba9d66;border-radius:12px;padding:1.2rem}.place-dialog::backdrop{background:#071813d9}.place-viewport{width:100%;height:52vh;min-height:240px;overflow:auto;border:1px solid #758577;border-radius:7px;background:#172731;overscroll-behavior:contain}.place-viewport canvas{display:block;max-width:none;touch-action:none;cursor:crosshair}.place-viewport canvas:focus-visible{outline:3px solid #ffe4a4;outline-offset:-3px}.place-toolbar{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}.place-toolbar button{min-height:44px}.place-dialog p{margin:.65rem 0}dd .place-card{margin:0}.city-field-list .place-card{margin:.3rem 0}
+
+/* Nationswahl */
+#nationSetup{padding:1rem;border:1px solid #8f946f;border-radius:8px;background:#20372f;margin:1rem 0}#nationSetup select{width:100%;max-width:32rem;min-height:44px}#nationPreview{padding:.6rem 0;color:#eee1be}#nationPreview p{margin:.4rem 0}#nationNote{font-size:.9rem}

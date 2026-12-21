@@ -36,15 +36,15 @@ async function openFoundingDialog(unit){
  const foundingGame=gameId,foundingTurn=state.turn,foundingPhase=state.phase,foundingOrigin={type:unit.type,x:unit.x,y:unit.y};let foundingVersion=state.version;
  const content=$('dialogContent');content.replaceChildren();
  const form=document.createElement('form');form.id='cityNaming';content.append(form);
- text('h1','Neue Siedlung benennen',form);
- text('p','Übernimm den Kunstnamen aus zufälligen Silben oder gib einen eigenen Namen ein.',form);
+ text('h1','Neue Siedlung benennen',form);if(state.civs[0].nationName)text('p','Nation: '+state.civs[0].nationName,form);
+ text('p','Übernimm einen Vorschlag im Namensstil deiner Nation oder gib einen eigenen Namen ein.',form);
  const label=text('label','Name der Siedlung',form),input=document.createElement('input');
  input.id='cityName';input.type='text';input.maxLength=40;input.required=true;input.autocomplete='off';label.append(input);
  const feedback=text('p','',form);feedback.setAttribute('role','status');
  let pending=false,proposal=0;
  const suggest=async()=>{
   const ticket=++proposal,previous=input.value;reroll.disabled=true;
-  try{const result=await api('?cityName=1');if(ticket===proposal&&content.contains(form)&&$('dialog').open&&input.value===previous)input.value=result.name;}
+  try{const result=await api('?cityName=1&game='+foundingGame);if(ticket===proposal&&gameId===foundingGame&&content.contains(form)&&$('dialog').open&&input.value===previous)input.value=result.name;}
   catch(e){if(content.contains(form))feedback.textContent='Kein Vorschlag verfügbar. Du kannst einen eigenen Namen eingeben.';}
   finally{if(ticket===proposal)reroll.disabled=false;}
  };
@@ -68,7 +68,8 @@ function renderCityDashboard(c){
  root.dataset.city=String(c.id);root.dataset.game=String(gameId);
  const header=document.createElement('header');header.id='cityDashboardHeader';header.className='city-dashboard-header';root.append(header);
  const title=document.createElement('div');header.append(title);text('p','ORTSÜBERSICHT',title).className='city-eyebrow';text('h1',c.name,title);
- text('p',`${state.eras?.[c.era]||'Frühzeit'} · ${c.x??'—'}, ${c.y??'—'} · ${c.population??0} Bevölkerung`,title).className='city-subtitle';
+ text('p',`${state.eras?.[c.era]||'Frühzeit'} · ${c.population??0} Bevölkerung · ${EpochalonNations.identity(c.owner??0)}`,title).className='city-subtitle';
+ EpochalonPlaces.card(title,c,{title:'Lage von '+c.name});
  if(c.owner!==0){text('p','Für diesen Ort ist keine eigene Verwaltung verfügbar.',root);$('dialog').showModal();return root;}
  const value=n=>Number.isFinite(n)?String(n):'—',signed=n=>Number.isFinite(n)?(n>0?'+':'')+n:'—';
  const metrics=document.createElement('section');metrics.className='city-metrics';metrics.setAttribute('aria-label','Ressourcen und Beiträge der letzten Abrechnung');root.append(metrics);
@@ -93,7 +94,7 @@ function renderCityDashboard(c){
   const caption=text('figcaption',r?.name||id,item);if(outages.includes(id))text('small','Ohne Strom',caption).className='city-warning';inventory.append(item);
  }
  if(!(c.buildings||[]).length)text('p','Noch keine Gebäude errichtet.',inventory);
- for(const partner of c.hostedEmbassies||[]){const item=document.createElement('figure');item.className='city-building';const img=document.createElement('img');img.src='assets/content-G7-B2.png';img.alt='';item.append(img);text('figcaption','Botschaft · Zivilisation '+(partner+1),item);inventory.append(item);}
+ for(const partner of c.hostedEmbassies||[]){const item=document.createElement('figure');item.className='city-building';const img=document.createElement('img');img.src='assets/content-G7-B2.png';img.alt='';item.append(img);text('figcaption','Botschaft · '+EpochalonNations.identity(partner),item);inventory.append(item);}
  const supply=panel('citySupply','Versorgung und Rohstoffe');
  const connections=document.createElement('dl');connections.className='city-facts';supply.append(connections);
  for(const [label,connected] of [['Wasser',c.waterConnected],['Mühlkanal',c.millConnected],['Kanalisation',c.sewerConnected]]){text('dt',label,connections);text('dd',connected?'Angeschlossen':'Nicht angeschlossen',connections);}
@@ -107,7 +108,7 @@ function renderCityDashboard(c){
  const fields=document.createElement('details');fields.id='cityFields';fields.className='city-card city-details';work.append(fields);text('summary','Bewirtschaftete Felder · '+(c.worked||[]).length,fields);
  if(c.workPopulation&&c.workPopulation!==c.population)text('p',c.workPopulation+' Bevölkerung bei der letzten Ernte; aktuell '+c.population+'.',fields);
  const list=document.createElement('ul');list.className='city-field-list';fields.append(list);
- for(const key of c.worked||[]){const t=state.tiles?.[key];if(!t)continue;text('li',`${t.x}, ${t.y} · ${typeof terrainLabels!=='undefined'?(terrainLabels[t.ground]||t.ground):t.ground}${t.farm?' · Acker':''}${t.mine?' · Erzgrube':''}`,list);}
+ for(const key of c.worked||[]){const t=state.tiles?.[key];if(!t)continue;const item=text('li','',list);EpochalonPlaces.card(item,t,{title:'Bewirtschaftetes Feld'});if(t.farm||t.mine)text('small',(t.farm?'Acker ':'')+(t.mine?'Erzgrube':''),item);}
  if(!(c.worked||[]).length)text('p','Noch keine bewirtschafteten Felder abgerechnet.',fields);
  if((c.buildings||[]).includes('G4-B1')){const history=document.createElement('details');history.id='cityChronicle';history.className='city-card city-details';work.append(history);text('summary','Chronik · '+(c.chronicle||[]).length+' Einträge',history);const entries=document.createElement('ul');history.append(entries);for(const entry of [...(c.chronicle||[])].reverse())text('li',`Runde ${entry.turn}: ${state.rules?.[entry.id]?.name||entry.id}`,entries);}
  $('dialog').showModal();return root;
@@ -197,7 +198,7 @@ function selection(){
  unitStackAt(u||c,el);
  const dl=document.createElement('dl');el.append(dl);
  if(u){
-  statusRow(dl,'Position',`${u.x}, ${u.y}`);statusRow(dl,'Bewegung',`${u.mp/6}`);statusRow(dl,'Gesundheit',u.hp);statusRow(dl,'Erfahrung',u.experience||0);
+  text('dt','Standort',dl);EpochalonPlaces.card(text('dd','',dl),u,{title:'Standort der Einheit'});statusRow(dl,'Bewegung',`${u.mp/6}`);statusRow(dl,'Gesundheit',u.hp);statusRow(dl,'Erfahrung',u.experience||0);
   statusRow(dl,'Angriff / Verteidigung',`${u.definition?.attack??0} / ${u.definition?.defense??0}`);
   const unloading=globalThis.EpochalonUnload?.remaining(u.id);if(unloading!==null&&unloading!==undefined)statusRow(dl,'Entladen',unloading+' Einheiten in der Auswahl');
   if(u.transit)statusRow(dl,'Fähre','Ankunft Runde '+u.transit.arrivalTurn);
@@ -205,7 +206,7 @@ function selection(){
   if(u.job)statusRow(dl,'Auftrag',`${state.rules[u.job.type]?.name||({clear:'Rodung',survey:'Vermessung'})[u.job.type]||u.job.type} · ${u.job.remaining} Arbeitspunkte`);
   if(u.route?.length)statusRow(dl,'Unterwegs',`${u.route.length} Schritte · Ankunft Runde ${u.arrivalTurn}`);
   if(u.group){const members=state.units.filter(p=>p.owner===0&&p.group===u.group);statusRow(dl,'Kampfverband',u.group+' · '+members.length+' Einheiten · '+Math.min(...members.map(p=>p.mp))/6+' B gemeinsam');}
-  const planned=globalThis.EpochalonPlannedUnit?.(u.id);if(planned?.count){statusRow(dl,'Vorgemerkt',planned.count+' Befehle');if(planned.position)statusRow(dl,'Geplantes Ziel',planned.position.x+', '+planned.position.y);}
+  const planned=globalThis.EpochalonPlannedUnit?.(u.id);if(planned?.count){statusRow(dl,'Vorgemerkt',planned.count+' Befehle');if(planned.position){text('p','Geplantes Ziel',el);EpochalonPlaces.card(el,planned.position,{title:'Geplantes Ziel'});}}
   if(u.standby)statusRow(dl,'Aktivierung','Bereitschaft · bis Feindkontakt oder eigenem Befehl');
   else if(u.pausedTurn===state.turn)statusRow(dl,'Aktivierung','Bis nächste Runde pausiert');
   else if(u.deferredTurn===state.turn)statusRow(dl,'Aktivierung','Zurückgestellt · kommt nochmals dran');
@@ -226,7 +227,7 @@ function installStatusUI(){
  function move(id,panel){const node=$(id);if(node)panels.get(panel).append(node);}
  text('h2','Gespeicherte Partien',panels.get('games'));move('games','games');
  btn('Aktive Partien anzeigen',()=>list().catch(message),panels.get('games'));panels.get('games').append(showArchiveButton,archiveButton);
- const label=text('label','Schwierigkeit',panels.get('new'));label.append(difficulty);panels.get('new').append($('new'));
+ const label=text('label','Schwierigkeit',panels.get('new'));label.append(difficulty);EpochalonNations.install(panels.get('new'));panels.get('new').append($('new'));
  text('p','Alle drei Siegwege sind aktiv: Weltherrschaft, Wissenschaftssieg und Diplomatiesieg. Sobald du einen davon erreichst, hast du gewonnen. Danach kannst du freiwillig weiterspielen.',panels.get('new'));
  text('p','Die neue Partie wird automatisch gespeichert. Bestehende Partien bleiben erhalten.',panels.get('new'));
  const researchHint=text('p','Wähle ein Forschungsziel, um die nächste Runde zu beginnen.',panels.get('research'));researchHint.hidden=true;
@@ -257,7 +258,7 @@ function installStatusUI(){
   if(!state||!plan?.entries.length){planningRegion.hidden=true;return;}planningRegion.hidden=false;
   text('h2','Runde '+plan.turn+' · vorgemerkt',planningRegion);text('p','Lokale Planung. Noch nicht ausgeführt oder gespeichert. Beim Neuladen geht sie verloren.',planningRegion);
   if(plan.reason)text('p',plan.reason,planningRegion);const list=document.createElement('ol');planningRegion.append(list);
-  for(const entry of plan.entries){const row=text('li','#'+entry.unit+' · '+(planningLabels[entry.action]||entry.action)+(entry.params.name?' «'+entry.params.name+'»':'')+(entry.target?' → '+entry.target.x+', '+entry.target.y:''),list);const remove=btn('Entfernen',()=>planner.remove(entry.id),row);remove.setAttribute('aria-label','Vormerkung '+entry.id+' entfernen');remove.disabled=planner.running&&plan.entries[0]===entry;}
+  for(const entry of plan.entries){const row=text('li','#'+entry.unit+' · '+(planningLabels[entry.action]||entry.action)+(entry.params.name?' «'+entry.params.name+'»':''),list);if(entry.target)EpochalonPlaces.card(row,entry.target,{title:'Vorgemerktes Ziel'});const remove=btn('Entfernen',()=>planner.remove(entry.id),row);remove.setAttribute('aria-label','Vormerkung '+entry.id+' entfernen');remove.disabled=planner.running&&plan.entries[0]===entry;}
   if(state?.phase==='orders'){const resume=btn('Prüfen und ausführen',()=>planner.drain(true),planningRegion);resume.disabled=planner.running||busy;}
   if(planner.running)btn('Nach diesem Befehl anhalten',()=>planner.pause(),planningRegion);
   btn('Vormerkungen entfernen',()=>planner.clear(),planningRegion);
@@ -587,10 +588,11 @@ function installStatusUI(){
   stopAutomaticRound();
   activePanel=id;for(const [key,panel] of panels)panel.hidden=key!==id;
   for(const button of nav.children)button.setAttribute('aria-current',button.dataset.panel===id?'page':'false');
-  title.textContent=labels[id];
+  title.textContent=labels[id];if(id==='new')void EpochalonNations.load();
   if(!overlay.open)overlay.showModal();refreshPanels();close.focus();
  }
  function refreshPanels(){
+  EpochalonNations.refresh();
   for(const [id,target] of [['economy','economy'],['diplomacy','diplomacy'],['conferences','diplomacy'],['victory','victory']])move(id,target);
   const hasGame=!!state;
   centerUnit.disabled=!cameraUnit();
@@ -608,7 +610,7 @@ function installStatusUI(){
   empire.replaceChildren();text('h2','Dein Reich',empire);
   if(!state){text('p','Öffne das Spielmenü, um eine Partie zu laden oder neu zu beginnen.',empire);$('stats').textContent='Epochalon';selection();renderPlans();return;}
   if(state.test?.enabled)text('p','TESTPARTIE · '+state.test.label,empire);
-  const c=state.civs[0],cities=state.cities.filter(city=>city.owner===0),dl=document.createElement('dl');empire.append(dl);
+  const c=state.civs[0],cities=state.cities.filter(city=>city.owner===0),dl=document.createElement('dl');empire.append(dl);if(c.nationName)statusRow(dl,'Nation',c.nationName);
   statusRow(dl,'Vermögen',c.money+' Geld');statusRow(dl,'Jahr seit Spielbeginn',state.turn);statusRow(dl,'Runde',state.turn);
   statusRow(dl,'Epoche',state.eras?.[c.era]||'Frühzeit');statusRow(dl,'Bevölkerung',cities.reduce((sum,city)=>sum+city.population,0));statusRow(dl,'Orte',cities.length);
   statusRow(dl,'Wissen',c.knowledge);statusRow(dl,'Kultur',c.culture);
@@ -624,7 +626,7 @@ function installStatusUI(){
   const activationChanged=activateNextUnit();
   const economy=$('economy'),draft=overlay.open&&activePanel==='economy'?[...economy.querySelectorAll('input')].map(input=>input.value):null;
   const editing=draft&&economy.contains(document.activeElement)?[...economy.querySelectorAll('input')].indexOf(document.activeElement):-1;
-  globalThis.EpochalonDialogs?.refresh();observeTradeArrivals();priorRender();refreshPanels();globalThis.EpochalonPierTarget?.refresh();globalThis.EpochalonMapContext?.refresh();
+  globalThis.EpochalonPlaces?.refresh();globalThis.EpochalonDialogs?.refresh();observeTradeArrivals();priorRender();refreshPanels();globalThis.EpochalonPierTarget?.refresh();globalThis.EpochalonMapContext?.refresh();
   if(viewedCity&&$('dialog').open&&!$('testTools')&&viewedCity.game===gameId&&viewedCity.version!==state?.version){
    const c=state?.cities.find(c=>c.id===viewedCity.id&&c.owner===0);
    if(!requiredDecision()){
@@ -640,10 +642,10 @@ function installStatusUI(){
   renderCommandFeedback();if(activationChanged)focusMap();
   globalThis.EpochalonPierTarget?.draw();
  };
- const priorLoad=load;load=async function(id){globalThis.EpochalonDialogs?.cancel();unloadTour=null;stopAutomaticRound();let result;loadingDecision++;completionTourGame=null;try{if((completionDialogGame!==null||viewedCity)&&$('dialog').open)$('dialog').close();result=await priorLoad(id);}finally{loadingDecision--;}if(result!==false&&state&&gameId===id){activateNextUnit(true);if(overlay.open)overlay.close();render();promptRequiredDecision(true);}else refreshPanels();return result;};
+ const priorLoad=load;load=async function(id){globalThis.EpochalonPlaces?.cancel();globalThis.EpochalonDialogs?.cancel();unloadTour=null;stopAutomaticRound();let result;loadingDecision++;completionTourGame=null;try{if((completionDialogGame!==null||viewedCity)&&$('dialog').open)$('dialog').close();result=await priorLoad(id);}finally{loadingDecision--;}if(result!==false&&state&&gameId===id){activateNextUnit(true);if(overlay.open)overlay.close();render();promptRequiredDecision(true);}else refreshPanels();return result;};
  const priorList=list;list=async function(){await priorList();refreshPanels();};
  const priorNew=$('new').onclick;$('new').onclick=async()=>{
-  if(busy||modalSubmission)return false;const id=gameId,request={game:id};modalSubmission=request;
+  if(busy||modalSubmission)return false;if(!EpochalonNations.ready()){message('Bitte zuerst eine Nation wählen.');openPanel('new');return false;}const id=gameId,request={game:id};modalSubmission=request;
   const feedback=globalThis.EpochalonBeginCommandFeedback('new');overlay.close();let success=false;
   try{success=(await priorNew())===true;return success;}finally{
    if(modalSubmission===request)modalSubmission=null;globalThis.EpochalonEndCommandFeedback(feedback,success);refreshPanels();

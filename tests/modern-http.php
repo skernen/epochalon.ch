@@ -3,7 +3,7 @@ require_once __DIR__.'/small-world.php';
 require_once __DIR__.'/keep-http-opponents.php';
 // Nur zufällig benannte isolierte Testinstallation; keine regulären Partien.
 if(!preg_match('/^it[a-f0-9]{8}_$/D',$c['prefix']))throw new RuntimeException('Testpräfix fehlt.');
-[$status,$body]=request('api.php',json_encode(['action'=>'new']),$csrf);$modernGame=(int)json_decode($body,true)['id'];
+[$status,$body]=request('api.php',json_encode(['action'=>'new','nation'=>'steinmark']),$csrf);$modernGame=(int)json_decode($body,true)['id'];
 $modern=smallGame(2027,'normal');foreach($modern['tiles'] as &$t){$t['ground']='grass';$t['relief']=null;$t['river']=false;$t['vegetation']=null;$t['resource']=null;$t['owner']=0;}unset($t);$modern['units'][0]['x']=8;$modern['units'][0]['y']=8;$modern=command($modern,0,'found',['unit'=>1]);$modern['cities'][0]['buildings']=['M10-B1','B10-B2'];$target=$modern['cities'][0];$target['id']=2;$target['x']=24;$target['name']='Bahnhof West';$modern['cities'][]=$target;$modern['units']=[];foreach($modern['civs'] as &$civ){$civ['done']=implementedResearch();$civ['active']=null;$civ['kind']='human';}unset($civ);
 foreach([[4,'B10-Z3',8],[5,'T-Z1',8],[6,'T-Z1',8],[7,'G9-Z1',8],[8,'T-Z1',8]] as [$id,$type,$x])$modern['units'][]=['id'=>$id,'owner'=>$id===8?1:0,'type'=>$type,'x'=>$x,'y'=>8,'mp'=>gameRules()[$type]['speed'],'route'=>[],'job'=>null,'hp'=>100,'experience'=>0,'aboard'=>null,'home'=>1];$modern['nextUnit']=9;$modern['units'][0]['aiTransport']=2;
 for($x=8;$x<=24;$x++)$modern['tiles'][8*32+$x]['improvements']=['B10-I1'];reveal($modern);foreach($modern['tiles'] as $k=>$tile){$modern['civs'][0]['seen'][$k]=true;$modern['civs'][0]['memory'][$k]=$tile;}$modern['version']=0;

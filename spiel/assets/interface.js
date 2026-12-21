@@ -32,6 +32,100 @@ async function confirmGameAction(body,execute,options={}){
  try{return await execute();}catch(error){message(error);return false;}
 }
 
+// Kartenorte ohne sichtbare Koordinaten; Zahlen bleiben ausschliesslich Befehlsdaten.
+globalThis.EpochalonPlaces=(()=>{
+ let pending=null;
+ const colors={grass:'#6e8b50',steppe:'#a6a469',sand:'#c4ac78',tundra:'#9bafab',snow:'#d5dfdd',ice:'#c1d9df',marsh:'#526f60',water:'#254e73',shallow:'#478e9b',unknown:'#172731'};
+ function tile(p){return state?.tiles?.[p.y*state.w+p.x];}
+ function label(p){
+  if(!p)return 'Ziel wählen';const city=state?.cities.find(c=>c.x===p.x&&c.y===p.y);if(city)return city.name;
+  const t=tile(p),ground=t?.ground||'unknown',name=ground==='unknown'?'Unerforschtes Gebiet':(terrainLabels[ground]||'Landschaft');
+  const nearby=(state?.cities||[]).filter(c=>Number.isInteger(c.x)&&Number.isInteger(c.y)).sort((a,b)=>mapDistance(p,a)-mapDistance(p,b)||a.id-b.id)[0];
+  if(!nearby)return name;const dx=Math.sign(EpochalonCamera.deltaX(nearby.x,p.x,state.w,state.wrapX)),dy=Math.sign(p.y-nearby.y),direction=({'-1,-1':'nordwestlich','0,-1':'nördlich','1,-1':'nordöstlich','-1,0':'westlich','1,0':'östlich','-1,1':'südwestlich','0,1':'südlich','1,1':'südöstlich'})[dx+','+dy]||'';
+  return name+(direction?' '+direction+' von '+nearby.name:' bei '+nearby.name);
+ }
+ function describe(value){return String(value).replace(/(bei )?(\d+),\s*(\d+)/g,(_,prefix,x,y)=>(prefix||'')+label({x:Number(x),y:Number(y)}));}
+ function card(parent,p,{choose=false,onChange,title='Ort auf der Karte',known=true}={}){
+  const b=btn('',async()=>{const next=await pick(p,{title,known,inspect:!choose});if(next&&choose){p.x=next.x;p.y=next.y;draw();onChange?.(p);}},parent);b.className='place-card';
+  function draw(){b.replaceChildren();const t=tile(p),img=document.createElement('img');img.src='assets/terrain-'+(t?.ground&&t.ground!=='unknown'?t.ground:'water')+'.png';img.alt='';img.width=48;img.height=48;if(!t||t.ground==='unknown')img.className='place-unknown';b.append(img);text('span',label(p),b);b.title=choose?'Ziel auf der Karte wählen':'Auf der Karte ansehen';}
+  draw();b.refresh=draw;return b;
+ }
+ function refresh(){if(pending&&pending.game!==gameId)pending.finish(null);else if(pending&&(pending.version!==state?.version||pending.turn!==state?.turn)){pending.accept.disabled=!pending.inspect;pending.note.textContent='Der Spielstand hat sich geändert. Bitte die Kartenauswahl erneut öffnen.';}}
+ function pick(initial,{title='Ziel auf der Karte wählen',known=true,inspect=false,acceptLabel='Ziel übernehmen',targets=null,details=null}={}){
+  if(!state||busy||modalSaving()||pending)return Promise.resolve(null);
+  const parentDialog=document.querySelector('dialog[open]');
+  const snapshot={game:gameId,version:state.version,turn:state.turn},point={x:initial?.x??0,y:initial?.y??0},opener=document.activeElement;
+  const dialog=document.createElement('dialog');dialog.className='place-dialog';dialog.id='placeDialog';dialog.setAttribute('aria-labelledby','placeDialogTitle');text('h2',title,dialog).id='placeDialogTitle';
+  text('p',inspect?'Karte verschieben und vergrössern. Die Markierung zeigt den gewählten Ort.':'Ein Kartenfeld anklicken. Pfeiltasten verschieben die Auswahl; Plus und Minus vergrössern oder verkleinern die Karte.',dialog);
+  const toolbar=text('div','',dialog);toolbar.className='place-toolbar';const viewport=text('div','',dialog);viewport.className='place-viewport';const canvas=document.createElement('canvas');canvas.tabIndex=0;canvas.setAttribute('aria-label','Weltkarte zur Ortsauswahl');viewport.append(canvas);
+  const caption=text('p','',dialog),note=text('p','',dialog);note.setAttribute('role','status');const actions=text('div','',dialog);actions.className='place-toolbar';let size=24,done=false;canvas.style ||= {};const images=new Map();
+  let resolve;const promise=new Promise(r=>resolve=r);
+  const parentClosed=()=>{if(!parentDialog?.open)finish(null);};parentDialog?.addEventListener('close',parentClosed);
+  function finish(result){if(done)return;done=true;parentDialog?.removeEventListener?.('close',parentClosed);if(pending?.finish===finish)pending=null;dialog.close();dialog.remove();canvas.width=0;canvas.height=0;if(opener&&document.body.contains(opener))opener.focus();resolve(result);}
+  const cancel=btn(inspect?'Zurück':'Abbrechen · Esc',()=>finish(null),actions),accept=btn(acceptLabel,()=>{refresh();if(accept.disabled)return;finish({...point});},actions);if(inspect)accept.hidden=true;
+  pending={...snapshot,inspect,finish,accept,note};
+  function draw(){
+   if(done)return;const base=Math.min(24,Math.max(1,Math.floor(4096/Math.max(state.w,state.h))));canvas.width=state.w*base;canvas.height=state.h*base;canvas.style.width=state.w*size+'px';canvas.style.height=state.h*size+'px';const ctx=canvas.getContext?.('2d');
+   if(ctx){ctx.fillStyle=colors.unknown;ctx.fillRect(0,0,canvas.width,canvas.height);ctx.setTransform(base/size,0,0,base/size,0,0);for(const t of state.tiles){if(!t||t.ground==='unknown')continue;const x=t.x*size,y=t.y*size,img=images.get(t.ground);if(img)ctx.drawImage(img,x,y,size,size);else{ctx.fillStyle=colors[t.ground]||colors.grass;ctx.fillRect(x,y,size,size);}if(t.river){ctx.strokeStyle='#71c8d5';ctx.lineWidth=Math.max(1,size/8);ctx.beginPath();ctx.moveTo(x+size*.5,y);ctx.lineTo(x+size*.6,y+size);ctx.stroke();}if(t.road){ctx.strokeStyle='#c9ad72';ctx.lineWidth=Math.max(1,size/12);ctx.beginPath();ctx.moveTo(x,y+size*.5);ctx.lineTo(x+size,y+size*.5);ctx.stroke();}if(t.farm){ctx.fillStyle='#c5aa52';ctx.fillRect(x+size*.15,y+size*.2,size*.7,size*.6);}if(t.mine){ctx.fillStyle='#514b42';ctx.fillRect(x+size*.3,y+size*.4,size*.4,size*.4);}if(t.relief){ctx.fillStyle='#6b685b';ctx.beginPath();ctx.moveTo(x+size*.2,y+size*.8);ctx.lineTo(x+size*.5,y+size*.2);ctx.lineTo(x+size*.8,y+size*.8);ctx.fill();}if(t.vegetation){ctx.fillStyle='#244f37';ctx.beginPath();ctx.arc(x+size*.5,y+size*.5,size*.25,0,Math.PI*2);ctx.fill();}}
+    for(const c of state.cities){if(!Number.isInteger(c.x)||!Number.isInteger(c.y))continue;const x=(c.x+.5)*size,y=(c.y+.5)*size;ctx.fillStyle=['#71c8ee','#e18f78','#e8ce71'][c.owner]||'#ddd';ctx.strokeStyle='#142522';ctx.lineWidth=2;ctx.fillRect(x-size*.25,y-size*.25,size*.5,size*.5);ctx.strokeRect(x-size*.25,y-size*.25,size*.5,size*.5);if(size>=18){ctx.font='bold 12px sans-serif';ctx.strokeText(c.name,x+size*.3,y);ctx.fillText(c.name,x+size*.3,y);}}
+    for(const u of state.units)if(!u.aboard&&!u.transit){ctx.fillStyle=['#71c8ee','#e18f78','#e8ce71'][u.owner]||'#ddd';ctx.beginPath();ctx.arc((u.x+.5)*size,(u.y+.5)*size,Math.max(2,size*.12),0,Math.PI*2);ctx.fill();}
+    if(targets){ctx.strokeStyle='#65e1cc';ctx.lineWidth=2;for(const t of targets)ctx.strokeRect(t.x*size+2,t.y*size+2,size-4,size-4);}
+    ctx.strokeStyle='#fff0b6';ctx.lineWidth=3;ctx.strokeRect(point.x*size+1,point.y*size+1,size-2,size-2);
+   }
+   caption.textContent=label(point)+(details?' · '+details(point):'');canvas.setAttribute('aria-label','Weltkarte · '+label(point));accept.disabled=!!targets&&!targets.some(t=>t.x===point.x&&t.y===point.y)||known&&(!tile(point)||tile(point).ground==='unknown');refresh();
+  }
+  function center(){viewport.scrollLeft=Math.max(0,(point.x+.5)*size-(viewport.clientWidth||640)/2);viewport.scrollTop=Math.max(0,(point.y+.5)*size-(viewport.clientHeight||400)/2);}
+  function zoom(factor){size=Math.max(8,Math.min(64,Math.round(size*factor)));draw();center();}
+  btn('−',()=>zoom(.75),toolbar).setAttribute('aria-label','Karte verkleinern');btn('+',()=>zoom(1.33),toolbar).setAttribute('aria-label','Karte vergrössern');btn('Zum gewählten Ort',center,toolbar);
+  let drag=null,moved=false;canvas.onpointerdown=e=>{if(e.button>0)return;drag={x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};moved=false;canvas.setPointerCapture?.(e.pointerId);};
+  canvas.onpointermove=e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5)moved=true;if(moved){viewport.scrollLeft=drag.left+drag.x-e.clientX;viewport.scrollTop=drag.top+drag.y-e.clientY;}};
+  canvas.onpointercancel=()=>{drag=null;};canvas.onpointerup=e=>{if(!drag)return;drag=null;if(moved||inspect)return;const r=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/size),y=Math.floor((e.clientY-r.top)/size);if(x<0||y<0||x>=state.w||y>=state.h)return;if(known&&state.tiles[y*state.w+x]?.ground==='unknown'){note.textContent='Dieses Gebiet zuerst erkunden.';return;}Object.assign(point,{x,y});note.textContent='';draw();};
+  canvas.onkeydown=e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d&&!inspect){e.preventDefault();point.x=EpochalonCamera.x(Math.max(state.wrapX?-Infinity:0,Math.min(state.wrapX?Infinity:state.w-1,point.x+d[0])),state.w,state.wrapX);point.y=Math.max(0,Math.min(state.h-1,point.y+d[1]));draw();center();}else if(e.key==='+'||e.key==='-'){e.preventDefault();zoom(e.key==='+'?1.33:.75);}};
+  dialog.addEventListener('cancel',e=>{e.preventDefault();finish(null);});dialog.addEventListener('close',()=>finish(null));document.body.append(dialog);dialog.showModal();draw();center();cancel.focus();
+  if(typeof Image==='function')for(const ground of Object.keys(colors))if(ground!=='unknown'){const img=new Image();img.onload=()=>{if(done)return;images.set(ground,img);draw();};img.src='assets/terrain-'+ground+'.png';}
+  return promise;
+ }
+ return {label,describe,card,pick,refresh,cancel:()=>pending?.finish(null)};
+})();
+function reconDialog(action,params){
+ const el=$('dialogContent');el.replaceChildren();const u=state.units.find(u=>u.id===params.unit),c=state.cities.find(c=>c.id===params.city),point={x:u?.observation?.x??u?.x??c?.x??0,y:u?.observation?.y??u?.y??c?.y??0},version=state.version,game=gameId;
+ text('h2',action==='setObservation'?'Wiederholte Beobachtung':action==='airRecon'?'Flugaufklärung':'Satellitenaufklärung',el);text('p','Wähle das Ziel direkt auf der Karte.',el);const b=EpochalonPlaces.card(el,point,{choose:true,known:false,title:'Aufklärungsgebiet wählen'});btn('Aufklären',()=>game===gameId&&submitModalCommand(action,{...params,...point},{expectedVersion:version}),el);$('dialog').showModal();void b.onclick();
+}
+function workListDialog(u){
+ const el=$('dialogContent');el.replaceChildren();text('h2','Arbeitsliste des Agrarroboters',el);text('p','Bis zu sechzehn erkundete Ziele auf der Karte wählen. Ungültige Bedingungen am Ziel pausieren die Liste mit einer Erklärung.',el);const rows=[],holder=text('div','',el),version=state.version,game=gameId;
+ function add(task={x:u.x,y:u.y,job:'L4-I1'}){if(rows.length>=16)return;const row=text('fieldset','',holder);text('legend','Auftrag '+(rows.length+1),row);const point={x:task.x,y:task.y};EpochalonPlaces.card(row,point,{choose:true,title:'Arbeitsplatz wählen'});const label=text('label','Arbeit',row),select=document.createElement('select');
+  for(const [id,name] of [['clear','Wald roden'],['survey','Standort vermessen'],...Object.values(state.rules).filter(r=>r.type==='I'&&state.civs[0].done.includes(r.researchId)&&['farm','road','mine','quarry','irrigation','soil','powerLine','dataLine','rail','electricRail','drip','railDepot'].includes(r.op)&&(['B10-I1','L3-I1'].includes(r.id)||!Object.values(state.rules).some(n=>n.replaces===r.id&&state.civs[0].done.includes(n.researchId)))).map(r=>[r.id,r.name])]){const o=text('option',name,select);o.value=id;}select.value=task.job;label.append(select);const entry={point,select};rows.push(entry);btn('Auftrag entfernen',()=>{rows.splice(rows.indexOf(entry),1);row.remove();},row);
+ }
+ for(const task of u.workList||[])add(task);if(!rows.length)add();btn('Weiteren Auftrag hinzufügen',()=>add(),el);btn('Liste übernehmen',()=>game===gameId&&submitModalCommand('setWorkList',{unit:u.id,tasks:rows.map(r=>({...r.point,job:r.select.value}))},{expectedVersion:version}),el);btn('Liste und aktuellen Auftrag abbrechen',()=>game===gameId&&submitModalCommand('cancel',{unit:u.id}),el);$('dialog').showModal();
+}
+
+async function chooseUnitPlace(u,action,targets,params={},options={}){
+ if(!targets.length)return false;const snapshot={game:gameId,version:state.version,unit:u.id};const point=targets.length===1?targets[0]:await EpochalonPlaces.pick(targets[0],{targets,...options});
+ if(!point||snapshot.game!==gameId||snapshot.version!==state?.version||selected?.unit!==u.id||busy||modalSaving())return false;return send(action,{unit:u.id,...params,x:point.x,y:point.y});
+}
+function chooseLanding(u){const targets=state.tiles.filter(t=>!['water','shallow','ice','unknown'].includes(t.ground)&&mapDistance(t,u)<=1);return chooseUnitPlace(u,'disembark',targets,{}, {title:'Ausschiffungsziel wählen',details:t=>visiblePierAt(t.x,t.y)?'1 B':'Restbewegung'});}
+
+// Nation wird pro neuer Partie gewählt; Namensregeln und Zuweisung bleiben serverseitig.
+globalThis.EpochalonNations=(()=>{
+ let choices=null,loading=null,select=null,note=null,preview=null;
+ function ready(){return !!choices?.some(n=>n.id===select?.value);}
+ function render(){
+  if(!select)return;const n=choices?.find(n=>n.id===select.value);preview.replaceChildren();
+  if(n){text('strong',n.style,preview);text('p',n.description,preview);text('p','Mögliche Siedlungsnamen: '+n.examples.join(' · '),preview);}else text('p','Wähle die Nation für deine neue Partie. Jede Nation verwendet eigene Namensregeln.',preview);
+  $('new').disabled=busy||!ready();
+ }
+ async function load(){
+  if(choices){render();return;}if(loading)return loading;note.textContent='Nationen laden …';
+  loading=(async()=>{try{const result=await api('?nations=1');if(!Array.isArray(result)||!result.length||result.some(n=>typeof n.id!=='string'||typeof n.name!=='string'||!Array.isArray(n.examples)))throw Error('Nationen konnten nicht geladen werden.');choices=result;for(const n of choices){const option=text('option',n.name,select);option.value=n.id;}note.textContent='Die Wahl bestimmt Namen und Identität deiner Nation. Alle Nationen spielen mit denselben Grundwerten.';render();}catch(error){note.textContent=error.message||'Nationen konnten nicht geladen werden. Bitte erneut versuchen.';render();}finally{loading=null;}})();return loading;
+ }
+ function install(parent){
+  const section=text('section','',parent);section.id='nationSetup';text('h3','Deine Nation',section);const label=text('label','Nation',section);select=document.createElement('select');select.id='nationChoice';select.required=true;select.setAttribute('aria-describedby','nationNote');label.append(select);const placeholder=text('option','Bitte Nation wählen',select);placeholder.value='';select.value='';
+  note=text('p','',section);note.id='nationNote';note.setAttribute('role','status');preview=text('div','',section);preview.id='nationPreview';preview.setAttribute('aria-live','polite');btn('Nationen erneut laden',()=>load(),section);select.onchange=render;render();
+ }
+ function identity(slot){const own=state?.civs?.[0];if(!own)return 'Zivilisation '+(slot+1);const id=slot===(own.slot??0)?own.nation:own.nationContacts?.[slot];if(!id||id==='legacy')return 'Zivilisation '+(slot+1);return own.nationNames?.[id]||(slot===(own.slot??0)&&own.nationName)||'Zivilisation '+(slot+1);}
+ return {install,load,ready,refresh:render,value:()=>ready()?select.value:null,identity};
+})();
+
 const baseRender=render,baseSend=send,baseSprite=sprite,loadingAssets=new Set(),lastPositions=new Map();
 function mapDistance(a,b){return Math.max(Math.abs(EpochalonCamera.deltaX(a.x,b.x,state.w,state.wrapX)),Math.abs(a.y-b.y));}
 function mapFocusX(x,width){return state.wrapX?x+Math.round(((width/2-origin.x)/(128*zoom)-.5-x)/state.w)*state.w:x;}
@@ -61,16 +155,16 @@ render=function(){if(!state){shownTransportPassenger=null;baseRender();return;}c
  ['Geld','Wissen','Kultur'].forEach((name,i)=>{const label=text('label',name,el),input=document.createElement('input');input.type='number';input.min='0';input.max='100';input.value=c.budget[i];input.setAttribute('aria-label',name+' in Prozent');label.append(input);inputs.push(input);});
  btn('Verteilung speichern',()=>send('budget',{values:inputs.map(i=>Number(i.value))}),el);text('small','Erträge: '+c.income.join(' / ')+' · zusätzlich Grundwissen 4',el);
  if(!c.active&&!state.choices.length)text('p','Alle Entdeckungen erforscht. Du kannst deine Gesellschaft weiterentwickeln und weiter spielen.',$('research'));
- $('report').replaceChildren();for(const line of state.report){const city=state.cities.find(c=>line.includes(c.name));const match=line.match(/bei (\d+), (\d+)/);if(city||match)btn(line,()=>{const x=city?.x??Number(match[1]),y=city?.y??Number(match[2]);origin={x:$('map').clientWidth/2-(mapFocusX(x,$('map').clientWidth)+.5)*128*zoom,y:$('map').clientHeight/2-(y+.5)*128*zoom};if(city)selected={city:city.id};render();},$('report'));else text('p',line,$('report'));}
+ $('report').replaceChildren();for(const line of state.report){const city=state.cities.find(c=>line.includes(c.name));const match=line.match(/bei (\d+), (\d+)/);if(city||match)btn(EpochalonPlaces.describe(line),()=>{const x=city?.x??Number(match[1]),y=city?.y??Number(match[2]);origin={x:$('map').clientWidth/2-(mapFocusX(x,$('map').clientWidth)+.5)*128*zoom,y:$('map').clientHeight/2-(y+.5)*128*zoom};if(city)selected={city:city.id};render();},$('report'));else text('p',EpochalonPlaces.describe(line),$('report'));}
  renderDiplomacy();renderConferences();renderVictory();
 };
 function renderDiplomacy(){
  if(!$('diplomacy')){const panel=document.createElement('section');panel.id='diplomacy';$('research').before(panel);}const el=$('diplomacy');el.replaceChildren();text('h3','Diplomatie',el);
  const d=state.diplomacy||{offers:[],embassies:[],treaties:[]},labels={pending:'Offen',accepted:'Angenommen',rejected:'Abgelehnt',expired:'Abgelaufen',cancelled:'Abgebrochen',withdrawn:'Zurückgezogen'};
- for(const o of d.offers.slice(-8)){text('p',`${o.kind==='embassy'?'Botschaft':'Handelsabkommen'} · Zivilisation ${o.from+1} → ${o.to+1} · ${labels[o.status]||o.status}`,el);if(o.status==='pending'){
+ for(const o of d.offers.slice(-8)){text('p',`${o.kind==='embassy'?'Botschaft':'Handelsabkommen'} · ${EpochalonNations.identity(o.from)} → ${EpochalonNations.identity(o.to)} · ${labels[o.status]||o.status}`,el);if(o.status==='pending'){
   if(o.to===0){btn('Annehmen',()=>send('answerDiplomacy',{offer:o.id,accept:true}),el);btn('Ablehnen',()=>send('answerDiplomacy',{offer:o.id,accept:false}),el);}else btn('Angebot zurückziehen',()=>send('withdrawDiplomacy',{offer:o.id}),el);
  }}
- for(const e of d.embassies){const other=e.a===0?e.b:e.a;text('p',`Botschaft · Zivilisation ${other+1} · ${e.usable?'aktiv, Angriffe ausgesetzt':'wegen Ortswechsel inaktiv'}`,el);btn('Botschaft auflösen',()=>confirmGameAction('Botschaft auflösen? Handelsabkommen enden und Angriffe sind wieder möglich.',()=>send('endEmbassy',{other}),{title:'Botschaft auflösen',accept:'Botschaft auflösen',danger:true}),el);}
+ for(const e of d.embassies){const other=e.a===0?e.b:e.a;text('p',`Botschaft · ${EpochalonNations.identity(other)} · ${e.usable?'aktiv, Angriffe ausgesetzt':'wegen Ortswechsel inaktiv'}`,el);btn('Botschaft auflösen',()=>confirmGameAction('Botschaft auflösen? Handelsabkommen enden und Angriffe sind wieder möglich.',()=>send('endEmbassy',{other}),{title:'Botschaft auflösen',accept:'Botschaft auflösen',danger:true}),el);}
  for(const t of d.treaties)text('p',`Handelsabkommen · ${t.usable?'+2 Geld je Partner und Runde':'pausiert: Markt, Botschaft oder Landweg fehlt'}`,el);
  if(!d.offers.length&&!d.embassies.length)text('small','Ab Diplomatie einen Gesandten neben einen fremden Ort führen und eine Botschaft anbieten.',el);
 }
@@ -78,11 +172,11 @@ function unitName(u){return u.definition?.name||state.rules[({settler:'L2-Z2',wo
 function visiblePierAt(x,y){const tile=state.tiles[y*state.w+x];return !!tile?.improvements?.includes('V3-I1')||state.cities.some(c=>c.owner===0&&c.x===x&&c.y===y&&(c.buildings||[]).some(id=>state.rules[id]?.op==='harbour'));}
 function selectionActions(el){el.replaceChildren();if(!selected){text('p','Wähle eine Einheit oder einen Ort.',el);return;}
  const u=state.units.find(u=>u.id===selected.unit&&u.owner===0),c=state.cities.find(c=>c.id===selected.city&&c.owner===0);
- if(u){text('h3',unitName(u),el);if(u.transit){text('p',`Auf der Fähre · Ankunft Runde ${u.transit.arrivalTurn}`,el);return;}text('p',`${u.hp} Gesundheit · ${u.mp/6} Bewegung · Erfahrung ${u.experience} · ${u.x}, ${u.y}`,el);const home=state.cities.find(c=>c.owner===0&&c.x===u.x&&c.y===u.y);if(home)btn(home.name+' verwalten',()=>{selected={city:home.id};render();},el);
+ if(u){text('h3',unitName(u),el);if(u.transit){text('p',`Auf der Fähre · Ankunft Runde ${u.transit.arrivalTurn}`,el);return;}text('p',`${u.hp} Gesundheit · ${u.mp/6} Bewegung · Erfahrung ${u.experience}`,el);const home=state.cities.find(c=>c.owner===0&&c.x===u.x&&c.y===u.y);if(home)btn(home.name+' verwalten',()=>{selected={city:home.id};render();},el);
   globalThis.EpochalonUnload?.controls(u,el);
   if(u.diplomacyOffer){text('p','Gesandter wartet auf die Antwort der Gegenseite.',el);unitActionButton('backspace','Angebot zurückziehen',()=>send('withdrawDiplomacy',{offer:u.diplomacyOffer}),el);return;}
   if(u.definition?.workLists){unitActionButton('l','Arbeitsliste planen',()=>workListDialog(u),el);text('p',`Arbeitsliste: ${(u.workList||[]).length} wartende Aufträge. ${u.workListReason||''}`,el);}
-  if(u.definition?.repeatRecon){unitActionButton('o','Gebiet fortlaufend beobachten',()=>reconDialog('setObservation',{unit:u.id}),el);if(u.observation){text('p',`Beobachtung ${u.observation.x}, ${u.observation.y}. ${u.observationReason||''}`,el);unitActionButton('shift+o','Beobachtung beenden',()=>send('stopObservation',{unit:u.id}),el);}}
+  if(u.definition?.repeatRecon){unitActionButton('o','Gebiet fortlaufend beobachten',()=>reconDialog('setObservation',{unit:u.id}),el);if(u.observation){EpochalonPlaces.card(el,u.observation,{title:'Beobachtetes Gebiet'});text('p',u.observationReason||'',el);unitActionButton('shift+o','Beobachtung beenden',()=>send('stopObservation',{unit:u.id}),el);}}
   if(u.definition?.containerShip)text('p',`Schiffsunterhalt ${u.definition.upkeep??2} Geld/Runde; bei einer Handelsroute separat abgerechnet.`,el);
   if(u.definition?.op==='airScout')unitActionButton('k','Zielgebiet aufklären',()=>reconDialog('airRecon',{unit:u.id}),el);
   if(u.definition?.containerShip)for(const from of state.cities.filter(c=>c.owner===0&&c.buildings.includes('V13-B2')&&mapDistance(c,u)<=1))for(const to of state.cities.filter(c=>c.owner===0&&c.id!==from.id&&c.buildings.includes('V13-B2')))unitActionButton('j','Seeroute nach '+to.name+' · 4 Geld/Runde',()=>send('seaTrade',{unit:u.id,from:from.id,to:to.id}),el);
@@ -101,12 +195,12 @@ function selectionActions(el){el.replaceChildren();if(!selected){text('p','Wähl
   if(u.definition?.op==='settler'&&!u.aboard)unitActionButton('b','Siedlung gründen',()=>openFoundingDialog(u),el);
   if(u.job)text('p',`Auftrag: ${state.rules[u.job.type]?.name||({clear:'Rodung',survey:'Vermessung'})[u.job.type]||u.job.type} · ${u.job.remaining} Arbeitspunkte übrig`,el);
   if(u.route?.length)text('p',`Weg: ${u.route.length} Schritte · Ankunft frühestens Runde ${u.arrivalTurn}`,el);
-  let pierShown=false;for(const a of u.actions||[]){if(a.id==='V3-I1'){if(!pierShown)unitActionButton('p','Bootssteg errichten',()=>EpochalonPierTarget.start(u.id),el);pierShown=true;}else unitActionButton(EpochalonUnitKeys.workKey(a),a.name,()=>send('work',{unit:u.id,job:a.id,x:a.x,y:a.y}),el);}
+  const shownWork=new Set();let pierShown=false;for(const a of u.actions||[]){if(a.id==='V3-I1'){if(!pierShown)unitActionButton('p','Bootssteg errichten',()=>EpochalonPierTarget.start(u.id),el);pierShown=true;}else{if(shownWork.has(a.id))continue;shownWork.add(a.id);const targets=(u.actions||[]).filter(t=>t.id===a.id&&Number.isInteger(t.x)&&Number.isInteger(t.y));if(targets.length>1)unitActionButton(EpochalonUnitKeys.workKey(a),(a.name.split(' · ')[0])+' · Bauplatz wählen',()=>chooseUnitPlace(u,'work',targets,{job:a.id},{title:'Bauplatz wählen'}),el);else unitActionButton(EpochalonUnitKeys.workKey(a),EpochalonPlaces.describe(a.name),()=>send('work',{unit:u.id,job:a.id,x:a.x,y:a.y}),el);}}
   if(u.job||u.route?.length)unitActionButton('backspace','Auftrag abbrechen',()=>send('cancel',{unit:u.id}),el);
   btn('Warten · X / Num 5',()=>send('wait',{unit:u.id}),el);btn('Diese Runde pausieren · Esc',()=>send('pauseUnit',{unit:u.id}),el);
   for(const r of Object.values(state.rules))if(r.replaces===(({'worker':'T-Z1','warrior':'M1-M1','settler':'L2-Z2'})[u.type]||u.type)&&state.civs[0].done.includes(r.researchId)){const cost=Math.max(0,r.cost-(u.definition?.cost||0));unitActionButton('u',`Aufwerten: ${r.name} · ${cost} Geld`,()=>confirmGameAction(`Für ${cost} Geld aufwerten? Erfahrung bleibt erhalten.`,()=>send('upgrade',{unit:u.id,type:r.id}),{title:'Einheit aufwerten',accept:'Für '+cost+' Geld aufwerten',unit:u.id}),el);}
   if(!u.aboard&&!['ship','train','airScout'].includes(u.definition?.op))for(const ship of state.units.filter(s=>s.owner===0&&s.definition?.op==='ship'&&mapDistance(s,u)<=1)){const b=unitActionButton('t','Auf '+unitName(ship)+' einschiffen · '+(visiblePierAt(u.x,u.y)?'1 B':'Restbewegung'),()=>send('embark',{unit:u.id,ship:ship.id}),el);b.title='Am Bootssteg kostet Einschiffen 1 Bewegungspunkt; ohne Steg die gesamte Restbewegung.';}
-  if(u.aboard){text('p','An Bord. Benachbartes Land zum Ausschiffen wählen.',el);for(const t of state.tiles.filter(t=>!['water','shallow','ice','unknown'].includes(t.ground)&&mapDistance(t,u)<=1)){const b=unitActionButton('t',`Ausschiffen: ${t.x}, ${t.y} · `+(visiblePierAt(t.x,t.y)?'1 B':'Restbewegung'),()=>send('disembark',{unit:u.id,x:t.x,y:t.y}),el);b.title='Am Bootssteg kostet Ausschiffen 1 Bewegungspunkt; ohne Steg die gesamte Restbewegung.';}}
+  if(u.aboard){text('p','An Bord. Ein benachbartes Landfeld auf der Karte zum Ausschiffen wählen.',el);unitActionButton('t','Ausschiffen',()=>chooseLanding(u),el);}
   if(u.definition?.op==='ship')for(const passenger of state.units.filter(p=>p.aboard===u.id))btn(unitName(passenger)+' an Bord auswählen',()=>{selected={unit:passenger.id};render();},el);
   if(u.definition?.op==='train')for(const passenger of state.units.filter(p=>p.aboard===u.id))btn(unitName(passenger)+' im Zug auswählen',()=>{selected={unit:passenger.id};render();},el);
   if(u.definition?.op==='trader'){if(u.arrivalTrade)unitActionButton('j','Handelsroute von Heimatstadt prüfen',()=>globalThis.EpochalonTradeArrival?.show(u.id),el);const markets=state.cities.filter(c=>c.owner===0&&c.buildings.includes('G2-B2'));for(const from of markets.filter(c=>c.x===u.x&&c.y===u.y))for(const to of markets.filter(c=>c.id!==from.id))unitActionButton('j','Handelsroute nach '+to.name,()=>send('trade',{unit:u.id,from:from.id,to:to.id}),el);}
@@ -152,7 +246,7 @@ function groupDialog(u){
   if(state.phase!=='orders'){message('Kampfverband nach Rundenabschluss bilden.');return false;}
   const candidates=groupCandidates(u),capacity=state.civs[0].formationCapacity||(state.cities.some(c=>c.owner===0&&c.buildings?.includes('M10-B1'))?9:4);if(candidates.length<2){message('Mindestens zwei freie eigene Landeinheiten im 3×3-Bereich auswählen.');return false;}
   text('h2','Kampfverband bilden',el);text('p','2 bis '+capacity+' eigene Landeinheiten im 3×3-Bereich um die ausgewählte Einheit wählen. Mit Stabsgebäude sind bis zu neun möglich. Die erste Einheit steht im Zentrum, weitere werden auf erreichbare freie Positionen verteilt. Das Auffächern kostet Bewegung, bereits passende Positionen bleiben erhalten. Bisherige Einzelaufträge enden, Restbewegung wird gemeinsam abgerechnet.',el);
-  const boxes=[];for(const [index,p] of candidates.entries()){const label=text('label',unitName(p)+' #'+p.id+' · '+p.mp/6+' B · '+p.x+', '+p.y,el),box=document.createElement('input');box.type='checkbox';box.checked=index<capacity;box.value=p.id;if(p.id===u.id){box.checked=true;box.disabled=true;}label.prepend(box);boxes.push(box);}
+  const boxes=[];for(const [index,p] of candidates.entries()){const label=text('label',unitName(p)+' #'+p.id+' · '+p.mp/6+' B · '+EpochalonPlaces.label(p),el),box=document.createElement('input');box.type='checkbox';box.checked=index<capacity;box.value=p.id;if(p.id===u.id){box.checked=true;box.disabled=true;}label.prepend(box);boxes.push(box);}
   const feedback=text('p','',el);feedback.id='groupFeedback';feedback.setAttribute('role','alert');
   btn('Kampfverband bilden',()=>{const ids=boxes.filter(b=>b.checked).map(b=>Number(b.value));if(ids.length<2||ids.length>capacity){feedback.textContent='2 bis '+capacity+' Einheiten auswählen.';return false;}return submitModalCommand('createGroup',{units:ids,formation:true},{expectedVersion:version,revalidate:()=>{$('dialog').close();groupDialog(state.units.find(p=>p.id===u.id)||u);}});},el);
  }
@@ -267,6 +361,8 @@ async function help(){const el=$('dialogContent');el.replaceChildren();const pen
 $('help').onclick=help;
 
 function renderHelpBasics(el){
+text('h2','Nationen und Siedlungsnamen',el);text('p','Wähle bei einer neuen Partie eine Nation: Steinmark, Nordbund, Aurelien, Dravien, Kaledon oder Helion. Jede verwendet eigene sprachlich angelehnte Namensregeln; die Vorschau zeigt Beispiele. Die Nation bestimmt zunächst Identität und Siedlungsnamen, alle Grundwerte bleiben gleich. Computergegner erhalten eigene Nationen. Im Gründungsdialog kannst du weitere Vorschläge erzeugen oder einen eigenen Namen eingeben. Die Wahl bleibt für diese Partie gespeichert. Bestehende Partien behalten ihren bisherigen Namensstil und vorhandene Ortsnamen.',el);
+text('h2','Orte und Ziele auf der Karte',el);text('p','Standorte, Bauplätze, Aufklärung und Arbeitslisten werden grafisch gewählt. Kleine Landschaftskarten öffnen eine grössere Kartenansicht mit markiertem Ziel. Ziehen verschiebt die Karte, Plus und Minus verändern den Massstab. Ein Feld anklicken oder mit den Pfeiltasten wählen, danach «Ziel übernehmen». Abbrechen oder Esc verwirft die Auswahl. Verdecktes Gebiet bleibt verdeckt; für normale Arbeitsplätze muss es bereits erkundet sein. Meldungen führen direkt zum betroffenen Ort. Das gilt auch für die Admin-Testwerkzeuge.',el);
 text('h2','Bereitschaft bis Feindkontakt',el);text('p','Wähle eine eigene Einheit und «In Bereitschaft versetzen» oder Umschalt+B. Sie bleibt über Runden und Laden hinweg aus der automatischen Aktivierungsfolge. Laufende Wege, Arbeiten und Beobachtungen enden dabei. Bei Kampfverbänden gilt das für alle Mitglieder. «Bereitschaft beenden» oder ein neuer Bewegungsbefehl aktiviert sie wieder; die Auswahl allein beendet die Bereitschaft nicht. Sichtbare kampffähige fremde Einheiten im eigenen Sichtradius wecken die Einheit automatisch, ebenso ein direkter Angriff. Botschaften, Konferenzfrieden und Weltgemeinschaft werden berücksichtigt. Eine Meldung zeigt den Feindkontakt an. Bereitschaft kostet keine Bewegung und gibt keine zusätzlichen Kampfboni. Ohne Restbewegung kann die geweckte Einheit erst in der nächsten Runde wieder ziehen. Passagiere bleiben bis zum normalen Aussteigen an Bord. X stellt nur innerhalb dieser Runde zurück; Esc pausiert nur bis zur nächsten Runde.',el);
 text('h2','Bestätigungsfenster',el);text('p','Wichtige Aktionen werden in einem Fenster im Spiel bestätigt. Titel, Folgen und gegebenenfalls Kosten stehen direkt bei der Auswahl. Abbrechen oder Esc verwirft die Aktion. Bei einer Änderung des Spielstands oder der ausgewählten Einheit wird die alte Bestätigung gesperrt; öffne die Aktion erneut.',el);
 globalThis.EpochalonUnitKeys?.help(el);
@@ -289,15 +385,13 @@ text('h2','Beraterrat',el);text('p','Bei der Forschungsauswahl und im Bereich Ba
 }
 
 const difficulty=document.createElement('select');difficulty.setAttribute('aria-label','Schwierigkeit');for(const [id,name] of [['easy','Einsteiger'],['normal','Normal'],['hard','Herausforderung']]){const o=text('option',name,difficulty);o.value=id;}difficulty.value='normal';$('new').before(difficulty);
-$('new').onclick=async()=>{if(busy)return;busy=true;$('new').disabled=true;try{const g=await api('',{action:'new',difficulty:difficulty.value});await list();return await load(g.id)!==false;}catch(e){message(e);return false;}finally{busy=false;$('new').disabled=false;}};
+$('new').onclick=async()=>{if(busy||!EpochalonNations.ready()){message('Bitte zuerst eine Nation wählen.');return false;}busy=true;$('new').disabled=true;try{const g=await api('',{action:'new',difficulty:difficulty.value,nation:EpochalonNations.value()});await list();return await load(g.id)!==false;}catch(e){message(e);return false;}finally{busy=false;EpochalonNations.refresh();}};
 const archiveButton=btn('Aktuelle Partie archivieren',()=>confirmGameAction('Diese Partie archivieren? Sie wird aus der aktiven Liste entfernt.',()=>trackedUICommand('archive',async()=>{const archivedGame=gameId;busy=true;try{await api('',{game:archivedGame,commandId:crypto.randomUUID(),version:state.version,action:'archive',params:{}});if(gameId!==archivedGame)return true;state=null;selected=null;world?.removeChildren().forEach(c=>c.destroy());await list();message('Partie archiviert.');return true;}catch(e){message(e);return false;}finally{busy=false;}}),{title:'Partie archivieren',accept:'Partie archivieren'}),$('games').parentElement);
 const showArchiveButton=btn('Archiv anzeigen',async()=>{try{const games=await api('?archived=1');$('games').replaceChildren();for(const g of games)btn('Partie '+g.id+' wieder aktivieren',()=>trackedUICommand('restoreArchive',async()=>{try{await api('',{game:g.id,commandId:crypto.randomUUID(),version:Number(g.version),action:'restoreArchive',params:{}});await list();return await load(g.id)!==false;}catch(e){message(e);return false;}}),$('games'));if(!games.length)text('p','Keine archivierten Partien.',$('games'));}catch(e){message(e);}},$('games').parentElement);
 const motionLabel=text('label','',document.querySelector('aside')),motionBox=document.createElement('input');motionBox.type='checkbox';motionBox.checked=reducedMotion;motionBox.onchange=()=>{reducedMotion=motionBox.checked;localStorage.setItem('epochalon-reduced-motion',reducedMotion?'1':'0');};motionLabel.append(motionBox,document.createTextNode(' Bewegung reduzieren'));
 const focusTimer=setInterval(()=>{const canvas=$('map').querySelector('canvas');if(canvas){canvas.tabIndex=0;canvas.setAttribute('aria-label','Weltkarte. Einheit mit WASD oder Pfeiltasten bewegen. Q/E/Y/C für Diagonalen, auch Z statt Y. X stellt zurück, Escape pausiert bis nächste Runde. Freie Einheiten werden nacheinander aktiviert. Alternativ Ziffernblock. Enter für nächste Runde.');clearInterval(focusTimer);}},100);
 
-function renderConferences(){if(!$('conferences')){const e=document.createElement('section');e.id='conferences';$('diplomacy').after(e);}const el=$('conferences');el.replaceChildren();text('h3','Konferenzabkommen',el);for(const p of state.conferences||[]){text('p',`Abkommen ${p.id} · Zivilisationen ${p.members.map(x=>x+1).join(', ')} · ${p.status}`,el);if(p.status==='pending'&&!p.accepted.includes(0)){btn('Zustimmen',()=>send('answerConference',{conference:p.id,accept:true}),el);btn('Ablehnen',()=>send('answerConference',{conference:p.id,accept:false}),el);}if(['pending','active'].includes(p.status))btn('Abkommen verlassen',()=>send('leaveConference',{conference:p.id}),el);}const own=state.cities.filter(c=>c.owner===0&&c.buildings.includes('G12-B1'));if(own.length)btn('Abkommen vorschlagen',()=>{const target=$('dialogContent');target.replaceChildren();text('h2','Konferenzzentren wählen',target);text('p','Eigenes Zentrum und mindestens zwei bekannte fremde Orte mit Konferenzzentrum wählen. Jede Zivilisation entscheidet selbst.',target);const boxes=[];for(const c of state.cities){const label=text('label',c.name+' · Zivilisation '+(c.owner+1),target),box=document.createElement('input');box.type='checkbox';box.value=c.id;box.checked=c.id===own[0].id;label.prepend(box);boxes.push(box);}btn('Vorschlag senden',()=>submitModalCommand('offerConference',{cities:boxes.filter(b=>b.checked).map(b=>Number(b.value))}),target);$('dialog').showModal();},el);}
-function reconDialog(action,params){const el=$('dialogContent');el.replaceChildren();text('h2',action==='setObservation'?'Wiederholte Beobachtung':action==='airRecon'?'Flugaufklärung':'Satellitenaufklärung',el);text('p','Koordinaten des Zielgebiets wählen. Die neue Sicht gilt bis zum nächsten Rundenabschluss.',el);const inputs=['X','Y'].map((name,i)=>{const label=text('label',name,el),input=document.createElement('input');input.type='number';input.min=0;input.max=(i?state.h:state.w)-1;input.value=0;label.append(input);return input;});btn('Aufklären',()=>submitModalCommand(action,{...params,x:Number(inputs[0].value),y:Number(inputs[1].value)}),el);$('dialog').showModal();}
-function workListDialog(u){const el=$('dialogContent');el.replaceChildren();text('h2','Arbeitsliste des Agrarroboters',el);text('p','Bis zu sechzehn erkundete Ziele. Ungültige Bedingungen am Ziel pausieren die Liste mit einer Erklärung.',el);const rows=[],holder=document.createElement('div');el.append(holder);const add=(task={x:u.x,y:u.y,job:'L4-I1'})=>{if(rows.length>=16)return;const row=document.createElement('fieldset');text('legend','Auftrag '+(rows.length+1),row);const inputs=['X','Y'].map((name,i)=>{const label=text('label',name,row),input=document.createElement('input');input.type='number';input.min=0;input.max=(i?state.h:state.w)-1;input.value=i?task.y:task.x;label.append(input);return input;});const label=text('label','Arbeit',row),select=document.createElement('select');for(const [id,name] of [['clear','Wald roden'],['survey','Standort vermessen'],...Object.values(state.rules).filter(r=>r.type==='I'&&state.civs[0].done.includes(r.researchId)&&['farm','road','mine','quarry','irrigation','soil','powerLine','dataLine','rail','electricRail','drip','railDepot'].includes(r.op)&&(['B10-I1','L3-I1'].includes(r.id)||!Object.values(state.rules).some(n=>n.replaces===r.id&&state.civs[0].done.includes(n.researchId)))).map(r=>[r.id,r.name])]){const o=text('option',name,select);o.value=id;}select.value=task.job;label.append(select);holder.append(row);rows.push({inputs,select});};for(const task of u.workList||[])add(task);if(!rows.length)add();btn('Weiteren Auftrag hinzufügen',()=>add(),el);btn('Liste übernehmen',()=>submitModalCommand('setWorkList',{unit:u.id,tasks:rows.map(r=>({x:Number(r.inputs[0].value),y:Number(r.inputs[1].value),job:r.select.value}))}),el);btn('Liste und aktuellen Auftrag abbrechen',()=>submitModalCommand('cancel',{unit:u.id}),el);$('dialog').showModal();}
+function renderConferences(){if(!$('conferences')){const e=document.createElement('section');e.id='conferences';$('diplomacy').after(e);}const el=$('conferences');el.replaceChildren();text('h3','Konferenzabkommen',el);for(const p of state.conferences||[]){text('p',`Abkommen ${p.id} · Nationen ${p.members.map(x=>EpochalonNations.identity(x)).join(', ')} · ${p.status}`,el);if(p.status==='pending'&&!p.accepted.includes(0)){btn('Zustimmen',()=>send('answerConference',{conference:p.id,accept:true}),el);btn('Ablehnen',()=>send('answerConference',{conference:p.id,accept:false}),el);}if(['pending','active'].includes(p.status))btn('Abkommen verlassen',()=>send('leaveConference',{conference:p.id}),el);}const own=state.cities.filter(c=>c.owner===0&&c.buildings.includes('G12-B1'));if(own.length)btn('Abkommen vorschlagen',()=>{const target=$('dialogContent');target.replaceChildren();text('h2','Konferenzzentren wählen',target);text('p','Eigenes Zentrum und mindestens zwei bekannte fremde Orte mit Konferenzzentrum wählen. Jede Zivilisation entscheidet selbst.',target);const boxes=[];for(const c of state.cities){const label=text('label',c.name+' · Zivilisation '+(c.owner+1),target),box=document.createElement('input');box.type='checkbox';box.value=c.id;box.checked=c.id===own[0].id;label.prepend(box);boxes.push(box);}btn('Vorschlag senden',()=>submitModalCommand('offerConference',{cities:boxes.filter(b=>b.checked).map(b=>Number(b.value))}),target);$('dialog').showModal();},el);}
 async function voteForecast(c){try{const result=await api(`?game=${gameId}&forecast=${c.id}`);if(result.version!==state.version){await load(gameId);throw Error('Spielstand geändert. Vergleich erneut öffnen.');}const el=$('dialogContent');el.replaceChildren();text('h2','Schwerpunkte vergleichen · '+c.name,el);text('p','Voraussichtliche nächste Abrechnung bei gleicher Bewirtschaftung, ohne Änderungen durch KI oder neue Ereignisse. Dauer: '+result.duration+' Runden.',el);for(const [focus,v] of Object.entries(result.variants)){text('h3',focus==='food'?'Nahrung +10 %':'Produktion +10 %',el);text('p',`Nahrungsbilanz ${v.foodNet} · Produktion ${v.production} · Wissen ${v.knowledgeProduction} · Geld ${v.moneyProduction}`,el);if(!c.vote?.remaining)btn('Diesen Schwerpunkt wählen',()=>submitModalCommand('vote',{city:c.id,focus},{expectedVersion:result.version,revalidate:()=>voteForecast(c)}),el);}$('dialog').showModal();}catch(e){message(e);}}
 // Kept as an editable source; tools/victory-ui.cjs integrates this into interface.js.
 let victoryNotice=null,victoryHelpRules=null;
@@ -305,7 +399,7 @@ const victoryLabels={domination:'Weltherrschaft',science:'Wissenschaftssieg',dip
 function victoryDecision(parent){
  const v=state?.victory;if(!v?.result)return;const r=v.result;const emblem=document.createElement('img');emblem.src='assets/icon-victory.svg';emblem.alt='Siegzeichen';emblem.width=64;emblem.height=64;parent.append(emblem);
  text('h2',r.winner===state.civs[0].slot?'Du hast gewonnen!':'Eine Zivilisation hat gewonnen',parent);
- text('p',`${victoryLabels[r.type]} · Zivilisation ${r.winner+1} · Runde ${r.turn}`,parent);
+ text('p',`${victoryLabels[r.type]} · ${globalThis.EpochalonNations?.identity(r.winner)||'Zivilisation '+(r.winner+1)} · Runde ${r.turn}`,parent);
  text('p','Das erste Siegergebnis bleibt gespeichert. Du kannst abschliessen oder freiwillig mit derselben Welt weiterspielen.',parent);
  btn('Freiwillig weiterspielen',()=>submitModalCommand('continueGame'),parent);
  btn('Partie abschliessen und archivieren',finishVictoriousGame,parent);
@@ -320,7 +414,7 @@ function renderVictory(){
  if(!state?.victory)return;const v=state.victory,slot=state.civs[0].slot;
  if(!$('victory')){const panel=document.createElement('section');panel.id='victory';$('research').before(panel);}const el=$('victory');el.replaceChildren();text('h3','Siegwege',el);$('turn').disabled=v.paused;
  text('p','Alle drei Siegwege sind aktiv. Einer davon genügt zum Sieg; danach kannst du freiwillig weiterspielen.',el);
- if(v.result){if(v.paused)victoryDecision(el);else text('p',`Ergebnis: ${victoryLabels[v.result.type]}, Zivilisation ${v.result.winner+1}, Runde ${v.result.turn}. Freiwillige Fortsetzung.`,el);}
+ if(v.result){if(v.paused)victoryDecision(el);else text('p',`Ergebnis: ${victoryLabels[v.result.type]}, ${globalThis.EpochalonNations?.identity(v.result.winner)||'Zivilisation '+(v.result.winner+1)}, Runde ${v.result.turn}. Freiwillige Fortsetzung.`,el);}
  if(v.enabled.includes('domination'))text('p','Weltherrschaft: Keine andere Zivilisation besitzt noch Orte oder Siedler. Prüfung beim Rundenabschluss.',el);
  if(v.enabled.includes('science')){
   text('h4','Forschungsstation im All',el);text('p',`Entdeckungen ${v.researchDone}/${v.researchTotal} · anschliessend ${v.stages.length} Projektstufen mit zusammen ${v.stages.reduce((sum,stage)=>sum+stage.cost,0)} Produktion.`,el);
@@ -332,12 +426,12 @@ function renderVictory(){
  }
  if(v.enabled.includes('diplomacy')){
   text('h4','Dauerhafte Weltgemeinschaft',el);text('small','Konferenzzentrum, zehn Runden aktive Botschaft mit jedem verbliebenen Partner und ausdrückliche Einstimmigkeit. Kein vorübergehendes Friedensabkommen.',el);
-  for(const [other,rounds] of Object.entries(v.trust))text('p',`Botschaft mit Zivilisation ${Number(other)+1}: ${rounds}/10 Runden`,el);
-  const p=v.proposal;if(p){text('p',`Antrag von Zivilisation ${p.leader+1} · ${({pending:'offen',ratified:'einstimmig angenommen',rejected:'abgelehnt',expired:'abgelaufen',cancelled:'abgebrochen'})[p.status]} · Frist Runde ${p.expires}`,el);
-   for(const member of p.members)text('small',`Zivilisation ${member+1}: ${Object.hasOwn(p.ballots,member)?p.ballots[member]?'Ja':'Nein':'noch offen'} `,el);
+  for(const [other,rounds] of Object.entries(v.trust))text('p',`Botschaft mit ${globalThis.EpochalonNations?.identity(Number(other))||'Zivilisation '+(Number(other)+1)}: ${rounds}/10 Runden`,el);
+  const p=v.proposal;if(p){text('p',`Antrag von ${globalThis.EpochalonNations?.identity(p.leader)||'Zivilisation '+(p.leader+1)} · ${({pending:'offen',ratified:'einstimmig angenommen',rejected:'abgelehnt',expired:'abgelaufen',cancelled:'abgebrochen'})[p.status]} · Frist Runde ${p.expires}`,el);
+   for(const member of p.members)text('small',`${globalThis.EpochalonNations?.identity(member)||'Zivilisation '+(member+1)}: ${Object.hasOwn(p.ballots,member)?p.ballots[member]?'Ja':'Nein':'noch offen'} `,el);
    if(!v.paused&&p.status==='pending'&&p.members.includes(slot)&&!Object.hasOwn(p.ballots,slot)){btn('Weltgemeinschaft zustimmen',()=>confirmGameAction(`Zivilisation ${p.leader+1} als dauerhafte Führung anerkennen? Bei Einstimmigkeit erhält sie den Diplomatiesieg beim Rundenabschluss. Mitglieder können einander danach auch beim Weiterspielen nicht angreifen.`,()=>send('answerWorldCommunity',{proposal:p.id,accept:true}),{title:'Weltgemeinschaft zustimmen',accept:'Dauerhaft zustimmen',danger:true}),el);btn('Antrag ablehnen',()=>send('answerWorldCommunity',{proposal:p.id,accept:false}),el);}
   }
-  if(v.community)text('p',`Dauerhafte Weltgemeinschaft unter Zivilisation ${v.community.leader+1}: gegenseitige Angriffe bleiben ausgesetzt.`,el);
+  if(v.community)text('p',`Dauerhafte Weltgemeinschaft unter ${globalThis.EpochalonNations?.identity(v.community.leader)||'Zivilisation '+(v.community.leader+1)}: gegenseitige Angriffe bleiben ausgesetzt.`,el);
   if(!v.paused){if(v.proposalBlock)text('small',v.proposalBlock,el);else btn('Weltgemeinschaft unter meiner Führung beantragen',()=>confirmGameAction('Alle verbliebenen Zivilisationen um ausdrückliche Zustimmung bitten? Nur Einstimmigkeit führt zum Diplomatiesieg. Nach Ablehnung, Ablauf oder Abbruch gilt eine Wartezeit von 20 Runden.',()=>send('proposeWorldCommunity'),{title:'Weltgemeinschaft beantragen',accept:'Antrag stellen'}),el);}
  }
  if(v.paused&&state.phase==='orders'){const key=[gameId,v.result.winner,v.result.type,v.result.turn].join(':');if(victoryNotice!==key){victoryNotice=key;if($('dialog').open)$('dialog').close();$('dialogContent').replaceChildren();victoryDecision($('dialogContent'));$('dialog').showModal();}}
@@ -390,10 +484,10 @@ globalThis.EpochalonMapContext=(()=>{
  function valid(){return !!intent&&intent.game===gameId&&intent.version===state?.version&&intent.unit===selected?.unit&&unit()&&!document.querySelector('dialog[open]')&&!globalThis.EpochalonPierTarget?.active();}
  function open(x,y,clientX,clientY){close();if(!state||document.querySelector('dialog[open]')||globalThis.EpochalonPierTarget?.active())return false;x=EpochalonCamera.x(x,state.w,state.wrapX);if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||x>=state.w||y<0||y>=state.h)return false;
   const u=unit(),city=state.cities.find(c=>c.x===x&&c.y===y),blocked=reason(u,x,y);intent={game:gameId,version:state.version,unit:u?.id,x,y};menu=text('div','',document.body);menu.id='mapContextMenu';menu.setAttribute('role','menu');menu.setAttribute('aria-label','Kartenaktionen');menu.tabIndex=-1;
-  const snapshot=intent;text('p',city?city.name:'Feld '+x+', '+y,menu).className='map-context-title';const go=btn('Hierhin ziehen'+(city?' · '+city.name:''),async()=>{if(intent!==snapshot)return false;if(!valid()||reason(unit(),x,y)){close(true);message('Wegauswahl geändert. Ziel bitte erneut per Rechtsklick wählen.');return false;}const step=globalThis.EpochalonAutoLanding?.stepTo(unit(),x,y),params=step||{unit:intent.unit,x,y};close(true);return send(step?'move':'route',params);},menu);go.type='button';go.setAttribute('role','menuitem');go.disabled=!!blocked;
+  const snapshot=intent;text('p',EpochalonPlaces.label({x,y}),menu).className='map-context-title';const go=btn('Hierhin ziehen'+(city?' · '+city.name:''),async()=>{if(intent!==snapshot)return false;if(!valid()||reason(unit(),x,y)){close(true);message('Wegauswahl geändert. Ziel bitte erneut per Rechtsklick wählen.');return false;}const step=globalThis.EpochalonAutoLanding?.stepTo(unit(),x,y),params=step||{unit:intent.unit,x,y};close(true);return send(step?'move':'route',params);},menu);go.type='button';go.setAttribute('role','menuitem');go.disabled=!!blocked;
   text('small',blocked||(globalThis.EpochalonAutoLanding?.stepTo(u,x,y)?'Ein- oder Ausschiffen: am Steg 1 B, sonst Restbewegung.':state.phase==='ai'?'Weg für die nächste Runde vormerken. Nach Rundenabschluss direkt ausführen.':'«Hierhin ziehen» erteilt den Wegauftrag direkt.'),menu);
   const foreign=city?.owner!==undefined&&city.owner!==0||state.units.some(enemy=>enemy.owner!==0&&enemy.x===x&&enemy.y===y),target=u?.attackTargets?.find(t=>t.x===x&&t.y===y);
-  if(foreign){const attackReason=blocked||(!(u?.definition?.attack>0)?'Zivile Einheiten können nicht angreifen.':!target?'Zum Angreifen ein benachbartes, sichtbares Feld erreichen.':target.reason),attack=btn((target?.label||(city?'Stadt angreifen':'Einheit angreifen'))+' · '+(city?.name||x+', '+y),()=>{if(intent!==snapshot||!valid())return false;const current=unit()?.attackTargets?.find(t=>t.x===x&&t.y===y);if(!current?.canAttack)return false;close(true);return EpochalonCombat.attack(snapshot.unit,x,y,snapshot);},menu);attack.type='button';attack.setAttribute('role','menuitem');attack.disabled=!!attackReason||!target?.canAttack;if(attackReason)text('small',attackReason,menu);else text('small','Ein Angriff kann die eigene Einheit kosten. Nach dem letzten besiegten Verteidiger wird die Stadt übernommen.',menu);}
+  if(foreign){const attackReason=blocked||(!(u?.definition?.attack>0)?'Zivile Einheiten können nicht angreifen.':!target?'Zum Angreifen ein benachbartes, sichtbares Feld erreichen.':target.reason),attack=btn((target?.label||(city?'Stadt angreifen':'Einheit angreifen'))+' · '+(city?.name||EpochalonPlaces.label({x,y})),()=>{if(intent!==snapshot||!valid())return false;const current=unit()?.attackTargets?.find(t=>t.x===x&&t.y===y);if(!current?.canAttack)return false;close(true);return EpochalonCombat.attack(snapshot.unit,x,y,snapshot);},menu);attack.type='button';attack.setAttribute('role','menuitem');attack.disabled=!!attackReason||!target?.canAttack;if(attackReason)text('small',attackReason,menu);else text('small','Ein Angriff kann die eigene Einheit kosten. Nach dem letzten besiegten Verteidiger wird die Stadt übernommen.',menu);}
   menu.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();close(true);}else if(['ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();const choices=[...menu.querySelectorAll('button')].filter(b=>!b.disabled),index=choices.indexOf(document.activeElement);choices[e.key==='Home'?0:e.key==='End'?choices.length-1:(index+(e.key==='ArrowUp'?-1:1)+choices.length)%choices.length]?.focus();}else if(e.key==='Tab')close(true);};
   const size=menu.getBoundingClientRect?.()||{width:270,height:160},width=globalThis.innerWidth||1024,height=globalThis.innerHeight||768;menu.style.left=Math.max(8,Math.min(Number(clientX)||8,width-size.width-8))+'px';menu.style.top=Math.max(8,Math.min(Number(clientY)||8,height-size.height-8))+'px';(go.disabled?menu:go).focus();return true;
  }
@@ -411,7 +505,7 @@ globalThis.EpochalonPierTarget=(()=>{
  function cancel(){if(!mode)return false;clear();render();app?.canvas?.focus({preventScroll:true});return true;}
  function start(id){if(!state||busy||selected?.unit!==id||$('dialog').open||$('researchButton')?.disabled||modalSaving()||!['orders','ai'].includes(state.phase)||state.victory?.paused)return false;const u=state.units.find(u=>u.id===id&&u.owner===0),possible=targets(u);if(!u||!possible.length)return false;
   clear();mode={game:gameId,version:state.version,unit:id,x:u.x,y:u.y,targets:possible,key:JSON.stringify(possible)};lastPlacement=null;$('panelDialog')?.close();if($('dialog').open){clear();return false;}
-  hint=document.createElement('section');hint.id='pierTargetHint';hint.setAttribute('role','status');text('strong','Bootssteg · Bauplatz wählen',hint);text('p','Markiertes Küstenfeld anklicken oder Ziffer 1–'+possible.length+' wählen. Esc bricht ab.',hint);text('small',possible.map((t,i)=>(i+1)+': '+t.x+', '+t.y).join(' · '),hint);const button=btn('Abbrechen · Esc',cancel,hint);button.type='button';
+  hint=document.createElement('section');hint.id='pierTargetHint';hint.setAttribute('role','status');text('strong','Bootssteg · Bauplatz wählen',hint);text('p','Markiertes Küstenfeld anklicken oder Ziffer 1–'+possible.length+' wählen. Esc bricht ab.',hint);text('small',possible.map((t,i)=>(i+1)+': '+EpochalonPlaces.label(t)).join(' · '),hint);const button=btn('Abbrechen · Esc',cancel,hint);button.type='button';
   if(!globalThis.EpochalonCenterActiveUnit?.())render();hint?.scrollIntoView?.({block:'nearest'});app?.canvas?.focus({preventScroll:true});return true;
  }
  function refresh(){if(mode&&!valid()){clear();message('Die Bauplatzauswahl wurde beendet, weil sich Einheit oder Spielstand geändert hat.');}else if(mode&&hint&&hint.parentElement!==$('selection').parentElement)$('selection').before(hint);}
@@ -604,15 +698,15 @@ async function openFoundingDialog(unit){
  const foundingGame=gameId,foundingTurn=state.turn,foundingPhase=state.phase,foundingOrigin={type:unit.type,x:unit.x,y:unit.y};let foundingVersion=state.version;
  const content=$('dialogContent');content.replaceChildren();
  const form=document.createElement('form');form.id='cityNaming';content.append(form);
- text('h1','Neue Siedlung benennen',form);
- text('p','Übernimm den Kunstnamen aus zufälligen Silben oder gib einen eigenen Namen ein.',form);
+ text('h1','Neue Siedlung benennen',form);if(state.civs[0].nationName)text('p','Nation: '+state.civs[0].nationName,form);
+ text('p','Übernimm einen Vorschlag im Namensstil deiner Nation oder gib einen eigenen Namen ein.',form);
  const label=text('label','Name der Siedlung',form),input=document.createElement('input');
  input.id='cityName';input.type='text';input.maxLength=40;input.required=true;input.autocomplete='off';label.append(input);
  const feedback=text('p','',form);feedback.setAttribute('role','status');
  let pending=false,proposal=0;
  const suggest=async()=>{
   const ticket=++proposal,previous=input.value;reroll.disabled=true;
-  try{const result=await api('?cityName=1');if(ticket===proposal&&content.contains(form)&&$('dialog').open&&input.value===previous)input.value=result.name;}
+  try{const result=await api('?cityName=1&game='+foundingGame);if(ticket===proposal&&gameId===foundingGame&&content.contains(form)&&$('dialog').open&&input.value===previous)input.value=result.name;}
   catch(e){if(content.contains(form))feedback.textContent='Kein Vorschlag verfügbar. Du kannst einen eigenen Namen eingeben.';}
   finally{if(ticket===proposal)reroll.disabled=false;}
  };
@@ -636,7 +730,8 @@ function renderCityDashboard(c){
  root.dataset.city=String(c.id);root.dataset.game=String(gameId);
  const header=document.createElement('header');header.id='cityDashboardHeader';header.className='city-dashboard-header';root.append(header);
  const title=document.createElement('div');header.append(title);text('p','ORTSÜBERSICHT',title).className='city-eyebrow';text('h1',c.name,title);
- text('p',`${state.eras?.[c.era]||'Frühzeit'} · ${c.x??'—'}, ${c.y??'—'} · ${c.population??0} Bevölkerung`,title).className='city-subtitle';
+ text('p',`${state.eras?.[c.era]||'Frühzeit'} · ${c.population??0} Bevölkerung · ${EpochalonNations.identity(c.owner??0)}`,title).className='city-subtitle';
+ EpochalonPlaces.card(title,c,{title:'Lage von '+c.name});
  if(c.owner!==0){text('p','Für diesen Ort ist keine eigene Verwaltung verfügbar.',root);$('dialog').showModal();return root;}
  const value=n=>Number.isFinite(n)?String(n):'—',signed=n=>Number.isFinite(n)?(n>0?'+':'')+n:'—';
  const metrics=document.createElement('section');metrics.className='city-metrics';metrics.setAttribute('aria-label','Ressourcen und Beiträge der letzten Abrechnung');root.append(metrics);
@@ -661,7 +756,7 @@ function renderCityDashboard(c){
   const caption=text('figcaption',r?.name||id,item);if(outages.includes(id))text('small','Ohne Strom',caption).className='city-warning';inventory.append(item);
  }
  if(!(c.buildings||[]).length)text('p','Noch keine Gebäude errichtet.',inventory);
- for(const partner of c.hostedEmbassies||[]){const item=document.createElement('figure');item.className='city-building';const img=document.createElement('img');img.src='assets/content-G7-B2.png';img.alt='';item.append(img);text('figcaption','Botschaft · Zivilisation '+(partner+1),item);inventory.append(item);}
+ for(const partner of c.hostedEmbassies||[]){const item=document.createElement('figure');item.className='city-building';const img=document.createElement('img');img.src='assets/content-G7-B2.png';img.alt='';item.append(img);text('figcaption','Botschaft · '+EpochalonNations.identity(partner),item);inventory.append(item);}
  const supply=panel('citySupply','Versorgung und Rohstoffe');
  const connections=document.createElement('dl');connections.className='city-facts';supply.append(connections);
  for(const [label,connected] of [['Wasser',c.waterConnected],['Mühlkanal',c.millConnected],['Kanalisation',c.sewerConnected]]){text('dt',label,connections);text('dd',connected?'Angeschlossen':'Nicht angeschlossen',connections);}
@@ -675,7 +770,7 @@ function renderCityDashboard(c){
  const fields=document.createElement('details');fields.id='cityFields';fields.className='city-card city-details';work.append(fields);text('summary','Bewirtschaftete Felder · '+(c.worked||[]).length,fields);
  if(c.workPopulation&&c.workPopulation!==c.population)text('p',c.workPopulation+' Bevölkerung bei der letzten Ernte; aktuell '+c.population+'.',fields);
  const list=document.createElement('ul');list.className='city-field-list';fields.append(list);
- for(const key of c.worked||[]){const t=state.tiles?.[key];if(!t)continue;text('li',`${t.x}, ${t.y} · ${typeof terrainLabels!=='undefined'?(terrainLabels[t.ground]||t.ground):t.ground}${t.farm?' · Acker':''}${t.mine?' · Erzgrube':''}`,list);}
+ for(const key of c.worked||[]){const t=state.tiles?.[key];if(!t)continue;const item=text('li','',list);EpochalonPlaces.card(item,t,{title:'Bewirtschaftetes Feld'});if(t.farm||t.mine)text('small',(t.farm?'Acker ':'')+(t.mine?'Erzgrube':''),item);}
  if(!(c.worked||[]).length)text('p','Noch keine bewirtschafteten Felder abgerechnet.',fields);
  if((c.buildings||[]).includes('G4-B1')){const history=document.createElement('details');history.id='cityChronicle';history.className='city-card city-details';work.append(history);text('summary','Chronik · '+(c.chronicle||[]).length+' Einträge',history);const entries=document.createElement('ul');history.append(entries);for(const entry of [...(c.chronicle||[])].reverse())text('li',`Runde ${entry.turn}: ${state.rules?.[entry.id]?.name||entry.id}`,entries);}
  $('dialog').showModal();return root;
@@ -765,7 +860,7 @@ function selection(){
  unitStackAt(u||c,el);
  const dl=document.createElement('dl');el.append(dl);
  if(u){
-  statusRow(dl,'Position',`${u.x}, ${u.y}`);statusRow(dl,'Bewegung',`${u.mp/6}`);statusRow(dl,'Gesundheit',u.hp);statusRow(dl,'Erfahrung',u.experience||0);
+  text('dt','Standort',dl);EpochalonPlaces.card(text('dd','',dl),u,{title:'Standort der Einheit'});statusRow(dl,'Bewegung',`${u.mp/6}`);statusRow(dl,'Gesundheit',u.hp);statusRow(dl,'Erfahrung',u.experience||0);
   statusRow(dl,'Angriff / Verteidigung',`${u.definition?.attack??0} / ${u.definition?.defense??0}`);
   const unloading=globalThis.EpochalonUnload?.remaining(u.id);if(unloading!==null&&unloading!==undefined)statusRow(dl,'Entladen',unloading+' Einheiten in der Auswahl');
   if(u.transit)statusRow(dl,'Fähre','Ankunft Runde '+u.transit.arrivalTurn);
@@ -773,7 +868,7 @@ function selection(){
   if(u.job)statusRow(dl,'Auftrag',`${state.rules[u.job.type]?.name||({clear:'Rodung',survey:'Vermessung'})[u.job.type]||u.job.type} · ${u.job.remaining} Arbeitspunkte`);
   if(u.route?.length)statusRow(dl,'Unterwegs',`${u.route.length} Schritte · Ankunft Runde ${u.arrivalTurn}`);
   if(u.group){const members=state.units.filter(p=>p.owner===0&&p.group===u.group);statusRow(dl,'Kampfverband',u.group+' · '+members.length+' Einheiten · '+Math.min(...members.map(p=>p.mp))/6+' B gemeinsam');}
-  const planned=globalThis.EpochalonPlannedUnit?.(u.id);if(planned?.count){statusRow(dl,'Vorgemerkt',planned.count+' Befehle');if(planned.position)statusRow(dl,'Geplantes Ziel',planned.position.x+', '+planned.position.y);}
+  const planned=globalThis.EpochalonPlannedUnit?.(u.id);if(planned?.count){statusRow(dl,'Vorgemerkt',planned.count+' Befehle');if(planned.position){text('p','Geplantes Ziel',el);EpochalonPlaces.card(el,planned.position,{title:'Geplantes Ziel'});}}
   if(u.standby)statusRow(dl,'Aktivierung','Bereitschaft · bis Feindkontakt oder eigenem Befehl');
   else if(u.pausedTurn===state.turn)statusRow(dl,'Aktivierung','Bis nächste Runde pausiert');
   else if(u.deferredTurn===state.turn)statusRow(dl,'Aktivierung','Zurückgestellt · kommt nochmals dran');
@@ -794,7 +889,7 @@ function installStatusUI(){
  function move(id,panel){const node=$(id);if(node)panels.get(panel).append(node);}
  text('h2','Gespeicherte Partien',panels.get('games'));move('games','games');
  btn('Aktive Partien anzeigen',()=>list().catch(message),panels.get('games'));panels.get('games').append(showArchiveButton,archiveButton);
- const label=text('label','Schwierigkeit',panels.get('new'));label.append(difficulty);panels.get('new').append($('new'));
+ const label=text('label','Schwierigkeit',panels.get('new'));label.append(difficulty);EpochalonNations.install(panels.get('new'));panels.get('new').append($('new'));
  text('p','Alle drei Siegwege sind aktiv: Weltherrschaft, Wissenschaftssieg und Diplomatiesieg. Sobald du einen davon erreichst, hast du gewonnen. Danach kannst du freiwillig weiterspielen.',panels.get('new'));
  text('p','Die neue Partie wird automatisch gespeichert. Bestehende Partien bleiben erhalten.',panels.get('new'));
  const researchHint=text('p','Wähle ein Forschungsziel, um die nächste Runde zu beginnen.',panels.get('research'));researchHint.hidden=true;
@@ -825,7 +920,7 @@ function installStatusUI(){
   if(!state||!plan?.entries.length){planningRegion.hidden=true;return;}planningRegion.hidden=false;
   text('h2','Runde '+plan.turn+' · vorgemerkt',planningRegion);text('p','Lokale Planung. Noch nicht ausgeführt oder gespeichert. Beim Neuladen geht sie verloren.',planningRegion);
   if(plan.reason)text('p',plan.reason,planningRegion);const list=document.createElement('ol');planningRegion.append(list);
-  for(const entry of plan.entries){const row=text('li','#'+entry.unit+' · '+(planningLabels[entry.action]||entry.action)+(entry.params.name?' «'+entry.params.name+'»':'')+(entry.target?' → '+entry.target.x+', '+entry.target.y:''),list);const remove=btn('Entfernen',()=>planner.remove(entry.id),row);remove.setAttribute('aria-label','Vormerkung '+entry.id+' entfernen');remove.disabled=planner.running&&plan.entries[0]===entry;}
+  for(const entry of plan.entries){const row=text('li','#'+entry.unit+' · '+(planningLabels[entry.action]||entry.action)+(entry.params.name?' «'+entry.params.name+'»':''),list);if(entry.target)EpochalonPlaces.card(row,entry.target,{title:'Vorgemerktes Ziel'});const remove=btn('Entfernen',()=>planner.remove(entry.id),row);remove.setAttribute('aria-label','Vormerkung '+entry.id+' entfernen');remove.disabled=planner.running&&plan.entries[0]===entry;}
   if(state?.phase==='orders'){const resume=btn('Prüfen und ausführen',()=>planner.drain(true),planningRegion);resume.disabled=planner.running||busy;}
   if(planner.running)btn('Nach diesem Befehl anhalten',()=>planner.pause(),planningRegion);
   btn('Vormerkungen entfernen',()=>planner.clear(),planningRegion);
@@ -1155,10 +1250,11 @@ function installStatusUI(){
   stopAutomaticRound();
   activePanel=id;for(const [key,panel] of panels)panel.hidden=key!==id;
   for(const button of nav.children)button.setAttribute('aria-current',button.dataset.panel===id?'page':'false');
-  title.textContent=labels[id];
+  title.textContent=labels[id];if(id==='new')void EpochalonNations.load();
   if(!overlay.open)overlay.showModal();refreshPanels();close.focus();
  }
  function refreshPanels(){
+  EpochalonNations.refresh();
   for(const [id,target] of [['economy','economy'],['diplomacy','diplomacy'],['conferences','diplomacy'],['victory','victory']])move(id,target);
   const hasGame=!!state;
   centerUnit.disabled=!cameraUnit();
@@ -1176,7 +1272,7 @@ function installStatusUI(){
   empire.replaceChildren();text('h2','Dein Reich',empire);
   if(!state){text('p','Öffne das Spielmenü, um eine Partie zu laden oder neu zu beginnen.',empire);$('stats').textContent='Epochalon';selection();renderPlans();return;}
   if(state.test?.enabled)text('p','TESTPARTIE · '+state.test.label,empire);
-  const c=state.civs[0],cities=state.cities.filter(city=>city.owner===0),dl=document.createElement('dl');empire.append(dl);
+  const c=state.civs[0],cities=state.cities.filter(city=>city.owner===0),dl=document.createElement('dl');empire.append(dl);if(c.nationName)statusRow(dl,'Nation',c.nationName);
   statusRow(dl,'Vermögen',c.money+' Geld');statusRow(dl,'Jahr seit Spielbeginn',state.turn);statusRow(dl,'Runde',state.turn);
   statusRow(dl,'Epoche',state.eras?.[c.era]||'Frühzeit');statusRow(dl,'Bevölkerung',cities.reduce((sum,city)=>sum+city.population,0));statusRow(dl,'Orte',cities.length);
   statusRow(dl,'Wissen',c.knowledge);statusRow(dl,'Kultur',c.culture);
@@ -1192,7 +1288,7 @@ function installStatusUI(){
   const activationChanged=activateNextUnit();
   const economy=$('economy'),draft=overlay.open&&activePanel==='economy'?[...economy.querySelectorAll('input')].map(input=>input.value):null;
   const editing=draft&&economy.contains(document.activeElement)?[...economy.querySelectorAll('input')].indexOf(document.activeElement):-1;
-  globalThis.EpochalonDialogs?.refresh();observeTradeArrivals();priorRender();refreshPanels();globalThis.EpochalonPierTarget?.refresh();globalThis.EpochalonMapContext?.refresh();
+  globalThis.EpochalonPlaces?.refresh();globalThis.EpochalonDialogs?.refresh();observeTradeArrivals();priorRender();refreshPanels();globalThis.EpochalonPierTarget?.refresh();globalThis.EpochalonMapContext?.refresh();
   if(viewedCity&&$('dialog').open&&!$('testTools')&&viewedCity.game===gameId&&viewedCity.version!==state?.version){
    const c=state?.cities.find(c=>c.id===viewedCity.id&&c.owner===0);
    if(!requiredDecision()){
@@ -1208,10 +1304,10 @@ function installStatusUI(){
   renderCommandFeedback();if(activationChanged)focusMap();
   globalThis.EpochalonPierTarget?.draw();
  };
- const priorLoad=load;load=async function(id){globalThis.EpochalonDialogs?.cancel();unloadTour=null;stopAutomaticRound();let result;loadingDecision++;completionTourGame=null;try{if((completionDialogGame!==null||viewedCity)&&$('dialog').open)$('dialog').close();result=await priorLoad(id);}finally{loadingDecision--;}if(result!==false&&state&&gameId===id){activateNextUnit(true);if(overlay.open)overlay.close();render();promptRequiredDecision(true);}else refreshPanels();return result;};
+ const priorLoad=load;load=async function(id){globalThis.EpochalonPlaces?.cancel();globalThis.EpochalonDialogs?.cancel();unloadTour=null;stopAutomaticRound();let result;loadingDecision++;completionTourGame=null;try{if((completionDialogGame!==null||viewedCity)&&$('dialog').open)$('dialog').close();result=await priorLoad(id);}finally{loadingDecision--;}if(result!==false&&state&&gameId===id){activateNextUnit(true);if(overlay.open)overlay.close();render();promptRequiredDecision(true);}else refreshPanels();return result;};
  const priorList=list;list=async function(){await priorList();refreshPanels();};
  const priorNew=$('new').onclick;$('new').onclick=async()=>{
-  if(busy||modalSubmission)return false;const id=gameId,request={game:id};modalSubmission=request;
+  if(busy||modalSubmission)return false;if(!EpochalonNations.ready()){message('Bitte zuerst eine Nation wählen.');openPanel('new');return false;}const id=gameId,request={game:id};modalSubmission=request;
   const feedback=globalThis.EpochalonBeginCommandFeedback('new');overlay.close();let success=false;
   try{success=(await priorNew())===true;return success;}finally{
    if(modalSubmission===request)modalSubmission=null;globalThis.EpochalonEndCommandFeedback(feedback,success);refreshPanels();

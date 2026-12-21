@@ -14,7 +14,7 @@ function cameraChanged(){
 const text=(tag,value,parent)=>{const e=document.createElement(tag);e.textContent=value;parent.append(e);return e;};
 const btn=(value,fn,parent)=>{const b=text('button',value,parent);b.onclick=fn;return b;};
 async function api(url='',data){if(document.body.dataset.graphicsTest==='1'){if(data||url)throw Error('Spielbefehle sind im Grafiktest gesperrt.');return [];}const r=await fetch('api.php'+url,data?{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify(data)}:{});const j=await r.json();if(!r.ok){const error=Error(j.error||'Anfrage fehlgeschlagen');error.status=r.status;throw error;}return j;}
-function message(e){$('message').textContent=e.message||e;}
+function message(e){$('message').textContent=globalThis.EpochalonPlaces?EpochalonPlaces.describe(e.message||e):e.message||e;}
 async function send(action,params={}){
  if(busy||!state)return false;
  if(state.phase==='ai'){if(action==='continueTurn'){void completePendingTurn();return true;}message('Die Runde läuft im Hintergrund. Änderungen sind nach ihrem Abschluss wieder möglich.');return false;}
@@ -76,7 +76,7 @@ function render(){if(!app||!state)return;world.removeChildren().forEach(c=>c.des
  $('report').replaceChildren();for(const r of state.report)text('p',r,$('report'));selection();
 }
 function selection(){const el=$('selection');el.replaceChildren();if(!selected){text('p','Wähle deinen Siedler und gründe einen Ort.',el);return;}const u=state.units.find(u=>u.id===selected.unit&&u.owner===0),c=state.cities.find(c=>c.id===selected.city&&c.owner===0);
- if(u){text('h3',({settler:'Siedler',worker:'Arbeitstrupp',warrior:'Ortswache'})[u.type],el);text('p',`${u.mp/2} Bewegung · ${u.x}, ${u.y}`,el);const home=state.cities.find(c=>c.owner===0&&c.x===u.x&&c.y===u.y);if(home)btn(home.name+' verwalten',()=>{selected={city:home.id};render();},el);if(u.job)text('p',`${u.job.type}: noch ${u.job.remaining} Runden`,el);if(u.type==='settler')btn('Siedlung gründen',()=>typeof openFoundingDialog==='function'?openFoundingDialog(u):message('Die Spieloberfläche wird noch geladen.'),el);if(u.type==='worker')for(const [job,id,name] of [['road','B3','Strasse'],['farm','L2','Acker'],['mine','H3','Erzgrube']])if(state.civs[0].done.includes(id))btn(name+' bauen (3 Runden)',()=>send('work',{unit:u.id,job}),el);}
+ if(u){text('h3',({settler:'Siedler',worker:'Arbeitstrupp',warrior:'Ortswache'})[u.type],el);text('p',`${u.mp/2} Bewegung`,el);const home=state.cities.find(c=>c.owner===0&&c.x===u.x&&c.y===u.y);if(home)btn(home.name+' verwalten',()=>{selected={city:home.id};render();},el);if(u.job)text('p',`${u.job.type}: noch ${u.job.remaining} Runden`,el);if(u.type==='settler')btn('Siedlung gründen',()=>typeof openFoundingDialog==='function'?openFoundingDialog(u):message('Die Spieloberfläche wird noch geladen.'),el);if(u.type==='worker')for(const [job,id,name] of [['road','B3','Strasse'],['farm','L2','Acker'],['mine','H3','Erzgrube']])if(state.civs[0].done.includes(id))btn(name+' bauen (3 Runden)',()=>send('work',{unit:u.id,job}),el);}
  if(c){text('h3',c.name,el);text('p',`${c.population} Bevölkerung · ${c.food} Nahrung`,el);if(c.queue)text('p',`${c.queue}: ${c.progress} Produktion`,el);btn('Ortsansicht',()=>city(c),el);if(!c.queue)for(const [type,id,name] of [['worker','T','Arbeitstrupp · 12'],['warrior','M1','Ortswache · 16'],['settler','L2','Siedler · 24 + 1 Bevölkerung'],['workshop','H1','Werkplatz · 12'],['housing','B1','Hüttensiedlung · 12']])if(state.civs[0].done.includes(id)&&!c.buildings.includes(type))btn(name,()=>send('build',{city:c.id,type}),el);}
 }
 function city(c){$('dialogContent').replaceChildren();text('h1',c.name,$('dialogContent'));const art=document.createElement('div');art.className='city-art';for(const key of ['village',...c.buildings.map(b=>b==='workshop'?'mine':'village')]){const img=document.createElement('img');img.src='assets/'+key+'.png';img.alt=key;$('dialogContent').append(art);art.append(img);}text('p',`${c.population} Bevölkerung. ${c.food} Nahrung. Bewirtschaftung automatisch bis zur Bevölkerungszahl.`, $('dialogContent'));$('dialog').showModal();}
@@ -119,7 +119,7 @@ document.addEventListener('keydown',e=>{
  if(dir){e.preventDefault();send('move',{unit:selected.unit,dx:dir[0],dy:dir[1]});}
  else if(e.code==='Numpad5'||key==='x'){e.preventDefault();send('wait',{unit:selected.unit});}
  else globalThis.EpochalonUnitKeys?.handle(e);
-});const uiScript=document.createElement('script');uiScript.src='assets/interface.js?v=0.49.0-kampfverbaende';uiScript.onload=()=>init();uiScript.onerror=()=>message('Die Spieloberfläche konnte nicht geladen werden. Bitte die Seite erneut laden.');document.body.append(uiScript);
+});const uiScript=document.createElement('script');uiScript.src='assets/interface.js?v=0.51.0-nationen';uiScript.onload=()=>init();uiScript.onerror=()=>message('Die Spieloberfläche konnte nicht geladen werden. Bitte die Seite erneut laden.');document.body.append(uiScript);
 
 function completePendingTurn(){
  if(!state||state.phase!=='ai')return Promise.resolve(false);

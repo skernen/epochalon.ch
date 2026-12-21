@@ -14,9 +14,9 @@ $playerPass=bin2hex(random_bytes(20));[, $body]=request('users.php',['csrf'=>$ad
 $playerJar=$dir.'/cookies-player.txt';$pCsrf=loginAccount($playerJar,'Testspieler',$playerPass);
 [$code]=request('users.php');ok($code===403,'Spieler bleibt von Kontenverwaltung ausgeschlossen');[$code]=request('admin.php');ok($code===403,'Spieler bleibt von Administration ausgeschlossen');
 [$code]=request('graphics.php');ok($code===403,'Spieler darf keine Hosting-Grafikdiagnose öffnen');[$code]=request('graphics.php?world=1');ok($code===403,'Grafiktestdaten bleiben auf Administratoren beschränkt');
-[$code]=request('api.php?game='.$gid);ok($code===400,'Spieler kann fremde Partie nicht lesen');
+[$code]=request('api.php?game='.$gid);ok($code===400,'Spieler kann fremde Partie nicht lesen');[$code]=request('api.php?cityName=1&game='.$gid);ok($code===400,'Spieler kann keine Namensvorschläge aus fremden Partien abrufen');
 [$code]=request('api.php',json_encode(['game'=>$gid,'commandId'=>bin2hex(random_bytes(16)),'version'=>1,'action'=>'research','params'=>['id'=>'F']]),$pCsrf);ok($code===400,'Spieler kann keine fremden Befehle buchen');
-[, $own]=request('api.php',json_encode(['action'=>'new']),$pCsrf);$ownId=json_decode($own,true)['id'];
+[, $own]=request('api.php',json_encode(['action'=>'new','nation'=>'steinmark']),$pCsrf);$ownId=json_decode($own,true)['id'];
 $cookie=$adminJar;[$code]=request('api.php?game='.$ownId);ok($code===400,'Adminrolle gewährt keinen Zugriff auf fremde Partie');
 $a=accountRow($playerId);$revision=$a['revision'];request('users.php',['csrf'=>$adminCsrf,'id'=>$playerId,'revision'=>$revision,'action'=>'status']);ok((int)accountRow($playerId)['disabled']===1,'Konto sperren');
 $cookie=$playerJar;[$code]=request('api.php');ok($code===400,'Sperrung entzieht bestehende Sitzung');

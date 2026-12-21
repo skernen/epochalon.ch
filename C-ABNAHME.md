@@ -1,3 +1,15 @@
+## Nationen und Namensstile · 0.51.0-nationen
+
+Manuell: Neue Partie öffnen, ohne Nation kein Start. Jede der sechs Nationen wählen, Namensstil/Beispiele lesen, Schwierigkeit unabhängig setzen, starten. Reichsstatus zeigt richtige Nation; Gründungsvorschläge passen zum Stil, erneuter Vorschlag und eigener Name funktionieren. Neue Partie mit anderer Nation verändert vorhandene Partie nicht. Laden/Wechsel erhält Identität und Namen, KI-Städte verwenden andere passende Namenspools. Bekannte Nationen in Diplomatie/Ortsansicht/Siegdarstellung, unbekannte Gegner weiterhin generisch. Normale Sichtregeln und Spielwerte bleiben erhalten.
+
+Alte Partie laden: bisherige Städte unverändert, weiterer Generator im bisherigen Stil. Netzwerkfehler beim Katalog/Start erhält Auswahl und bietet Wiederholung. Testwerkzeuge: Nation bei neuer Testpartie wählen, Kopie einer alten/neuen Partie behält ursprüngliches Profil. API darf fehlende/ungültige Nation sowie Vorschläge zu fremden/archivierten Partien verweigern. Visuelle Browser-/Zielhostingprüfung manuell.
+
+## Grafische Ortswahl · 0.50.0-kartenwahl
+
+Manuell prüfen: Keine Koordinaten in linker Einheitenleiste, Aktionsmenü, Stadtuntertitel/Feldliste, Beobachtung, Kampfverbandsauswahl, Kontextmenü, Stegwahl, Vormerkungen oder Rundenmeldungen. Landschaftskarten öffnen die grössere Karte mit Zielrahmen. Aufklärung/Beobachtung, jede Arbeitslistenposition und Testwerkzeuge nutzen Kartenwahl statt X/Y. Ziehen, Plus/Minus, Pfeile, Tab-Fokus und Esc prüfen, ebenso mobiles Layout, lange Ortsnamen und grosse Welt. Verdecktes Gebiet bleibt verdeckt, bekannte Städte/Sicht werden nicht erweitert. Ausschiffen zeigt passende Zielfelder und Bewegungskosten, Reparaturen/Schleusen/Brücken mit mehreren Zielen beschränken die Wahl auf angebotene Plätze.
+
+Abbrechen ohne Befehle/Spielmutation. Bestätigung überträgt richtiges Feld, Rundenmeldungen springen weiterhin zum Ziel. Hintergrundänderung sperrt veraltete Übernahme, Laden/Partiewechsel verwirft sie. Unterliegende Formulare bleiben erhalten; Aufklärungs-/Arbeitslistenfehler und abgewiesene Testeingriffe behalten ihre Ziele. Alte Meldungen aus geladenen Partien ohne sichtbare Koordinaten. Visuelle Browser-/Zielhostingprüfung manuell.
+
 ## Kampfverbände in 3×3-Formation · 0.49.0-kampfverbaende
 
 Manuell: Zwei bis vier Landeinheiten im 3×3-Bereich versammeln, gewünschtes Zentrum auswählen, G/Kampfverband bilden. Aufgestapelte Mitglieder benötigen Restbewegung für erreichbare freie Nachbarpositionen. Mit Stab neun Mitglieder auf neun Feldern prüfen. G zeigt tatsächliche Aufstellung, Klick wählt Mitglied. Markierung/Karteneinheiten bei verschiedenen Zooms und Weltnaht prüfen. Richtungstasten/Diagonalen und «Hierhin ziehen» über versetztes Mitglied müssen feste Abstände erhalten; Wegziel gilt für dieses Mitglied. Hügel, Küste, Engstelle, Polrand und Straßenkosten aller besetzten Plätze prüfen. Kein Teilzug bei gesperrtem Feld. Laden über mehr­rundigen Weg, KI-Vormerkung über verschiedene Mitglieder.

@@ -4,7 +4,7 @@ const victoryLabels={domination:'Weltherrschaft',science:'Wissenschaftssieg',dip
 function victoryDecision(parent){
  const v=state?.victory;if(!v?.result)return;const r=v.result;const emblem=document.createElement('img');emblem.src='assets/icon-victory.svg';emblem.alt='Siegzeichen';emblem.width=64;emblem.height=64;parent.append(emblem);
  text('h2',r.winner===state.civs[0].slot?'Du hast gewonnen!':'Eine Zivilisation hat gewonnen',parent);
- text('p',`${victoryLabels[r.type]} · Zivilisation ${r.winner+1} · Runde ${r.turn}`,parent);
+ text('p',`${victoryLabels[r.type]} · ${globalThis.EpochalonNations?.identity(r.winner)||'Zivilisation '+(r.winner+1)} · Runde ${r.turn}`,parent);
  text('p','Das erste Siegergebnis bleibt gespeichert. Du kannst abschliessen oder freiwillig mit derselben Welt weiterspielen.',parent);
  btn('Freiwillig weiterspielen',()=>submitModalCommand('continueGame'),parent);
  btn('Partie abschliessen und archivieren',finishVictoriousGame,parent);
@@ -19,7 +19,7 @@ function renderVictory(){
  if(!state?.victory)return;const v=state.victory,slot=state.civs[0].slot;
  if(!$('victory')){const panel=document.createElement('section');panel.id='victory';$('research').before(panel);}const el=$('victory');el.replaceChildren();text('h3','Siegwege',el);$('turn').disabled=v.paused;
  text('p','Alle drei Siegwege sind aktiv. Einer davon genügt zum Sieg; danach kannst du freiwillig weiterspielen.',el);
- if(v.result){if(v.paused)victoryDecision(el);else text('p',`Ergebnis: ${victoryLabels[v.result.type]}, Zivilisation ${v.result.winner+1}, Runde ${v.result.turn}. Freiwillige Fortsetzung.`,el);}
+ if(v.result){if(v.paused)victoryDecision(el);else text('p',`Ergebnis: ${victoryLabels[v.result.type]}, ${globalThis.EpochalonNations?.identity(v.result.winner)||'Zivilisation '+(v.result.winner+1)}, Runde ${v.result.turn}. Freiwillige Fortsetzung.`,el);}
  if(v.enabled.includes('domination'))text('p','Weltherrschaft: Keine andere Zivilisation besitzt noch Orte oder Siedler. Prüfung beim Rundenabschluss.',el);
  if(v.enabled.includes('science')){
   text('h4','Forschungsstation im All',el);text('p',`Entdeckungen ${v.researchDone}/${v.researchTotal} · anschliessend ${v.stages.length} Projektstufen mit zusammen ${v.stages.reduce((sum,stage)=>sum+stage.cost,0)} Produktion.`,el);
@@ -31,12 +31,12 @@ function renderVictory(){
  }
  if(v.enabled.includes('diplomacy')){
   text('h4','Dauerhafte Weltgemeinschaft',el);text('small','Konferenzzentrum, zehn Runden aktive Botschaft mit jedem verbliebenen Partner und ausdrückliche Einstimmigkeit. Kein vorübergehendes Friedensabkommen.',el);
-  for(const [other,rounds] of Object.entries(v.trust))text('p',`Botschaft mit Zivilisation ${Number(other)+1}: ${rounds}/10 Runden`,el);
-  const p=v.proposal;if(p){text('p',`Antrag von Zivilisation ${p.leader+1} · ${({pending:'offen',ratified:'einstimmig angenommen',rejected:'abgelehnt',expired:'abgelaufen',cancelled:'abgebrochen'})[p.status]} · Frist Runde ${p.expires}`,el);
-   for(const member of p.members)text('small',`Zivilisation ${member+1}: ${Object.hasOwn(p.ballots,member)?p.ballots[member]?'Ja':'Nein':'noch offen'} `,el);
+  for(const [other,rounds] of Object.entries(v.trust))text('p',`Botschaft mit ${globalThis.EpochalonNations?.identity(Number(other))||'Zivilisation '+(Number(other)+1)}: ${rounds}/10 Runden`,el);
+  const p=v.proposal;if(p){text('p',`Antrag von ${globalThis.EpochalonNations?.identity(p.leader)||'Zivilisation '+(p.leader+1)} · ${({pending:'offen',ratified:'einstimmig angenommen',rejected:'abgelehnt',expired:'abgelaufen',cancelled:'abgebrochen'})[p.status]} · Frist Runde ${p.expires}`,el);
+   for(const member of p.members)text('small',`${globalThis.EpochalonNations?.identity(member)||'Zivilisation '+(member+1)}: ${Object.hasOwn(p.ballots,member)?p.ballots[member]?'Ja':'Nein':'noch offen'} `,el);
    if(!v.paused&&p.status==='pending'&&p.members.includes(slot)&&!Object.hasOwn(p.ballots,slot)){btn('Weltgemeinschaft zustimmen',()=>confirmGameAction(`Zivilisation ${p.leader+1} als dauerhafte Führung anerkennen? Bei Einstimmigkeit erhält sie den Diplomatiesieg beim Rundenabschluss. Mitglieder können einander danach auch beim Weiterspielen nicht angreifen.`,()=>send('answerWorldCommunity',{proposal:p.id,accept:true}),{title:'Weltgemeinschaft zustimmen',accept:'Dauerhaft zustimmen',danger:true}),el);btn('Antrag ablehnen',()=>send('answerWorldCommunity',{proposal:p.id,accept:false}),el);}
   }
-  if(v.community)text('p',`Dauerhafte Weltgemeinschaft unter Zivilisation ${v.community.leader+1}: gegenseitige Angriffe bleiben ausgesetzt.`,el);
+  if(v.community)text('p',`Dauerhafte Weltgemeinschaft unter ${globalThis.EpochalonNations?.identity(v.community.leader)||'Zivilisation '+(v.community.leader+1)}: gegenseitige Angriffe bleiben ausgesetzt.`,el);
   if(!v.paused){if(v.proposalBlock)text('small',v.proposalBlock,el);else btn('Weltgemeinschaft unter meiner Führung beantragen',()=>confirmGameAction('Alle verbliebenen Zivilisationen um ausdrückliche Zustimmung bitten? Nur Einstimmigkeit führt zum Diplomatiesieg. Nach Ablehnung, Ablauf oder Abbruch gilt eine Wartezeit von 20 Runden.',()=>send('proposeWorldCommunity'),{title:'Weltgemeinschaft beantragen',accept:'Antrag stellen'}),el);}
  }
  if(v.paused&&state.phase==='orders'){const key=[gameId,v.result.winner,v.result.type,v.result.turn].join(':');if(victoryNotice!==key){victoryNotice=key;if($('dialog').open)$('dialog').close();$('dialogContent').replaceChildren();victoryDecision($('dialogContent'));$('dialog').showModal();}}

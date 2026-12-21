@@ -3,6 +3,26 @@
   "locale": "de-CH",
   "releases": [
     {
+      "version": "0.51.0-nationen",
+      "date": "2026-12-21",
+      "title": "Nationen mit eigenen Siedlungsnamen",
+      "changes": [
+        "Bei jeder neuen Partie wird eine Nation gewählt: Steinmark, Nordbund, Aurelien, Dravien, Kaledon oder Helion. Die Auswahl zeigt Namensstil und Beispiele; alle Nationen haben dieselben Grundwerte.",
+        "Spieler erhalten Namensvorschläge passend zu ihrer Nation. Computergegner bekommen eigene Nationen und verwenden deren Namensregeln. Eigene Siedlungsnamen bleiben frei wählbar.",
+        "Nationen bleiben pro Partie gespeichert und werden bei Kontakt sichtbar. Bestehende Partien, vorhandene Stadtnamen und ihr bisheriger Namensstil bleiben erhalten."
+      ]
+    },
+    {
+      "version": "0.50.0-kartenwahl",
+      "date": "2026-12-21",
+      "title": "Grafische Ortswahl ohne sichtbare Koordinaten",
+      "changes": [
+        "Standorte, Stadtlage, bewirtschaftete Felder, Kampfverbandsmitglieder und vorgemerkte Ziele zeigen Landschaftskarten und verständliche Ortsbeschreibungen statt Koordinaten. Rundenmeldungen bleiben als Kartenverweise nutzbar.",
+        "Aufklärung, Beobachtung, Arbeitslisten und Admin-Testwerkzeuge wählen Ziele in einer grafischen Kartenansicht mit Markierung, Verschieben, Vergrössern und Tastaturbedienung. X-/Y-Eingaben entfallen.",
+        "Ausschiffungsziele und mehrere mögliche Bau- oder Reparaturplätze lassen sich grafisch wählen. Abbrechen verändert nichts; nach Speicherfehlern bleiben gewählte Ziele erhalten."
+      ]
+    },
+    {
       "version": "0.49.0-kampfverbaende",
       "date": "2026-12-18",
       "title": "Kampfverbände auf echten 3×3-Kartenfeldern",

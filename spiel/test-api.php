@@ -6,7 +6,7 @@ try{
     $u=user();if($u['role']!=='admin'){http_response_code(403);throw new RuntimeException('Testwerkzeuge sind nur für Administratoren verfügbar.');}
     if(query('SELECT maintenance FROM '.table('meta').' WHERE id=1')->fetchColumn()){http_response_code(503);throw new RuntimeException('Wartungsmodus aktiv.');}
     if($_SERVER['REQUEST_METHOD']==='GET'){
-        $result=['eras'=>catalog()['eras'],'research'=>catalog()['nodes'],'rules'=>array_values(gameRules()),'games'=>query('SELECT id,version,archived,JSON_UNQUOTE(JSON_EXTRACT(state,\'$.test.label\')) AS label FROM '.table('games').' WHERE owner=? ORDER BY id DESC LIMIT 100',[$u['id']])->fetchAll(PDO::FETCH_ASSOC)];
+        $result=['nations'=>nationChoices(),'eras'=>catalog()['eras'],'research'=>catalog()['nodes'],'rules'=>array_values(gameRules()),'games'=>query('SELECT id,version,archived,JSON_UNQUOTE(JSON_EXTRACT(state,\'$.test.label\')) AS label FROM '.table('games').' WHERE owner=? ORDER BY id DESC LIMIT 100',[$u['id']])->fetchAll(PDO::FETCH_ASSOC)];
     }elseif($_SERVER['REQUEST_METHOD']==='POST'){
         csrf();$p=json_decode(file_get_contents('php://input'),true,32,JSON_THROW_ON_ERROR);if(!is_array($p))throw new RuntimeException('Ungültige Testanfrage.');$cid=$p['commandId']??'';
         if(!is_string($cid)||!preg_match('/^[a-zA-Z0-9-]{16,64}$/D',$cid))throw new RuntimeException('Ungültige Befehls-ID.');
@@ -20,7 +20,7 @@ try{
                 if($source){$g=query('SELECT state,version FROM '.table('games').' WHERE id=? AND owner=? FOR UPDATE',[$source,$u['id']])->fetch(PDO::FETCH_ASSOC);if(!$g)throw new RuntimeException('Partie nicht verfügbar.');if((int)$g['version']!==($p['version']??null)){http_response_code(409);throw new RuntimeException('Quellpartie geändert. Neu laden.');}$s=markTestGame(json_decode($g['state'],true,512,JSON_THROW_ON_ERROR),$label,$source);}
                 else{
                     $seed=testInt($p,'seed',1,2147483647);$size=$p['size']??'standard';$sizes=['small'=>[32,20],'medium'=>[64,40],'standard'=>[160,100]];if(!isset($sizes[$size]))throw new RuntimeException('Ungültige Kartengrösse.');
-                    $s=markTestGame(createGame($seed,$p['difficulty']??'normal',['w'=>$sizes[$size][0],'h'=>$sizes[$size][1],'wrapX'=>true]),$label);
+                    $s=markTestGame(createGame($seed,$p['difficulty']??'normal',['w'=>$sizes[$size][0],'h'=>$sizes[$size][1],'wrapX'=>true],requireNation($p['nation']??'steinmark')),$label);
                     foreach(array_keys($s['civs']) as $slot)$s=command($s,$slot,'found',['unit'=>$slot+1,'name'=>'Testort '.($slot+1)]);
                     testEra($s,testInt($p,'era',0,7),true);
                     foreach($s['cities'] as &$city){$city['population']=3;$city['food']=16;foreach(['F-B1','B1-B1','H1-B1'] as $id)if(in_array(gameRules()[$id]['researchId'],$s['civs'][$city['owner']]['done'],true))$city['buildings'][]=$id;}unset($city);

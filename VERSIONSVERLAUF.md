@@ -2,6 +2,18 @@
 
 Entwicklungsstände, neueste Version zuerst. Historische Einträge wurden aus den erhaltenen Projektberichten und Paketen rekonstruiert; nicht separat protokollierte Änderungen sind gekennzeichnet.
 
+## 0.51.0-nationen · 2026-12-21 · Nationen mit eigenen Siedlungsnamen
+
+- Bei jeder neuen Partie wird eine Nation gewählt: Steinmark, Nordbund, Aurelien, Dravien, Kaledon oder Helion. Die Auswahl zeigt Namensstil und Beispiele; alle Nationen haben dieselben Grundwerte.
+- Spieler erhalten Namensvorschläge passend zu ihrer Nation. Computergegner bekommen eigene Nationen und verwenden deren Namensregeln. Eigene Siedlungsnamen bleiben frei wählbar.
+- Nationen bleiben pro Partie gespeichert und werden bei Kontakt sichtbar. Bestehende Partien, vorhandene Stadtnamen und ihr bisheriger Namensstil bleiben erhalten.
+
+## 0.50.0-kartenwahl · 2026-12-21 · Grafische Ortswahl ohne sichtbare Koordinaten
+
+- Standorte, Stadtlage, bewirtschaftete Felder, Kampfverbandsmitglieder und vorgemerkte Ziele zeigen Landschaftskarten und verständliche Ortsbeschreibungen statt Koordinaten. Rundenmeldungen bleiben als Kartenverweise nutzbar.
+- Aufklärung, Beobachtung, Arbeitslisten und Admin-Testwerkzeuge wählen Ziele in einer grafischen Kartenansicht mit Markierung, Verschieben, Vergrössern und Tastaturbedienung. X-/Y-Eingaben entfallen.
+- Ausschiffungsziele und mehrere mögliche Bau- oder Reparaturplätze lassen sich grafisch wählen. Abbrechen verändert nichts; nach Speicherfehlern bleiben gewählte Ziele erhalten.
+
 ## 0.49.0-kampfverbaende · 2026-12-18 · Kampfverbände auf echten 3×3-Kartenfeldern
 
 - Neue Kampfverbände verteilen ihre Mitglieder auf eigene Felder einer 3×3-Formation. Zwei bis vier Landeinheiten sind sofort möglich, mit Stabsgebäude bis zu neun. Mitglieder können auf demselben Feld oder in direkter Nachbarschaft gesammelt werden.

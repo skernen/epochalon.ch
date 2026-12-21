@@ -3,7 +3,7 @@ declare(strict_types=1);
 require_once __DIR__.'/victory-validation.php';
 require_once __DIR__.'/testing-state.php';
 function validateGameState(array $s): void {
-    validateTestState($s);
+    validateTestState($s);validateNations($s);
     if(isset($s['wrapX'])&&!is_bool($s['wrapX']))throw new RuntimeException('Welttopologie ungültig.');
     validateVictoryState($s);validateActivationState($s);
     if(!in_array($s['ruleVersion']??null,[1,2,3,4,5,6,7,8,9,10,11,12,13],true)||!is_int($s['version']??null)||$s['version']<0||!is_int($s['turn']??null)||$s['turn']<1||!in_array($s['phase']??null,['orders','ai'],true))throw new RuntimeException('Spielstandversion oder Rundenphase ungültig.');

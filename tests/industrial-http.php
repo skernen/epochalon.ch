@@ -2,7 +2,7 @@
 require_once __DIR__.'/small-world.php';
 require_once __DIR__.'/keep-http-opponents.php';
 if(!preg_match('/^it[a-f0-9]{8}_$/D',$c['prefix']))throw new RuntimeException('Isolierte Testinstallation erforderlich.');
-[$status,$body]=request('api.php',json_encode(['action'=>'new','difficulty'=>'easy']),$csrf);$industryGame=(int)json_decode($body,true)['id'];
+[$status,$body]=request('api.php',json_encode(['action'=>'new','nation'=>'steinmark','difficulty'=>'easy']),$csrf);$industryGame=(int)json_decode($body,true)['id'];
 $industry=smallGame(2027,'easy');foreach($industry['tiles'] as &$tile){$tile['ground']='grass';$tile['river']=false;$tile['relief']=null;$tile['vegetation']=null;$tile['resource']=null;$tile['owner']=0;}unset($tile);$industry['units'][0]['x']=8;$industry['units'][0]['y']=8;$industry=command($industry,0,'found',['unit'=>1]);$industry['units']=[];
 foreach($industry['civs'] as &$civ){$civ['done']=implementedResearch();$civ['active']=null;$civ['kind']='human';}unset($civ);$industry['cities'][0]['buildings']=['G12-B1','H12-B1','W10-B1'];
 foreach([[2,12,1],[3,16,2],[4,20,0]] as [$id,$x,$owner]){$city=$industry['cities'][0];$city['id']=$id;$city['x']=$x;$city['owner']=$owner;$city['name']='HTTP-Industrieort '.$id;$city['buildings']=$id===4?['B12-B2','W11-B1','W12-B1']:['G12-B1'];$industry['cities'][]=$city;$industry['tiles'][8*32+$x]['owner']=$owner;}

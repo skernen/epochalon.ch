@@ -1,12 +1,14 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/victory.php';require_once __DIR__.'/activation.php';
-function createGame(int $seed,string $difficulty='normal',array $world=[]): array {
+function createGame(int $seed,string $difficulty='normal',array $world=[],?string $nation=null): array {
     if(!isset(difficultyProfiles()[$difficulty]))throw new RuntimeException('Schwierigkeit ungültig.');
+    if($nation!==null)requireNation($nation);
     $s=['ruleVersion'=>13,'contentVersion'=>'0.2','seed'=>$seed,'rng'=>$seed,'turn'=>1,'version'=>0,'phase'=>'orders','w'=>32,'h'=>20,'tiles'=>[],'civs'=>[],'units'=>[],'cities'=>[],'report'=>[],'difficulty'=>$difficulty,'recon'=>[],'conferences'=>[],'nextConferenceId'=>1,'groups'=>[],'nextGroupId'=>1,'trade'=>[],'ferries'=>[],'diplomacy'=>['nextId'=>1,'offers'=>[],'embassies'=>[],'treaties'=>[]],'nextUnit'=>4];
     $s['w']=$world['w']??160;$s['h']=$world['h']??100;$s['wrapX']=$world['wrapX']??true;
     if(!is_int($s['w'])||!is_int($s['h'])||$s['w']<32||$s['w']>200||$s['h']<20||$s['h']>120||!is_bool($s['wrapX']))throw new RuntimeException('Ungültige Weltparameter.');
     $starts=generateWorld($s);foreach($starts as $i=>[$x,$y]){$s['civs'][]=['slot'=>$i,'kind'=>$i?'ai':'human','done'=>[],'active'=>null,'knowledge'=>0,'money'=>10,'culture'=>0,'era'=>0,'seen'=>[],'memory'=>[],'budget'=>[40,40,20],'income'=>[0,0,0]];$s['units'][]=['id'=>$i+1,'owner'=>$i,'type'=>'settler','x'=>$x,'y'=>$y,'mp'=>12,'job'=>null,'hp'=>100,'experience'=>0,'aboard'=>null,'route'=>[],'home'=>null];}
+    if($nation!==null)assignNations($s,$nation);
     $s['victory']=victoryDefaults();ensureIndustrialCoal($s);reveal($s);return $s;
 }
 function hydrate(array &$s): void {
@@ -26,7 +28,7 @@ function hydrate(array &$s): void {
     if($s['ruleVersion']===12){$s['previousRuleVersion']??=12;$s['ruleVersion']=13;}
     $s['wrapX']??=false;
     $s+=['difficulty'=>'normal','nextUnit'=>max(array_merge([3],array_column($s['units'],'id')))+1,'recon'=>[],'conferences'=>[],'nextConferenceId'=>1,'groups'=>[],'nextGroupId'=>1,'trade'=>[],'ferries'=>[],'diplomacy'=>['nextId'=>1,'offers'=>[],'embassies'=>[],'treaties'=>[]]];
-    foreach($s['civs'] as &$c)$c+=['budget'=>[40,40,20],'income'=>[0,0,0]];unset($c);
+    foreach($s['civs'] as &$c)$c+=['nation'=>'legacy','nationContacts'=>[],'budget'=>[40,40,20],'income'=>[0,0,0]];unset($c);
     $tileDefaults=['improvements'=>[],'owner'=>null,'surveyed'=>false,'flood'=>false,'farm'=>false,'road'=>false,'mine'=>false,'river'=>false,'resource'=>null,'vegetation'=>null,'relief'=>null,'damaged'=>false];
     foreach($s['tiles'] as $tileKey=>$t){$before=$t;$missing=array_diff_key($tileDefaults,$t);if($missing)$t+=$missing;foreach(['farm'=>'L2-I1','road'=>'B3-I1','mine'=>'H3-I1'] as $flag=>$id)if($t[$flag]&&!in_array($id,$t['improvements'],true)){ $equivalent=false;foreach($t['improvements'] as $existing)if((gameRules()[$existing]['op']??null)===$flag)$equivalent=true;if(!$equivalent)$t['improvements'][]=$id;}if($t['owner']===null&&($t['farm']||$t['mine']))foreach($s['cities'] as $city)if(worldDistance($s,$city,$t)<=1){$t['owner']=$city['owner'];break;}if($t!==$before)$s['tiles'][$tileKey]=$t;}unset($t,$before,$missing);
     foreach($s['units'] as &$u){$u+=['standby'=>false,'pausedTurn'=>0,'deferredTurn'=>0,'deferredOrder'=>0,'route'=>[],'hp'=>100,'experience'=>0,'aboard'=>null,'home'=>null,'workList'=>[],'workListReason'=>null];if($u['job']&&in_array($u['job']['type'],['road','farm','mine'],true)){$u['job']['type']=ruleAlias($u['job']['type']);$u['job']['remaining']*=2;}}unset($u);

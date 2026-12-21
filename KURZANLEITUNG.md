@@ -1,5 +1,9 @@
 # Epochalon – Installations- und Betriebsanleitung
 
+Aktuell: **0.51.0-nationen**. Neue Partie → Nation wählen → Stil und Beispielnamen ansehen → starten. Steinmark, Nordbund, Aurelien, Dravien, Kaledon und Helion verwenden eigene Namensregeln, aber gleiche Grundwerte. Eigene Ortsnamen bleiben möglich. Bestehende Partien behalten Namen und bisherigen Stil. Datenpflege: spiel/private/nations.php. Nach Upload Strg+F5, keine Migration.
+
+Aktuell: **0.50.0-kartenwahl**. Orte und Ziele werden ohne sichtbare Koordinaten dargestellt. Landschaftskarten öffnen die grafische Karte; Ziel anklicken oder mit Pfeilen wählen und übernehmen. Ziehen verschiebt, Plus/Minus vergrössert/verkleinert, Esc bricht ab. Das gilt auch für Aufklärung, Arbeitslisten und Admin-Testwerkzeuge. Nach Upload Strg+F5, keine Migration.
+
 Aktuell: **0.49.0-kampfverbaende**. Eigene Landeinheiten im 3×3-Bereich versammeln, gewünschte Zentrumeinheit auswählen → G/«Kampfverband bilden». Zunächst bis vier Mitglieder, mit Stab bis neun. Auffächern kostet Bewegung. G zeigt die Aufstellung; Richtungstasten bewegen alle gemeinsam, Wegziel gilt für ausgewähltes Mitglied. Alte Kommandos über G → «In 3×3 auffächern» umwandeln. Nach Upload Strg+F5, keine Migration.
 
 Aktuell: **0.48.0-bereitschaft**. Einheit auswählen → «In Bereitschaft versetzen» oder Umschalt+B. Sie wird dauerhaft übersprungen, bis sichtbarer bewaffneter Feindkontakt im Sichtradius oder ein direkter Angriff sie weckt. «Bereitschaft beenden» oder neuer Bewegungsbefehl weckt manuell; Auswahl allein nicht. Laufende Aufträge enden beim Eintritt. Bei Kommandos gilt das gemeinsam. Nach Upload Strg+F5, keine Migration.

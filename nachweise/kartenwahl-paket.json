@@ -1,0 +1,19 @@
+{
+    "gameManifestSha256": "b474cf372305edbf1773a9345d3424240bd0a97fc08e66aacacd259c80901b36",
+    "matchesHttpTest": null,
+    "version": "0.50.0-kartenwahl",
+    "zip": "Epochalon-0.50.0-kartenwahl-20261221-133055.zip",
+    "zipSha256": "a2ce0929b88862590f3529977aa042d24c57b195d4a2e182f53ba45d19e56fef",
+    "entries": 1352,
+    "gameFiles": 1327,
+    "assets": 1210,
+    "decodedImages": 1236,
+    "atlasSheets": 5,
+    "staticReferencesChecked": 158,
+    "zipBytes": 46010029,
+    "uploadBytesWithoutRootManifest": 49021952,
+    "zipEqualsUpload": true,
+    "secretsExcluded": true,
+    "caseSensitivePathsChecked": true,
+    "staticRuntimeReferencesComplete": true
+}

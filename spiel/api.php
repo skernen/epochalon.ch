@@ -4,7 +4,10 @@ header('Content-Type: application/json; charset=utf-8');
 try {
     $u=user();$maintenance=query('SELECT maintenance FROM '.table('meta').' WHERE id=1')->fetchColumn();if($maintenance){http_response_code(503);header('Retry-After: 60');throw new RuntimeException('Wartungsmodus aktiv.');}
     if($_SERVER['REQUEST_METHOD']==='GET') {
-        if(isset($_GET['cityName'])){$result=['name'=>cityNameSuggestion()];}
+        if(isset($_GET['nations'])){$result=nationChoices();}
+        elseif(isset($_GET['cityName'])){
+            $g=query('SELECT state FROM '.table('games').' WHERE id=? AND owner=? AND archived=0',[(int)($_GET['game']??0),$u['id']])->fetchColumn();if(!$g)throw new RuntimeException('Partie nicht verfügbar.');$namingState=json_decode($g,true,512,JSON_THROW_ON_ERROR);$result=['name'=>nationCitySuggestion($namingState,0)];
+        }
         elseif(isset($_GET['catalog'])){$result=['catalog'=>catalog(),'effects'=>effects(),'rules'=>gameRules(),'implementedResearch'=>implementedResearch(),'victoryRules'=>['types'=>victoryTypes(),'stages'=>spaceStages()]];}
         elseif(isset($_GET['game'])){$g=query('SELECT state FROM '.table('games').' WHERE id=? AND owner=? AND archived=0',[(int)$_GET['game'],$u['id']])->fetchColumn();if(!$g)throw new RuntimeException('Partie nicht verfügbar.');$s=json_decode($g,true,512,JSON_THROW_ON_ERROR);if(isset($_GET['route'])){hydrate($s);$unit=$s['units'][findUnit($s,0,(int)$_GET['route'])];$members=isset($unit['group'])?groupMembers($s,0,$s['groups'][groupIndex($s,0,$unit['group'])]['units'],true,$unit['id']):null;$result=routeTo($s,$unit,(int)($_GET['x']??-1),(int)($_GET['y']??-1),$members);$result['version']=$s['version'];}else $result=playerView($s);}
         else $result=query('SELECT id,version,JSON_UNQUOTE(JSON_EXTRACT(state,\'$.test.label\')) AS testLabel FROM '.table('games').' WHERE owner=? AND archived=?',[$u['id'],isset($_GET['archived'])?1:0])->fetchAll(PDO::FETCH_ASSOC);
@@ -12,7 +15,7 @@ try {
         if(isset($_GET['game'],$_GET['groupUnits'])){if(!preg_match('/^[0-9]+(?:,[0-9]+){1,7}$/D',$_GET['groupUnits']))throw new RuntimeException('Ungültige Gruppenmitglieder.');hydrate($s);$members=groupMembers($s,0,array_map('intval',explode(',',$_GET['groupUnits'])));$result=routeTo($s,$members[0],(int)($_GET['x']??-1),(int)($_GET['y']??-1),$members);$result['version']=$s['version'];}
     } elseif($_SERVER['REQUEST_METHOD']==='POST') {
         csrf();$p=json_decode(file_get_contents('php://input'),true,32,JSON_THROW_ON_ERROR);
-        if(($p['action']??'')==='new') {$s=createGame(random_int(1,2147483647),$p['difficulty']??'normal');query('INSERT INTO '.table('games').' (owner,state) VALUES (?,?)',[$u['id'],json_encode($s,JSON_THROW_ON_ERROR)]);$result=['id'=>(int)db()->lastInsertId()];}
+        if(($p['action']??'')==='new') {$s=createGame(random_int(1,2147483647),$p['difficulty']??'normal',[],requireNation($p['nation']??null));query('INSERT INTO '.table('games').' (owner,state) VALUES (?,?)',[$u['id'],json_encode($s,JSON_THROW_ON_ERROR)]);$result=['id'=>(int)db()->lastInsertId()];}
         elseif(($p['action']??'')==='processTurn') {session_write_close();$result=processBackgroundTurn($u,$p);}
         else {
             $id=(int)($p['game']??0);$cid=$p['commandId']??'';if(!preg_match('/^[a-zA-Z0-9-]{16,64}$/D',$cid))throw new RuntimeException('Ungültige Befehls-ID.');

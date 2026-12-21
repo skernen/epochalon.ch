@@ -1,14 +1,14 @@
 {
     "schema": 1,
-    "version": "0.49.0-kampfverbaende",
+    "version": "0.51.0-nationen",
     "files": {
         "admin.php": {
             "bytes": 2380,
             "sha256": "5ac061942674494356524e415774115d2953955dcef7060cdb03d5c9b50cecc7"
         },
         "api.php": {
-            "bytes": 4919,
-            "sha256": "0b4b55c400327921f3b3ce90ef1f2a14be74184a453c834dbd9befcfadea83ac"
+            "bytes": 5317,
+            "sha256": "a1757d56c2e9a0250c232cf3046c0def6d7ba7688f7d2f3e59391921237292a9"
         },
         "assets/boat.png": {
             "bytes": 108985,
@@ -1327,8 +1327,8 @@
             "sha256": "3e47127d714a284e1ce67e0498c63b7ef9abbd0f1cd98807797f797be04f6f11"
         },
         "assets/game.js": {
-            "bytes": 23553,
-            "sha256": "283506b427b2406a044480ff62dcaec53badf3c59fc55a688655dedd740c8a9e"
+            "bytes": 23595,
+            "sha256": "ff39a8c3ff51d85770a3822e3a8001c61d600500fbb00eeeb26ce94f8361a6cd"
         },
         "assets/graphics-test.js": {
             "bytes": 5690,
@@ -1371,8 +1371,8 @@
             "sha256": "43e11f650afdc574ec6e6f0b59ff95224a58de3c4e6db838efe1b557c3961a99"
         },
         "assets/interface.js": {
-            "bytes": 211315,
-            "sha256": "9147a86a8b64a681c6b78ec196c724d80bd887f27c239505d3068a01e83fb34e"
+            "bytes": 226584,
+            "sha256": "75d079184cc2e765968a74c6599118dec8d01672a08025b0559391c86de46302"
         },
         "assets/landscape-conifer.png": {
             "bytes": 78659,
@@ -4891,8 +4891,8 @@
             "sha256": "9df4ce129f37871d8f2405767dda619b3a1fcb61632ddc9385052eee432920e4"
         },
         "assets/style.css": {
-            "bytes": 33957,
-            "sha256": "e530501801e2381f82e8d7f63afe2dce907930818820c0a90b8cfcfa3a5b697f"
+            "bytes": 35343,
+            "sha256": "8bbfa7da8ead6515f188e633384bf39bcfb453249495ab53ea36f10653f3b321"
         },
         "assets/terrain-grass.png": {
             "bytes": 122076,
@@ -4931,8 +4931,8 @@
             "sha256": "d7198ad9a847861493e8ecb0548b9d0c65077d174b53275c3f345e35c17bf0d4"
         },
         "assets/testing.js": {
-            "bytes": 15494,
-            "sha256": "b982f7793b2670bf1b6dff293205aa197f972fc0524a784e12ddc8c70271c0be"
+            "bytes": 16102,
+            "sha256": "8fd955445340e1e8c0f94f327e8acd05db25c4383919d43fd47257da1aef12ac"
         },
         "assets/vendor/PIXI-LICENSE.txt": {
             "bytes": 1092,
@@ -5023,8 +5023,8 @@
             "sha256": "40a2a04efd709f684c2e7b65e0eeb4e65a00647e6c800e0a256bad7cb5f93b7f"
         },
         "index.php": {
-            "bytes": 4995,
-            "sha256": "dd1f69e840bee10fc72db293e3690f42b33183dd7bf10ef9156ea322ddbcf20f"
+            "bytes": 4959,
+            "sha256": "60213e3372ceea2deac0de06eea830ef3a9373b9cafa7728ffa496645ea27b86"
         },
         "kontakt.html": {
             "bytes": 1519,
@@ -5087,8 +5087,8 @@
             "sha256": "e3784055df473a864c47f34980b5e34de464bf28d4f9722e31d82719a92b577c"
         },
         "private/city-names.php": {
-            "bytes": 1922,
-            "sha256": "9c982ab0de937a5a369d7542c92a084c2610207943b6aa5917e387783c23ce39"
+            "bytes": 2637,
+            "sha256": "57fa5548eea6518483ee5daa2bf0841385549c4208db4f639f336c451c483e2e"
         },
         "private/coastal.php": {
             "bytes": 1946,
@@ -5115,8 +5115,8 @@
             "sha256": "8510376982f223cf38a0b5ada6db97b0a9a6d18afc0777d5c129a765fa87f74c"
         },
         "private/engine.php": {
-            "bytes": 10165,
-            "sha256": "781345257fa743f6b73d16c2a869d30382a3bbdb767bf3b9caf7d7174b83cc49"
+            "bytes": 10722,
+            "sha256": "e0e6b80f973a60d0fb2c4466ddeb980673b33dc525865182637983c9a1570936"
         },
         "private/ferries.php": {
             "bytes": 4876,
@@ -5170,6 +5170,10 @@
             "bytes": 5662,
             "sha256": "13cdf4047955f0c8f09dee2b6be3d41fe882249c6c1a3893f5f61413cd958da5"
         },
+        "private/nations.php": {
+            "bytes": 5625,
+            "sha256": "8594e525030aace2c5a617995db5fdba695aa1a4785ca70dab8104109d806920"
+        },
         "private/orders.php": {
             "bytes": 22128,
             "sha256": "09ee374665fe14ec380743698a387c9e18e3f17454a0d7d514bcd35d4ed46975"
@@ -5199,12 +5203,12 @@
             "sha256": "facf2092d257ccc90632ec9ab71cfda880936228166aa8cccdcebf598ef62289"
         },
         "private/simulation.php": {
-            "bytes": 13222,
-            "sha256": "05a30c9eaad16ff92bae34254a0227e7024db0dcdfb34aaa1d2898dd1779949e"
+            "bytes": 13378,
+            "sha256": "7c399edff3fe7718c5fb7003cb31bf03557c4dd4d99a028948ac8c40d40e1499"
         },
         "private/state-validation.php": {
-            "bytes": 16110,
-            "sha256": "e0d69729fc7e109318dc8dcfdd07266bedf3bc29283ca8a0e62cd1a39e31d37c"
+            "bytes": 16130,
+            "sha256": "4444862c70493b54765407e0e85ce909e7a3f35c7d8ad4c7f8b6b69454110cca"
         },
         "private/testing-state.php": {
             "bytes": 1809,
@@ -5239,8 +5243,8 @@
             "sha256": "69d1a11019ba0d4d43d3715dedb6818dbefbfb8b52a88933b784e045a6a2d121"
         },
         "private/versions.json": {
-            "bytes": 39722,
-            "sha256": "a5379b3c278153c95ae52e2df44e62185944fdc1e1f81484e63c8c8906364429"
+            "bytes": 41263,
+            "sha256": "75f37d17777c7a571586c697ba09ef145e3ff40ce8fbda048fcd33a753c38c24"
         },
         "private/versions.php": {
             "bytes": 3063,
@@ -5295,8 +5299,8 @@
             "sha256": "0564d202f55183a8b7cc6887d973647cf59e198694205489e40b9d56fa9c9f2a"
         },
         "test-api.php": {
-            "bytes": 5867,
-            "sha256": "29fa3db08dca5d8d927b883052bf5b554444edc9f4591fa7ad2031edb61bf0e1"
+            "bytes": 5935,
+            "sha256": "ec07d1dc9218e4c4013aed4a87800e73a1d5b94e2d3ff3cc724b89a82615b64a"
         },
         "users.php": {
             "bytes": 2469,
